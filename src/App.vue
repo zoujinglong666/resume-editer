@@ -4,14 +4,15 @@
     <!-- Header -->
     <PhaseBar
       :ai-panel-open="rightView === 'ai'"
-      @export-pdf="exportVectorPdf"
+      @export-pdf="showExportCenter = true"
       @import-json="handleImport"
       @export-json="handleExport"
       @reset="handleReset"
       @preview="showPreview = true"
       @quick-export-pdf="handleQuickExportPdf"
       @export-image="handleExportImage"
-      @ai-optimize="showAiOptimize = true"
+      @ai-optimize="openAiOptimize"
+      @ai-parse="showAiParse = true"
       @toggle-ai-panel="rightView = rightView === 'ai' ? 'edit' : 'ai'"
     />
 
@@ -28,13 +29,20 @@
     </div>
 
     <!-- Status Bar -->
-    <StatusBar :char-count="store.charCount" />
+    <StatusBar :char-count="store.charCount" @home="goHome" />
 
     <!-- Resume Preview Dialog -->
     <ResumePreviewDialog v-model:open="showPreview" />
 
-    <!-- AI 优化入口（预留：对接外部 AI Agent） -->
-    <AiOptimizeDialog v-model:open="showAiOptimize" />
+    <!-- Export Center (unified free multi-format export) -->
+    <ExportCenterDialog
+      :open="showExportCenter"
+      @close="showExportCenter = false"
+      @export-pdf="exportVectorPdf"
+    />
+
+    <!-- AI 解析：粘贴文本简历 → 结构化填充 -->
+    <AiParseDialog v-model:open="showAiParse" />
 
     <!-- 快捷键帮助浮层 -->
     <ShortcutHelpDialog v-model:open="showShortcuts" />
@@ -49,15 +57,14 @@
     <ToastContainer />
   </div>
 
-  <!-- 矢量导出专用根节点：平时隐藏，打印（另存为 PDF）时显示 -->
-  <div class="resume-print-root" aria-hidden="true">
-    <div class="resume-canvas-preview" :style="printStyle" v-html="printHtml" />
-  </div>
+  <!-- 矢量导出专用根节点：平时隐藏，打印（另存为 PDF）时显示。
+       内容在打印前由画布真实 DOM 克隆注入，保证所见即所得。 -->
+  <div class="resume-print-root" aria-hidden="true" ref="printRoot"></div>
   </TooltipProvider>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, watch, nextTick, onMounted, onUnmounted } from 'vue'
 import { TooltipProvider } from 'reka-ui'
 import { useResumeStore } from './stores/resume'
 import PhaseBar from './components/PhaseBar.vue'
@@ -67,34 +74,88 @@ import EditorPanel from './components/EditorPanel.vue'
 import AiPanel from './components/AiPanel.vue'
 import StatusBar from './components/StatusBar.vue'
 import ResumePreviewDialog from './components/ResumePreviewDialog.vue'
+import ExportCenterDialog from './components/ExportCenterDialog.vue'
 import FloatingToolbar from './components/FloatingToolbar.vue'
-import AiOptimizeDialog from './components/AiOptimizeDialog.vue'
+import AiParseDialog from './components/AiParseDialog.vue'
 import ShortcutHelpDialog from './components/ShortcutHelpDialog.vue'
 import ToastContainer from './components/ToastContainer.vue'
-import { generatePreviewHtml, exportResumeImage } from './utils/previewPdf'
+import { useRouter } from 'vue-router'
+import { useSnapshots } from './composables/useSnapshots'
+import { generatePreviewHtml, exportResumeImage, cloneCanvasElement } from './utils/previewPdf'
 import { showAlert, showConfirm } from './utils/confirm'
 
+const { installGlobalGuard } = useSnapshots()
+
 const store = useResumeStore()
+const router = useRouter()
 const showPreview = ref(false)
-const showAiOptimize = ref(false)
+const showExportCenter = ref(false)
+const showAiParse = ref(false)
 const rightView = ref<'edit' | 'ai'>('edit')
 const showShortcuts = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
+// 主动回到落地页（StatusBar 的 home 按钮）
+function goHome() {
+  router.push('/')
+}
+
+// PhaseBar 的「AI 优化」：打开右侧 AI 面板并跳到 JD 优化（替代原复制 prompt 弹窗）
+function openAiOptimize() {
+  rightView.value = 'ai'
+  store.requestAiTab = 'jd-optimize'
+}
+
+// 进入编辑器时，按需显示起手式引导浮层
+onMounted(() => {
+  store.maybeShowOnboarding()
+})
+
+// 起手式浮层请求打开对应能力
+watch(() => store.requestOpenAiOptimize, (v) => {
+  if (v) {
+    store.requestOpenAiOptimize = false
+    rightView.value = 'ai'
+    store.requestAiTab = 'jd-optimize'
+  }
+})
+watch(() => store.requestOpenAiPanel, (v) => {
+  if (v) { store.requestOpenAiPanel = false; rightView.value = 'ai' }
+})
+
+
 // 矢量导出：把同一份简洁预览 HTML 渲染到打印专用根节点，
 // 由浏览器原生打印（另存为 PDF）输出，文字为矢量、放大不模糊。
-const printHtml = computed(() => generatePreviewHtml(store.modules, store.avatar))
-const printStyle = computed(() => ({
-  fontFamily: store.config.fontFamily,
-  fontSize: `${store.config.fontSize}px`,
-  lineHeight: String(store.config.lineHeight),
-  color: 'var(--text-primary)',
-  // 四周边距（mm），由导出面板动态控制，覆盖 style.css 的兜底值
-  padding: `${store.config.marginTop}mm ${store.config.marginRight}mm ${store.config.marginBottom}mm ${store.config.marginLeft}mm`,
-}))
+// 内容来自画布真实 DOM 的克隆（所见即所得），不再用 generatePreviewHtml 另画。
+const printRoot = ref<HTMLElement | null>(null)
 
 function exportVectorPdf() {
-  window.print()
+  const root = printRoot.value
+  if (!root) {
+    window.print()
+    return
+  }
+  // 清空旧内容，注入画布克隆
+  root.innerHTML = ''
+  const clone = cloneCanvasElement()
+  if (clone) {
+    clone.classList.add('export-clean')
+    // 用导出四边距包裹（generatePreviewHtml 兜底已不用，这里仅控制外边距）
+    const mt = store.config.marginTop ?? store.config.pageMargin ?? 12
+    const mr = store.config.marginRight ?? store.config.pageMargin ?? 12
+    const mb = store.config.marginBottom ?? store.config.pageMargin ?? 12
+    const ml = store.config.marginLeft ?? store.config.pageMargin ?? 12
+    clone.style.padding = `${mt}mm ${mr}mm ${mb}mm ${ml}mm`
+    clone.style.boxSizing = 'border-box'
+    clone.style.width = '210mm'
+    clone.style.margin = '0 auto'
+    root.appendChild(clone)
+  } else {
+    // 兜底：画布不可用时退回独立预览 HTML
+    root.innerHTML = generatePreviewHtml(store.modules, store.avatar)
+  }
+  // 等待 DOM 与样式应用后再打印
+  nextTick(() => window.print())
 }
 
 // Initialize CSS vars from persisted config
@@ -104,6 +165,8 @@ onMounted(() => {
   store.applyCssVarsFromConfig()
   // Apply title style class
   document.documentElement.style.setProperty('--title-style', store.config.titleStyle || 'underline')
+  // 自动保存兜底：编辑后自动存档 + 页面隐藏/关闭时强制落盘，确保数据不丢失
+  installGlobalGuard()
 })
 onUnmounted(() => {
   document.removeEventListener('keydown', handleKeydown)

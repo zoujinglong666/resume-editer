@@ -1,5 +1,35 @@
 <template>
   <div class="app-canvas-area" ref="scrollContainer">
+    <!-- 起手式引导浮层：首次空白简历时，3 步砍冷启动 -->
+    <div
+      v-if="store.showOnboarding && store.overallCompletion === 0"
+      class="onboarding-overlay no-print"
+    >
+      <div class="onboarding-card">
+        <button class="onboarding-close" @click="store.dismissOnboarding()" aria-label="关闭引导">×</button>
+        <h2 class="onboarding-title">三步拿到第一份简历</h2>
+        <p class="onboarding-sub">选一个行业模板起步，改几个字就能导出。无需从空白开始。</p>
+        <div class="onboarding-steps">
+          <button class="onboarding-step" @click="store.requestOpenTemplateGallery = true">
+            <span class="onboarding-step-icon">📄</span>
+            <span class="onboarding-step-title">从模板开始</span>
+            <span class="onboarding-step-desc">各行业专业简历，套用即带示例内容</span>
+          </button>
+          <button class="onboarding-step" @click="store.requestOpenAiOptimize = true">
+            <span class="onboarding-step-icon">🎯</span>
+            <span class="onboarding-step-title">粘贴 JD 优化</span>
+            <span class="onboarding-step-desc">按目标岗位对齐你的经历</span>
+          </button>
+          <button class="onboarding-step" @click="store.requestOpenAiPanel = true">
+            <span class="onboarding-step-icon">✨</span>
+            <span class="onboarding-step-title">AI 生成初稿</span>
+            <span class="onboarding-step-desc">描述背景，自动写出一段简历</span>
+          </button>
+        </div>
+        <button class="onboarding-skip" @click="store.dismissOnboarding()">我先自己写，跳过引导</button>
+      </div>
+    </div>
+
     <!-- Dev/Test Toggle (remove after Phase 1) -->
     <div class="no-print flex items-center" style="margin-bottom: var(--tight-gap); gap: var(--tight-gap);" >
       <label class="text-sm">
@@ -397,8 +427,8 @@ function swapModuleOrder(moduleId: string, dir: 'up' | 'down') {
 // ---- New Model: Element Operations ----
 
 function onModelToggle() {
-  if (store.useNewModel && !store.docRef) {
-    // User is trying to switch to new model but haven't migrated yet
+  if (store.useNewModel) {
+    // 总是用当前 modules 重建，避免显示旧的、不同步的 docRef（表现为「只有标题没内容」）
     store.migrateToNewModel()
   }
 }
@@ -512,6 +542,99 @@ watch(() => store.selectedElementId, (newId) => {
 </script>
 
 <style scoped>
+/* ===== Onboarding overlay (起手式引导浮层) ===== */
+.onboarding-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(251, 252, 252, 0.72);
+  backdrop-filter: saturate(1.2) blur(2px);
+  padding: 24px;
+}
+.onboarding-card {
+  position: relative;
+  width: 100%;
+  max-width: 620px;
+  background: var(--surface-color, #fff);
+  border: 1px solid var(--hairline, rgba(0,0,0,0.08));
+  border-radius: 18px;
+  box-shadow: 0 24px 60px -20px rgba(15, 30, 40, 0.25);
+  padding: 32px 32px 26px;
+}
+.onboarding-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.onboarding-close:hover { background: rgba(0,0,0,0.05); color: var(--text-secondary, #475569); }
+.onboarding-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #10161c);
+}
+.onboarding-sub {
+  margin: 0 0 22px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary, #475569);
+}
+.onboarding-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.onboarding-step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 16px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.08));
+  background: var(--surface-sunken, #f6f8f9);
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.onboarding-step:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary-500, #0F7E6C);
+  box-shadow: 0 12px 28px -12px rgba(15, 126, 108, 0.4);
+}
+.onboarding-step-icon { font-size: 22px; line-height: 1; }
+.onboarding-step-title { font-size: 15px; font-weight: 700; color: var(--text-primary, #10161c); }
+.onboarding-step-desc { font-size: 12px; line-height: 1.5; color: var(--text-muted, #94a3b8); }
+.onboarding-skip {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-size: 13px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.onboarding-skip:hover { color: var(--text-secondary, #475569); }
+@media (max-width: 640px) {
+  .onboarding-steps { grid-template-columns: 1fr; }
+}
+
 /* Element wrapper styles for new model */
 .element-wrapper {
   position: relative;

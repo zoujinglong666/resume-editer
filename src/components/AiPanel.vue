@@ -14,6 +14,7 @@
               <option value="deepseek">DeepSeek（推荐）</option>
               <option value="openai">OpenAI (GPT)</option>
               <option value="claude">Anthropic (Claude)</option>
+              <option value="sensenova">商汤 SenseNova（免费）</option>
               <option value="custom">自定义端点</option>
             </select>
           </div>
@@ -43,7 +44,7 @@
               v-model="configForm.baseUrl"
               type="text"
               class="ai-input"
-              :placeholder="configForm.provider === 'openai' ? 'https://api.openai.com/v1' : configForm.provider === 'claude' ? 'https://api.anthropic.com/v1' : configForm.provider === 'deepseek' ? 'https://api.deepseek.com' : 'https://your-api.com/v1'"
+              :placeholder="configForm.provider === 'openai' ? 'https://api.openai.com/v1' : configForm.provider === 'claude' ? 'https://api.anthropic.com/v1' : configForm.provider === 'deepseek' ? 'https://api.deepseek.com' : configForm.provider === 'sensenova' ? 'https://token.sensenova.cn/v1' : 'https://your-api.com/v1'"
             />
           </div>
           <div class="ai-form-group">
@@ -56,6 +57,15 @@
               <option value="deepseek-v4-flash">deepseek-v4-flash（快速）</option>
               <option value="deepseek-v4-pro">deepseek-v4-pro（更强）</option>
               <option value="__custom__">自定义…</option>
+            </select>
+            <select
+              v-else-if="configForm.provider === 'sensenova'"
+              v-model="configForm.model"
+              class="ai-input"
+            >
+              <option value="sensenova-6.7-flash-lite">sensenova-6.7-flash-lite（免费·多模态）</option>
+              <option value="deepseek-v4-flash">deepseek-v4-flash（免费·走商汤端点）</option>
+              <option value="sensenova-u1-fast">sensenova-u1-fast（信息图专用）</option>
             </select>
             <input
               v-else
@@ -97,25 +107,38 @@
       </Button>
     </div>
 
-    <!-- Feature Tabs -->
-    <TabsRoot v-model="activeTab" class="ai-tabs">
-      <TabsList class="ai-tabs-list">
-        <TabsTrigger
-          v-for="tab in tabs"
-          :key="tab.key"
-          :value="tab.key"
-          class="ai-tab"
-        >{{ tab.label }}</TabsTrigger>
-      </TabsList>
-    </TabsRoot>
+    <!-- 三段式分组：写 / 评 / 改 -->
+    <div class="ai-groups">
+      <button
+        v-for="g in groups"
+        :key="g.key"
+        class="ai-group"
+        :class="{ active: activeGroup === g.key }"
+        @click="activeGroup = g.key"
+      >{{ g.label }}</button>
+    </div>
 
-    <!-- Tab Content -->
+    <!-- 组内功能按钮 -->
+    <div class="ai-features">
+      <button
+        v-for="f in featuresOf(activeGroup)"
+        :key="f.key"
+        class="ai-feature"
+        :class="{ active: activeFeature === f.key }"
+        @click="activeFeature = f.key"
+      >
+        <span class="ai-feature-icon" v-html="f.icon" />
+        <span class="ai-feature-label">{{ f.label }}</span>
+      </button>
+    </div>
+
+    <!-- Feature Content -->
     <div class="ai-tab-content">
-      <!-- Generate Tab -->
-      <template v-if="activeTab === 'generate'">
+      <!-- Generate -->
+      <template v-if="activeFeature === 'generate'">
         <div class="ai-section">
           <label class="ai-label">目标职位</label>
-          <input v-model="genForm.jobTitle" class="ai-input" placeholder="如：高级前端工程师" />
+          <input v-model="genJobTitle" class="ai-input" placeholder="如：高级前端工程师" />
         </div>
         <div class="ai-section">
           <label class="ai-label">公司名称</label>
@@ -123,7 +146,7 @@
         </div>
         <div class="ai-section">
           <label class="ai-label">职位描述 (JD)</label>
-          <textarea v-model="genForm.jdText" class="ai-textarea" rows="5" placeholder="粘贴职位描述，AI 将根据 JD 生成匹配的工作经历描述..." />
+          <textarea v-model="genJdText" class="ai-textarea" rows="5" placeholder="粘贴职位描述，AI 将根据 JD 生成匹配的工作经历描述..." />
         </div>
         <div class="ai-section">
           <label class="ai-label">或：自定义提示词</label>
@@ -140,7 +163,7 @@
       </template>
 
       <!-- Polish Tab -->
-      <template v-if="activeTab === 'polish'">
+      <template v-if="activeFeature === 'polish'">
         <div class="ai-section">
           <label class="ai-label">选择要润色的模块</label>
           <select v-model="polishModuleId" class="ai-select">
@@ -172,7 +195,7 @@
       </template>
 
       <!-- AI Score Tab -->
-      <template v-if="activeTab === 'ai-score'">
+      <template v-if="activeFeature === 'ai-score'">
         <div class="ai-section">
           <label class="ai-label">目标职位（可选，用于关键词匹配）</label>
           <input v-model="aiScoreJob" class="ai-input" placeholder="如：后端开发工程师" />
@@ -188,7 +211,7 @@
       </template>
 
       <!-- Summary Tab -->
-      <template v-if="activeTab === 'summary'">
+      <template v-if="activeFeature === 'summary'">
         <div class="ai-section">
           <label class="ai-label">目标职位（可选）</label>
           <input v-model="summaryJob" class="ai-input" placeholder="如：高级前端工程师" />
@@ -204,7 +227,7 @@
       </template>
 
       <!-- JD Match Tab -->
-      <template v-if="activeTab === 'jd'">
+      <template v-if="activeFeature === 'jd'">
         <div class="ai-section">
           <label class="ai-label">目标职位（可选）</label>
           <input v-model="jdJob" class="ai-input" placeholder="如：后端开发工程师" />
@@ -224,7 +247,7 @@
       </template>
 
       <!-- Optimize Tab -->
-      <template v-if="activeTab === 'optimize'">
+      <template v-if="activeFeature === 'optimize'">
         <div class="ai-section">
           <label class="ai-label">目标职位（可选，用于针对性优化）</label>
           <input v-model="optJob" class="ai-input" placeholder="如：AI 应用工程师" />
@@ -238,6 +261,128 @@
           <svg v-if="isOptimizing" class="ai-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
           {{ isOptimizing ? '优化中...' : '一键优化整份简历' }}
         </Button>
+      </template>
+
+      <!-- JD-Optimize Tab (resume-jd-optimizer-cn workflow) -->
+      <template v-if="activeFeature === 'jd-optimize'">
+        <div class="ai-section">
+          <label class="ai-label">目标职位（可选）</label>
+          <input v-model="jdoJob" class="ai-input" placeholder="如：高级前端工程师" />
+        </div>
+        <div class="ai-section">
+          <label class="ai-label">职位描述 (JD)</label>
+          <textarea v-model="jdoJdText" class="ai-textarea" rows="5" placeholder="粘贴职位描述，AI 将按「解析 JD → 证据映射 → 缺口追问 → 简历重写」流程优化..." />
+        </div>
+        <div class="ai-section">
+          <label class="ai-label">补充素材（可选，回答追问后回填）</label>
+          <textarea v-model="jdoExtra" class="ai-textarea" rows="3" placeholder="把 AI 追问的补充素材粘贴到这里，重写时会一并纳入..." />
+        </div>
+
+        <div class="ai-jdo-steps">
+          <div class="ai-jdo-step" :class="{ active: jdoStage === 'parse', done: isStageDone('parse') }">
+            <span class="ai-jdo-dot">1</span> 解析 JD
+          </div>
+          <div class="ai-jdo-step" :class="{ active: jdoStage === 'map', done: isStageDone('map') }">
+            <span class="ai-jdo-dot">2</span> 证据映射
+          </div>
+          <div class="ai-jdo-step" :class="{ active: jdoStage === 'ask', done: isStageDone('ask') }">
+            <span class="ai-jdo-dot">3</span> 缺口追问
+          </div>
+          <div class="ai-jdo-step" :class="{ active: jdoStage === 'rewrite', done: isStageDone('rewrite') }">
+            <span class="ai-jdo-dot">4</span> 简历重写
+          </div>
+        </div>
+
+        <Button
+          class="ai-action-btn"
+          :disabled="isJdoRunning || !hasAiConfig || !jdoJdText.trim()"
+          @click="handleJdOptimize"
+        >
+          <svg v-if="isJdoRunning" class="ai-spinner" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56"/></svg>
+          {{ isJdoRunning ? '执行中...' : (jdoStage ? '继续流程' : '开始 JD 优化') }}
+        </Button>
+
+        <!-- JD 解析结果 -->
+        <div v-if="jdoParse" class="ai-result">
+          <div class="ai-result-header"><span>① JD 解析</span></div>
+          <div class="ai-result-content">
+            <div class="ai-score-section"><strong>岗位</strong><p>{{ jdoParse.role || '（未识别）' }}</p></div>
+            <div v-if="jdoParse.hardRequirements.length" class="ai-score-section"><strong>硬性门槛</strong><ul><li v-for="(s,i) in jdoParse.hardRequirements" :key="i">{{ s }}</li></ul></div>
+            <div v-if="jdoParse.coreSkills.length" class="ai-score-section"><strong>核心技能</strong><ul><li v-for="(s,i) in jdoParse.coreSkills" :key="i">{{ s }}</li></ul></div>
+            <div v-if="jdoParse.tools.length" class="ai-score-section"><strong>工具平台</strong><ul><li v-for="(s,i) in jdoParse.tools" :key="i">{{ s }}</li></ul></div>
+            <div v-if="jdoParse.bonuses.length" class="ai-score-section"><strong>加分项</strong><ul><li v-for="(s,i) in jdoParse.bonuses" :key="i">{{ s }}</li></ul></div>
+            <div v-if="jdoParse.eliminationRisks.length" class="ai-score-section"><strong>淘汰风险</strong><ul><li v-for="(s,i) in jdoParse.eliminationRisks" :key="i" class="ai-weakness-item">{{ s }}</li></ul></div>
+            <div v-if="jdoParse.keywords.length" class="ai-score-section">
+              <strong>关键词权重</strong>
+              <ul>
+                <li v-for="(k,i) in jdoParse.keywords" :key="i">
+                  {{ k.keyword }} <span class="ai-jdo-weight" :class="`w-${k.weight}`">{{ k.weight }}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 证据映射结果 -->
+        <div v-if="jdoMappings.length" class="ai-result">
+          <div class="ai-result-header"><span>② 证据映射</span></div>
+          <div class="ai-result-content">
+            <div
+              v-for="(m, i) in jdoMappings"
+              :key="i"
+              class="ai-jdo-map"
+              :class="`st-${m.status}`"
+            >
+              <div class="ai-jdo-map-head">
+                <span class="ai-jdo-badge">{{ evidenceStatusLabel(m.status) }}</span>
+                <span class="ai-jdo-kw">{{ m.keyword }}</span>
+              </div>
+              <div class="ai-jdo-evidence">证据：{{ m.evidence }}</div>
+              <div v-if="m.suggestion" class="ai-jdo-sug">建议：{{ m.suggestion }}</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 缺口追问结果 -->
+        <div v-if="jdoQuestions.length" class="ai-result">
+          <div class="ai-result-header">
+            <span>③ 缺口追问（可回答后回填上方「补充素材」）</span>
+          </div>
+          <div class="ai-result-content">
+            <ol class="ai-jdo-q">
+              <li v-for="(q, i) in jdoQuestions" :key="i">{{ q }}</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- 重写结果 + 回填 -->
+        <div v-if="jdoResult" class="ai-result">
+          <div class="ai-result-header">
+            <span>④ 简历重写</span>
+            <div class="ai-result-actions">
+              <Button class="ai-result-btn" @click="applyJdOptimize" tip="回填到自由编排模块">回填全部</Button>
+            </div>
+          </div>
+          <div class="ai-result-content">
+            <div v-for="mod in jdoResult.modules" :key="mod.id" class="ai-opt-module">
+              <strong>{{ moduleTitle(mod.id) }}</strong>
+              <p v-for="(it, i) in mod.items" :key="i">{{ it }}</p>
+            </div>
+            <div v-if="jdoResult.suggestedModules?.length" class="ai-score-section">
+              <strong>建议新增模块：</strong>
+              <ul>
+                <li v-for="(s, i) in jdoResult.suggestedModules" :key="i">
+                  <strong>{{ s.title }}</strong>（{{ s.type }}）：{{ s.content }}
+                  <Button class="ai-result-btn" @click="addSuggestedModule(s)">新增</Button>
+                </li>
+              </ul>
+            </div>
+            <div v-if="jdoResult.actionPlan.length" class="ai-score-section">
+              <strong>改进行动清单：</strong>
+              <ul><li v-for="(s, i) in jdoResult.actionPlan" :key="i">{{ s }}</li></ul>
+            </div>
+          </div>
+        </div>
       </template>
 
       <!-- Result Display -->
@@ -353,8 +498,7 @@
 
 <script setup lang="ts">
 import Button from './ui/Button.vue'
-import { TabsList, TabsRoot, TabsTrigger } from 'reka-ui'
-import { ref, computed, reactive } from 'vue'
+import { ref, computed, reactive, watch } from 'vue'
 import { useResumeStore } from '../stores/resume'
 import {
   loadAiConfig, saveAiConfig, getDefaultAiConfig,
@@ -362,13 +506,68 @@ import {
   aiSummarizeResume, aiAnalyzeJDMatch, aiOptimizeResume, buildResumeText,
   type AiConfig,
 } from '../utils/ai'
+import {
+  parseJd, mapEvidence, askFollowups, rewriteResume, buildModuleTextWithIds,
+  evidenceStatusLabel,
+  type JdParseResult, type EvidenceMapping, type JdOptimizeResult,
+} from '../utils/jdOptimizer'
 import { showToast } from '../utils/toast'
 
 const store = useResumeStore()
 
+// ---- 三段式分组 ----
+type GroupKey = 'write' | 'review' | 'improve'
+type FeatureKey = 'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize' | 'jd-optimize'
+
+const groups: { key: GroupKey; label: string }[] = [
+  { key: 'write', label: '写' },
+  { key: 'review', label: '评' },
+  { key: 'improve', label: '改' },
+]
+
+// 每组下的功能按钮（icon 用内联 svg）
+const features: Record<GroupKey, { key: FeatureKey; label: string; icon: string }[]> = {
+  write: [
+    { key: 'generate', label: 'AI 生成', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>' },
+    { key: 'polish', label: '润色条目', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' },
+  ],
+  review: [
+    { key: 'ai-score', label: 'AI 评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 4 2-7L2 9h7z"/></svg>' },
+    { key: 'jd', label: 'JD 匹配度', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+  ],
+  improve: [
+    { key: 'optimize', label: '一键优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>' },
+    { key: 'jd-optimize', label: 'JD 优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" transform="translate(-2 -1)"/></svg>' },
+    { key: 'summary', label: '摘要亮点', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' },
+  ],
+}
+
+function featuresOf(g: GroupKey) {
+  return features[g]
+}
+
+// 当前选中的分组 + 功能
+const activeGroup = ref<GroupKey>('write')
+const activeFeature = ref<FeatureKey>('generate')
+
+// 外部请求跳转（如 PhaseBar 的「AI 优化」→ jd-optimize）
+watch(() => store.requestAiTab, (tab) => {
+  if (!tab) return
+  const groupFor: Partial<Record<FeatureKey, GroupKey>> = {
+    generate: 'write', polish: 'write',
+    'ai-score': 'review', jd: 'review',
+    optimize: 'improve', 'jd-optimize': 'improve', summary: 'improve',
+  }
+  const g = groupFor[tab as FeatureKey]
+  if (g) {
+    activeGroup.value = g
+    activeFeature.value = tab as FeatureKey
+  }
+  store.requestAiTab = ''
+})
+
 // ---- State ----
 const showConfig = ref(false)
-const activeTab = ref<'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize'>('generate')
 const isGenerating = ref(false)
 const isPolishing = ref(false)
 const isAiScoring = ref(false)
@@ -399,15 +598,6 @@ function retry() {
   errorState.value = null
   retryFn.value?.()
 }
-
-const tabs = [
-  { key: 'generate', label: '生成' },
-  { key: 'polish', label: '润色' },
-  { key: 'optimize', label: '优化' },
-  { key: 'jd', label: 'JD匹配' },
-  { key: 'summary', label: '摘要' },
-  { key: 'ai-score', label: 'AI评分' },
-]
 
 // ---- AI Config ----
 const aiConfig = ref<AiConfig | null>(loadAiConfig())
@@ -449,10 +639,17 @@ function saveConfig() {
 
 // ---- Generate ----
 const genForm = reactive({
-  jobTitle: '',
   company: '',
-  jdText: '',
   customPrompt: '',
+})
+// 目标岗位 / JD 提升为全局 store 状态：与 DescWithToolbar 共享、持久化，免重复粘贴
+const genJobTitle = computed<string>({
+  get: () => store.targetRole,
+  set: (v: string) => { store.targetRole = v },
+})
+const genJdText = computed<string>({
+  get: () => store.jobDescription,
+  set: (v: string) => { store.jobDescription = v },
 })
 
 async function handleGenerate() {
@@ -465,19 +662,19 @@ async function handleGenerate() {
   const signal = abortController.value.signal
 
   try {
-    if (genForm.jdText && genForm.jobTitle) {
+    if (genJdText.value && genJobTitle.value) {
       // Generate from JD
       resultText.value = await aiGenerateFromJD(
         aiConfig.value,
-        genForm.jobTitle,
+        genJobTitle.value,
         genForm.company,
-        genForm.jdText,
+        genJdText.value,
         signal,
         (d) => { resultText.value += d },
       )
     } else {
       // General generation
-      const prompt = genForm.customPrompt || `请为以下职位生成工作经历描述：${genForm.jobTitle} ${genForm.company ? 'at ' + genForm.company : ''}`
+      const prompt = genForm.customPrompt || `请为以下职位生成工作经历描述：${genJobTitle.value} ${genForm.company ? 'at ' + genForm.company : ''}`
       const context = store.modules.map(m => `${m.title}: ${m.items.map(i => Object.values(i).filter(v => typeof v === 'string').join(' ')).join('; ')}`).join('\n')
       resultText.value = await aiGenerateContent(
         aiConfig.value,
@@ -547,7 +744,8 @@ async function handlePolish() {
 }
 
 // ---- AI Score ----
-const aiScoreJob = ref('')
+// AI 评分（ATS 友好度近似检查）目标岗位接管全局 store
+const aiScoreJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
 const aiScoreColor = computed(() => {
   if (!aiScoreResult.value) return '#6b7280'
   const s = aiScoreResult.value.score
@@ -595,7 +793,7 @@ async function handleAiScore() {
 }
 
 // ---- Summary (摘要 / 个人亮点) ----
-const summaryJob = ref('')
+const summaryJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
 const isSummarizing = ref(false)
 const summaryResult = ref<{ summary: string; highlight: string } | null>(null)
 
@@ -637,8 +835,9 @@ function copyText(t: string) {
 }
 
 // ---- JD Match (JD 匹配度分析) ----
-const jdJob = ref('')
-const jdText = ref('')
+// 目标岗位 / JD 接管全局 store，与 DescWithToolbar 等共享、持久化
+const jdJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
+const jdText = computed<string>({ get: () => store.jobDescription, set: (v: string) => { store.jobDescription = v } })
 const isAnalyzingJd = ref(false)
 const jdResult = ref<{ score: number; matched: string[]; missing: string[]; suggestions: string[] } | null>(null)
 
@@ -680,7 +879,8 @@ async function handleJdMatch() {
 }
 
 // ---- Optimize (一键优化整份简历) ----
-const optJob = ref('')
+// 目标岗位接管全局 store
+const optJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
 const isOptimizing = ref(false)
 const optimizeResult = ref<{ modules: { id: string; items: string[] }[]; actionPlan: string[] } | null>(null)
 
@@ -734,6 +934,100 @@ function applyOptimize() {
   }
   if (applied) {
     showToast({ type: 'success', title: '已应用优化', description: `更新了 ${applied} 条内容` })
+  }
+}
+
+// ---- JD Optimize (resume-jd-optimizer-cn workflow) ----
+const jdoJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
+const jdoJdText = computed<string>({ get: () => store.jobDescription, set: (v: string) => { store.jobDescription = v } })
+const jdoExtra = ref('')
+const isJdoRunning = ref(false)
+const jdoStage = ref<'' | 'parse' | 'map' | 'ask' | 'rewrite'>('')
+const jdoParse = ref<JdParseResult | null>(null)
+const jdoMappings = ref<EvidenceMapping[]>([])
+const jdoQuestions = ref<string[]>([])
+const jdoResult = ref<JdOptimizeResult | null>(null)
+
+type JdoStageKey = 'parse' | 'map' | 'ask' | 'rewrite'
+function isStageDone(stage: JdoStageKey): boolean {
+  const order: JdoStageKey[] = ['parse', 'map', 'ask', 'rewrite']
+  const cur = jdoStage.value === '' ? -1 : order.indexOf(jdoStage.value)
+  return cur > order.indexOf(stage)
+}
+
+async function handleJdOptimize() {
+  if (!aiConfig.value || !jdoJdText.value.trim()) return
+  retryFn.value = handleJdOptimize
+  errorState.value = null
+  isJdoRunning.value = true
+  abortController.value = new AbortController()
+  const signal = abortController.value.signal
+
+  const resumeText = buildModuleTextWithIds(store.modules)
+  const targetJob = jdoJob.value || undefined
+
+  try {
+    // Stage 1: parse JD (always)
+    if (!jdoParse.value) {
+      jdoStage.value = 'parse'
+      jdoParse.value = await parseJd(aiConfig.value, jdoJdText.value, targetJob, signal)
+    }
+    // Stage 2: evidence mapping
+    if (jdoParse.value && jdoMappings.value.length === 0) {
+      jdoStage.value = 'map'
+      jdoMappings.value = await mapEvidence(aiConfig.value, jdoParse.value, resumeText, signal)
+    }
+    // Stage 3: follow-up questions
+    if (jdoParse.value && jdoMappings.value.length && jdoQuestions.value.length === 0) {
+      jdoStage.value = 'ask'
+      jdoQuestions.value = await askFollowups(aiConfig.value, jdoParse.value, jdoMappings.value, signal)
+    }
+    // Stage 4: rewrite
+    if (jdoParse.value && jdoMappings.value.length && !jdoResult.value) {
+      jdoStage.value = 'rewrite'
+      jdoResult.value = await rewriteResume(
+        aiConfig.value, jdoParse.value, resumeText, jdoExtra.value.trim(), signal,
+      )
+    }
+    jdoStage.value = ''
+    errorState.value = null
+  } catch (err: unknown) {
+    handleErr(err)
+  } finally {
+    isJdoRunning.value = false
+  }
+}
+
+function applyJdOptimize() {
+  if (!jdoResult.value) return
+  let applied = 0
+  for (const rm of jdoResult.value.modules) {
+    const mod = store.modules.find(m => m.id === rm.id)
+    if (!mod) continue
+    const field = itemTextField(mod.type)
+    rm.items.forEach((text, idx) => {
+      const item = mod.items[idx]
+      if (item && text.trim()) {
+        store.updateItem(mod.id, item.id, field, text.trim())
+        applied++
+      }
+    })
+  }
+  if (applied) {
+    showToast({ type: 'success', title: '已回填', description: `更新了 ${applied} 条内容到自由编排模块` })
+  }
+}
+
+function addSuggestedModule(s: { title: string; type: string; content: string }) {
+  const type = (['skill', 'strength', 'custom'].includes(s.type) ? s.type : 'custom') as 'skill' | 'strength' | 'custom'
+  const id = store.addModule(type, s.title)
+  if (id) {
+    // 用 content 作为模块首条内容提示
+    const mod = store.modules.find(m => m.id === id)
+    if (mod && mod.items[0]) {
+      store.updateItem(id, mod.items[0].id, 'content', s.content)
+    }
+    showToast({ type: 'success', title: '已新增模块', description: s.title })
   }
 }
 

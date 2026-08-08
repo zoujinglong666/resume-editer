@@ -1,15 +1,17 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import piniaPluginPersistedstate from 'pinia-plugin-persistedstate'
-import App from './App.vue'
+import RootApp from './RootApp.vue'
+import router from './router'
 import './style.css'
 import './ui.css'
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
 
-const app = createApp(App)
+const app = createApp(RootApp)
 app.use(pinia)
+app.use(router)
 
 /**
  * Format plain text to HTML: convert \n to <br>, detect numbered/bulleted lists.
@@ -90,10 +92,11 @@ app.directive('sync-html', {
   },
   updated(el: HTMLElement, binding) {
     if (binding.value === binding.oldValue) return
-    // Don't override if user is actively editing this exact element
-    if (document.activeElement === el) return
     const { value, list } = normalizeSyncHtmlBinding(binding.value)
     const newVal = formatTextForHtml(value ?? '', list)
+    // 用户正在编辑该元素且新值非空时跳过，避免光标跳动；
+    // 但清空（新值为空，如删除按钮场景）时始终强制同步，确保清除生效。
+    if (value && document.activeElement === el) return
     if (el.innerHTML !== newVal) {
       el.innerHTML = newVal
     }

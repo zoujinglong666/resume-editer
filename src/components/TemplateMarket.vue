@@ -142,7 +142,7 @@ const builtInTemplates: BuiltInTemplate[] = [
     icon: '⚛️',
     category: 'tech',
     tags: ['前端', 'React', 'Vue'],
-    previewColor: 'linear-gradient(135deg, #4B48A0 0%, #6366F1 100%)',
+    previewColor: 'linear-gradient(135deg, #0F7E6C 0%, #2BB39A 100%)',
     file: 'frontend-engineer.json',
   },
   {

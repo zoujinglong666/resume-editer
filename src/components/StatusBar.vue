@@ -29,6 +29,10 @@
 
     <!-- Right -->
     <span class="flex items-center" style="gap: var(--normal-gap);">
+      <Button class="ui-chip" tip="返回首页 / 营销页" @click="$emit('home')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5"/><path d="M5 10v10h14V10"/></svg>
+        首页
+      </Button>
       <Transition name="flash">
         <span v-if="showUndoToast" class="undo-toast">
           已删除「{{ store.lastDeleted?.label }}」
@@ -65,6 +69,7 @@ import { useResumeStore } from '../stores/resume'
 
 defineProps<{ charCount: number }>()
 const store = useResumeStore()
+const emit = defineEmits(['home'])
 
 const showSavedFlash = ref(false)
 let flashTimer: ReturnType<typeof setTimeout> | null = null

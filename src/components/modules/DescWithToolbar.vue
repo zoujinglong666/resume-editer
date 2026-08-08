@@ -65,12 +65,75 @@
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
         </Button>
       </Tip>
+
+      <div class="desc-mini-sep"></div>
+
+      <!-- AI 帮我写 -->
+      <Tip text="AI 帮我写这段">
+        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" @click="openAi">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/></svg>
+        </Button>
+      </Tip>
     </div>
+
+    <!-- AI 写内容弹层 -->
+    <Teleport to="body">
+      <div v-if="aiOpen" class="ai-write-mask" @click.self="closeAi">
+        <div class="ai-write-pop">
+          <div class="ai-write-head">
+            <span class="ai-write-title">✨ AI 帮我写{{ aiLabel ? '：' + aiLabel : '' }}</span>
+            <button class="ai-write-x" @click="closeAi">×</button>
+          </div>
+
+          <label class="ai-write-field">
+            <span class="ai-write-label">这段要写什么（可选）</span>
+            <input
+              v-model="aiInstruction"
+              class="ai-write-input"
+              placeholder="例如：突出数据增长与团队协作，3 条要点"
+              @keydown.enter="runAi"
+            />
+          </label>
+
+          <label class="ai-write-field">
+            <span class="ai-write-label">目标岗位（可选，用于对齐 JD）</span>
+            <input
+              v-model="aiTargetJob"
+              class="ai-write-input"
+              placeholder="例如：高级前端工程师"
+              @keydown.enter="runAi"
+            />
+          </label>
+
+          <div class="ai-write-result" :class="{ streaming: aiStreaming }">
+            <div v-if="aiError" class="ai-write-error">{{ aiError }}</div>
+            <template v-else-if="aiResult || aiStreaming">
+              <div class="ai-write-result-text" v-html="renderResult()"></div>
+              <div v-if="aiStreaming" class="ai-write-cursor">▍</div>
+            </template>
+            <div v-else class="ai-write-placeholder">
+              描述你想要的要点或岗位，AI 会基于{{ aiContext ? '已有信息' : '通用经验' }}生成专业简历内容。
+            </div>
+          </div>
+
+          <div class="ai-write-actions">
+            <Button class="ai-write-btn" :disabled="aiStreaming" @click="runAi">
+              {{ aiStreaming ? '生成中…' : (aiResult ? '重新生成' : '生成') }}
+            </Button>
+            <Button
+              class="ai-write-btn ai-write-btn-primary"
+              :disabled="!aiResult || aiStreaming"
+              @click="applyAi"
+            >填入此段</Button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
 
     <!-- Content Editable Area -->
     <div
       ref="editorEl"
-      class="item-desc"
+      class="item-desc desc-self-toolbar"
       contenteditable="true"
       :data-placeholder="placeholder"
       @focus="onFocus"
@@ -87,21 +150,99 @@
 <script setup lang="ts">
 import Button from '../ui/Button.vue'
 import Tip from '../ui/Tip.vue'
-import { ref, reactive, nextTick } from 'vue'
+import { ref, reactive, nextTick, computed } from 'vue'
 import { handleListEnter, isCursorInListItem, handlePaste } from '../../utils/smartPaste'
+import { useResumeStore } from '../../stores/resume'
 
 const props = defineProps<{
   modelValue: string
   placeholder?: string
+  /** 给 AI 的上下文（该模块已有信息），用于生成更贴合的内容 */
+  aiContext?: string
+  /** AI 弹层标题用的字段名，如「工作经历描述」 */
+  aiLabel?: string
 }>()
 
 const emit = defineEmits<{
   'update:modelValue': [value: string]
   'blur': [e: FocusEvent]
+  'ai-apply': [value: string]
 }>()
+
+const store = useResumeStore()
 
 const editorEl = ref<HTMLElement | null>(null)
 const focused = ref(false)
+
+// ---- AI 帮我写 ----
+import { loadAiConfig, aiGenerateContent } from '../../utils/ai'
+const aiOpen = ref(false)
+const aiInstruction = ref('')
+// 目标岗位直接代理全局 store（与 AiPanel 共享、持久化，免重复手填）
+const aiTargetJob = computed<string>({
+  get: () => store.targetRole,
+  set: (v: string) => { store.targetRole = v },
+})
+const aiResult = ref('')
+const aiStreaming = ref(false)
+const aiError = ref('')
+
+function openAi() {
+  aiOpen.value = true
+  aiResult.value = ''
+  aiError.value = ''
+  aiInstruction.value = ''
+}
+function closeAi() {
+  if (aiStreaming.value) return
+  aiOpen.value = false
+}
+function renderResult(): string {
+  // 把换行转成 <br>，保留 AI 流式输出的可读性
+  return aiResult.value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>')
+}
+async function runAi() {
+  if (aiStreaming.value) return
+  const cfg = loadAiConfig()
+  if (!cfg || !cfg.apiKey) {
+    aiError.value = '请先在右侧 AI 助手面板配置 API Key'
+    return
+  }
+  aiError.value = ''
+  aiResult.value = ''
+  aiStreaming.value = true
+  const ctxParts: string[] = []
+  if (props.aiContext) ctxParts.push(props.aiContext)
+  // 全局目标岗位（来自 AiPanel / 上次填写，已持久化）
+  const targetRole = (aiTargetJob.value || store.targetRole || '').trim()
+  if (targetRole) ctxParts.push(`目标岗位：${targetRole}`)
+  // 全局 JD：自动对齐，用户无需每次粘贴
+  const jd = (store.jobDescription || '').trim()
+  if (jd) ctxParts.push(`目标职位描述（JD）：\n${jd}`)
+  const context = ctxParts.join('\n')
+  const prompt = aiInstruction.value.trim()
+    ? `请为简历的「${props.aiLabel || '这段内容'}」撰写内容。要求：${aiInstruction.value.trim()}`
+    : `请为简历的「${props.aiLabel || '这段内容'}」写一段专业、突出量化成果的内容。`
+  try {
+    const text = await aiGenerateContent(cfg, prompt, context || undefined, undefined, (delta) => {
+      aiResult.value += delta
+    })
+    if (!aiResult.value && text) aiResult.value = text
+  } catch (e: any) {
+    aiError.value = e?.message || 'AI 生成失败，请重试'
+  } finally {
+    aiStreaming.value = false
+  }
+}
+function applyAi() {
+  if (!aiResult.value) return
+  emit('ai-apply', aiResult.value)
+  aiOpen.value = false
+}
 
 // All button states (kept in sync with selection)
 const states = reactive({
@@ -320,5 +461,140 @@ function onKeydown(e: KeyboardEvent) {
 .item-desc :deep(ol > li::marker) {
   color: var(--primary-500, #6366f1);
   font-weight: 600;
+}
+
+/* ===== AI 帮我写 弹层 ===== */
+.desc-mini-btn-ai {
+  color: var(--primary-600, #4f46e5);
+}
+.desc-mini-btn-ai:hover {
+  background: var(--primary-50, #eef2ff);
+  color: var(--primary-700, #4338ca);
+}
+.ai-write-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(15, 22, 30, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ai-write-pop {
+  width: 100%;
+  max-width: 460px;
+  background: var(--surface-color, #fff);
+  border: 1px solid var(--hairline, rgba(0,0,0,0.08));
+  border-radius: 16px;
+  box-shadow: 0 24px 60px -16px rgba(15, 30, 40, 0.35);
+  padding: 20px;
+  animation: aiPopIn 0.14s ease;
+}
+@keyframes aiPopIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.ai-write-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.ai-write-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary, #1a1a2e);
+}
+.ai-write-x {
+  width: 28px; height: 28px;
+  border: none; border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted, #94a3b8);
+  font-size: 20px; line-height: 1;
+  cursor: pointer;
+}
+.ai-write-x:hover { background: rgba(0,0,0,0.05); }
+.ai-write-field {
+  display: block;
+  margin-bottom: 10px;
+}
+.ai-write-label {
+  display: block;
+  font-size: 12px;
+  color: var(--text-secondary, #575a6b);
+  margin-bottom: 4px;
+}
+.ai-write-input {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.12));
+  border-radius: 9px;
+  font-size: 13px;
+  color: var(--text-primary, #1a1a2e);
+  background: var(--surface-sunken, #f6f8f9);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+.ai-write-input:focus {
+  border-color: var(--primary-500, #6366f1);
+}
+.ai-write-result {
+  min-height: 120px;
+  max-height: 240px;
+  overflow-y: auto;
+  padding: 12px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.08));
+  border-radius: 10px;
+  background: var(--surface-sunken, #f6f8f9);
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-primary, #1a1a2e);
+  margin-bottom: 12px;
+}
+.ai-write-result.streaming {
+  background: color-mix(in srgb, var(--primary-50, #eef2ff) 40%, var(--surface-sunken, #f6f8f9));
+}
+.ai-write-result-text { white-space: normal; }
+.ai-write-cursor {
+  display: inline-block;
+  color: var(--primary-500, #6366f1);
+  animation: aiBlink 1s steps(2) infinite;
+}
+@keyframes aiBlink { 50% { opacity: 0; } }
+.ai-write-placeholder {
+  color: var(--text-muted, #94a3b8);
+  font-size: 13px;
+}
+.ai-write-error {
+  color: #ef4444;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.ai-write-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+.ai-write-btn {
+  padding: 9px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--hairline, rgba(0,0,0,0.12));
+  background: var(--surface-color, #fff);
+  color: var(--text-secondary, #575a6b);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ai-write-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ai-write-btn:not(:disabled):hover { border-color: var(--primary-400, #818cf8); }
+.ai-write-btn-primary {
+  background: var(--primary-600, #4f46e5);
+  color: #fff;
+  border-color: var(--primary-600, #4f46e5);
+}
+.ai-write-btn-primary:not(:disabled):hover {
+  background: var(--primary-700, #4338ca);
 }
 </style>

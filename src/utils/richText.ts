@@ -14,9 +14,15 @@ export function saveSelection(): void {
   const sel = window.getSelection()
   if (sel && sel.rangeCount > 0) {
     const range = sel.getRangeAt(0)
-    // 仅当选区在可编辑元素内才保存，避免污染
-    if (range.startContainer && getRichEditableRoot()) {
-      savedRange = range.cloneRange()
+    if (!range.startContainer) return
+    // 仅当选区位于可编辑元素内才保存，避免污染（内联编辑器与画布预览均适用）
+    let node: Node | null = range.startContainer
+    while (node && node !== document.body && node !== document.documentElement) {
+      if (node instanceof HTMLElement && node.isContentEditable) {
+        savedRange = range.cloneRange()
+        return
+      }
+      node = node.parentNode
     }
   }
 }
@@ -36,6 +42,8 @@ export function getRichEditableRoot(): HTMLElement | null {
   let node: Node | null = sel.anchorNode
   while (node && node !== document.body && node !== document.documentElement) {
     if (node instanceof HTMLElement && node.isContentEditable && node.classList.contains('rich-editable')) {
+      // 跳过自带工具栏的模块内编辑器（DescWithToolbar），避免与全局浮动工具栏重叠
+      if (node.classList.contains('desc-self-toolbar')) return null
       return node
     }
     node = node.parentNode

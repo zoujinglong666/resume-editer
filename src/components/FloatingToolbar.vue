@@ -43,14 +43,14 @@
     <span class="ft-divider"></span>
 
     <Tip text="文字颜色">
-      <Button type="button" class="ft-btn ft-color-btn" @click="openColor('foreColor')">
+      <Button type="button" class="ft-btn ft-color-btn" :class="{ active: foreActive }" @click="openColor('foreColor')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3L5 14h12l-4-11z"/><path d="M7 14l-1.5 4h11L15 14"/><path d="M5 21h13"/></svg>
         <span class="ft-color-bar" :style="{ background: foreDisplay }"></span>
         <input ref="foreRef" type="color" class="ft-color-input" @input="onColor($event, 'foreColor')" @change="onColor($event, 'foreColor')" />
       </Button>
     </Tip>
     <Tip text="背景高亮">
-      <Button type="button" class="ft-btn ft-color-btn" @click="openColor('hiliteColor')">
+      <Button type="button" class="ft-btn ft-color-btn" :class="{ active: hiliteActive }" @click="openColor('hiliteColor')">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/><path d="M15 3h6v6"/><path d="M16 2 22 8"/></svg>
         <span class="ft-color-bar" :style="{ background: hiliteDisplay }"></span>
         <input ref="hiliteRef" type="color" class="ft-color-input" @input="onColor($event, 'hiliteColor')" @change="onColor($event, 'hiliteColor')" />
@@ -75,7 +75,7 @@
 <script setup lang="ts">
 import Button from './ui/Button.vue'
 import Tip from './ui/Tip.vue'
-import { ref, reactive, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import {
   getRichEditableRoot,
   saveSelection,
@@ -108,6 +108,16 @@ const states = reactive<RichState>({
 
 const foreDisplay = ref('#000000')
 const hiliteDisplay = ref('#ffeb3b')
+
+// 颜色按钮是否处于"已激活"高亮态（区分默认黑/透明）
+const foreActive = computed(() => {
+  const v = states.foreColor
+  return typeof v === 'string' && v !== '' && v !== 'rgb(0, 0, 0)' && v.toLowerCase() !== 'transparent'
+})
+const hiliteActive = computed(() => {
+  const v = states.hiliteColor
+  return typeof v === 'string' && v !== '' && v.toLowerCase() !== 'transparent'
+})
 
 function refresh() {
   const root = getRichEditableRoot()

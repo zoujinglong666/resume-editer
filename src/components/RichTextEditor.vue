@@ -63,7 +63,7 @@
       <div class="rte-divider"></div>
 
       <div class="rte-color-wrap">
-        <Button type="button" class="rte-btn rte-color-btn" tip="文字颜色" @click="openColorPicker('foreColor')">
+        <Button type="button" class="rte-btn rte-color-btn" :class="{ active: foreActive }" tip="文字颜色" @click="openColorPicker('foreColor')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3L5 14h12l-4-11z"/><path d="M7 14l-1.5 4h11L15 14"/><path d="M5 21h13"/></svg>
           <span class="rte-color-bar" :style="{ background: foreColorDisplay }"></span>
         </Button>
@@ -77,7 +77,7 @@
       </div>
 
       <div class="rte-color-wrap">
-        <Button type="button" class="rte-btn rte-color-btn" tip="背景高亮" @click="openColorPicker('hiliteColor')">
+        <Button type="button" class="rte-btn rte-color-btn" :class="{ active: hiliteActive }" tip="背景高亮" @click="openColorPicker('hiliteColor')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/><path d="M15 3h6v6"/><path d="M16 2 22 8"/></svg>
           <span class="rte-color-bar" :style="{ background: hiliteColorDisplay }"></span>
         </Button>
@@ -187,6 +187,16 @@ const foreColorDisplay = computed(() => {
 const hiliteColorDisplay = computed(() => {
   const v = states.value.hiliteColor
   return (typeof v === 'string' && v) ? v : 'transparent'
+})
+
+// 颜色按钮是否处于"已激活"高亮态（区分默认黑/透明）
+const foreActive = computed(() => {
+  const v = states.value.foreColor
+  return typeof v === 'string' && v !== '' && v !== 'rgb(0, 0, 0)' && v.toLowerCase() !== 'transparent'
+})
+const hiliteActive = computed(() => {
+  const v = states.value.hiliteColor
+  return typeof v === 'string' && v !== '' && v.toLowerCase() !== 'transparent'
 })
 
 let isTyping = false

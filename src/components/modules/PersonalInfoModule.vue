@@ -18,9 +18,9 @@
           class="flex items-center"
           style="gap: var(--normal-gap); margin-bottom: var(--space-1);"
         >
-          <component
+          <BaseIcon
             v-if="getFieldIcon(item, 'position')"
-            :is="getLucideIcon(getFieldIcon(item, 'position'))"
+            :name="getFieldIcon(item, 'position')"
             class="personal-field-icon"
           />
           <div
@@ -32,78 +32,121 @@
           >{{ item.position }}</div>
         </div>
 
-        <!-- Dynamic Info Row: only show fields that have a value -->
+        <!-- Dynamic Info Row: 联系信息（横排） -->
         <div v-if="visibleContactFields(item).length > 0" class="personal-info-row">
           <template v-for="field in visibleContactFields(item)" :key="field.id">
-            <span v-if="item[field.key]" class="personal-info-item has-value">
-              <component
+            <span class="personal-info-item" :class="{ 'personal-field-empty': !item[field.key] }">
+              <BaseIcon
                 v-if="field.icon"
-                :is="getLucideIcon(field.icon)"
+                :name="field.icon"
                 class="personal-field-icon"
               />
+              <select
+                v-if="field.type === 'select'"
+                class="personal-select"
+                :value="item[field.key] || ''"
+                @change="onSelectChange(item.id, field.key, $event)"
+              >
+                <option value="" disabled>{{ field.label }}</option>
+                <option v-for="opt in (field.options || [])" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+              <input
+                v-else-if="field.type === 'date'"
+                type="month"
+                class="personal-date-input"
+                :value="item[field.key] || ''"
+                @change="onDateChange(item.id, field.key, $event)"
+              />
               <span
+                v-else
                 contenteditable="true"
+                class="personal-info-value"
+                v-sync-html="item[field.key]"
                 :data-placeholder="field.label"
                 @blur="updateField(item.id, field.key, $event)"
                 @paste="onPaste"
-              >{{ item[field.key] }}</span>
+              ></span>
               <!-- Hover Delete Button (edit mode only) -->
-              <Button
+              <button
+                type="button"
                 class="personal-field-delete-btn no-print"
+                :title="'清除' + field.label"
+                @mousedown.prevent
                 @click.stop="clearField(item.id, field.key)"
-                :tip="'清除' + field.label"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
                   <line x1="6" y1="6" x2="18" y2="18"></line>
                 </svg>
-              </Button>
+              </button>
             </span>
           </template>
         </div>
 
-        <!-- Custom Fields (non-builtin, non-contact, displayed as individual rows) -->
+        <!-- 其他信息（横排换行，不显示 label，保持简洁） -->
         <div
-          v-for="field in visibleCustomRowFields(item)"
-          :key="field.id"
-          class="personal-custom-row"
+          v-if="visibleCustomRowFields(item).length > 0"
+          class="personal-extra-row"
         >
-          <component
-            v-if="field.icon"
-            :is="getLucideIcon(field.icon)"
-            class="personal-field-icon"
-          />
-          <span class="personal-custom-label">{{ field.label }}：</span>
-          <span
-            contenteditable="true"
-            :data-placeholder="field.label"
-            @blur="updateField(item.id, field.key, $event)"
-            @paste="onPaste"
-          >{{ item[field.key] }}</span>
-          <!-- Hover Delete Button for custom fields -->
-          <Button
-            v-if="item[field.key]"
-            class="personal-field-delete-btn no-print"
-            @click.stop="clearField(item.id, field.key)"
-            :tip="'清除' + field.label"
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </Button>
+          <template v-for="field in visibleCustomRowFields(item)" :key="field.id">
+            <span class="personal-extra-item" :class="{ 'personal-field-empty': !item[field.key] }">
+              <BaseIcon
+                v-if="field.icon"
+                :name="field.icon"
+                class="personal-field-icon"
+              />
+              <select
+                v-if="field.type === 'select'"
+                class="personal-select"
+                :value="item[field.key] || ''"
+                @change="onSelectChange(item.id, field.key, $event)"
+              >
+                <option value="" disabled>{{ field.label }}</option>
+                <option v-for="opt in (field.options || [])" :key="opt" :value="opt">{{ opt }}</option>
+              </select>
+              <input
+                v-else-if="field.type === 'date'"
+                type="month"
+                class="personal-date-input"
+                :value="item[field.key] || ''"
+                @change="onDateChange(item.id, field.key, $event)"
+              />
+              <span
+                v-else
+                contenteditable="true"
+                class="personal-extra-value"
+                v-sync-html="item[field.key]"
+                :data-placeholder="field.label"
+                @blur="updateField(item.id, field.key, $event)"
+                @paste="onPaste"
+              ></span>
+              <!-- Hover Delete Button -->
+              <button
+                type="button"
+                class="personal-field-delete-btn no-print"
+                :title="'清除' + field.label"
+                @mousedown.prevent
+                @click.stop="clearField(item.id, field.key)"
+              >
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </span>
+          </template>
         </div>
 
         <!-- Summary -->
-        <div
+        <DescWithToolbar
           v-if="isFieldVisible(item, 'summary')"
-          class="personal-summary"
-          contenteditable="true"
-          :data-placeholder="'个人简介，简要介绍你的背景和优势...'"
+          :model-value="item.summary || ''"
+          placeholder="个人简介，简要介绍你的背景和优势..."
+          ai-label="个人简介"
+          :ai-context="buildItemContext(item)"
           @blur="updateField(item.id, 'summary', $event)"
-          @paste="onPaste"
-          v-sync-html="item.summary"
-        ></div>
+          @ai-apply="(t: string) => applyAiContent(item.id, 'summary', t)"
+        />
       </div>
     </div>
 
@@ -139,24 +182,8 @@ import { useResumeStore } from '../../stores/resume'
 import { showAlert } from '../../utils/confirm'
 import type { ResumeModule, ModuleItem, PersonalFieldConfig } from '../../types'
 import { handlePaste } from '../../utils/smartPaste'
-import {
-  Phone, Mail, MapPin, Globe, Link, Briefcase, User, MessageCircle,
-  Github, Linkedin, Calendar, Heart, Star, Award, BookOpen, Code,
-  Monitor, Smartphone, Send, AtSign, Hash, Rss, ExternalLink,
-  type LucideIcon
-} from 'lucide-vue-next'
-
-// Icon name → component mapping
-const ICON_MAP: Record<string, LucideIcon> = {
-  Phone, Mail, MapPin, Globe, Link, Briefcase, User, MessageCircle,
-  Github, Linkedin, Calendar, Heart, Star, Award, BookOpen, Code,
-  Monitor, Smartphone, Send, AtSign, Hash, Rss, ExternalLink,
-}
-
-function getLucideIcon(name?: string): LucideIcon | null {
-  if (!name) return null
-  return ICON_MAP[name] || null
-}
+import BaseIcon from '../BaseIcon.vue'
+import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -172,19 +199,34 @@ function normalizeHtml(html: string): string {
   return html
 }
 
+// 为缺省字段补齐 group/type（兼容旧数据）
+function normalizeField(f: PersonalFieldConfig): PersonalFieldConfig {
+  if (!f.group) {
+    if (['name', 'position', 'summary'].includes(f.key)) f.group = 'basic'
+    else if (CONTACT_ROW_KEYS.includes(f.key)) f.group = 'contact'
+    else f.group = 'extra'
+  }
+  if (!f.type) f.type = 'text'
+  // 出生年月使用日期（年月）选择器
+  if (f.key === 'birthDate') f.type = 'date'
+  return f
+}
+
 function getFieldsConfig(item: ModuleItem): PersonalFieldConfig[] {
   if (item.personalFields && Array.isArray(item.personalFields)) {
-    return [...item.personalFields].sort((a, b) => a.order - b.order)
+    return [...item.personalFields]
+      .map(normalizeField)
+      .sort((a, b) => (a.group || '').localeCompare(b.group || '') || a.order - b.order)
   }
   // Fallback: create default fields if not present
   return [
-    { id: 'pf_name', key: 'name', label: '姓名', icon: '', visible: true, order: 0, isBuiltin: true },
-    { id: 'pf_position', key: 'position', label: '职位', icon: 'Briefcase', visible: true, order: 1, isBuiltin: true },
-    { id: 'pf_phone', key: 'phone', label: '电话', icon: 'Phone', visible: true, order: 2, isBuiltin: true },
-    { id: 'pf_email', key: 'email', label: '邮箱', icon: 'Mail', visible: true, order: 3, isBuiltin: true },
-    { id: 'pf_location', key: 'location', label: '所在地', icon: 'MapPin', visible: true, order: 4, isBuiltin: false },
-    { id: 'pf_link', key: 'link', label: '个人网站', icon: 'Globe', visible: true, order: 5, isBuiltin: false },
-    { id: 'pf_summary', key: 'summary', label: '个人简介', icon: '', visible: true, order: 6, isBuiltin: true },
+    { id: 'pf_name', key: 'name', label: '姓名', icon: '', visible: true, order: 0, isBuiltin: true, group: 'basic' },
+    { id: 'pf_position', key: 'position', label: '职位', icon: 'Briefcase', visible: true, order: 1, isBuiltin: true, group: 'basic' },
+    { id: 'pf_phone', key: 'phone', label: '电话', icon: 'Phone', visible: true, order: 0, isBuiltin: true, group: 'contact' },
+    { id: 'pf_email', key: 'email', label: '邮箱', icon: 'Mail', visible: true, order: 1, isBuiltin: true, group: 'contact' },
+    { id: 'pf_location', key: 'location', label: '所在地', icon: 'MapPin', visible: true, order: 2, isBuiltin: false, group: 'contact' },
+    { id: 'pf_link', key: 'link', label: '个人网站', icon: 'Globe', visible: true, order: 3, isBuiltin: false, group: 'contact' },
+    { id: 'pf_summary', key: 'summary', label: '个人简介', icon: '', visible: true, order: 2, isBuiltin: true, group: 'basic' },
   ]
 }
 
@@ -203,20 +245,15 @@ function getFieldIcon(item: ModuleItem, key: string): string | undefined {
 
 function visibleContactFields(item: ModuleItem): PersonalFieldConfig[] {
   const fields = getFieldsConfig(item)
-  return fields.filter(f =>
-    CONTACT_ROW_KEYS.includes(f.key) &&
-    f.visible &&
-    f.key !== 'name' && f.key !== 'position' && f.key !== 'summary'
-  )
+  return fields.filter(f => f.group === 'contact' && f.visible)
 }
 
 function visibleCustomRowFields(item: ModuleItem): PersonalFieldConfig[] {
   const fields = getFieldsConfig(item)
   return fields.filter(f =>
-    !CONTACT_ROW_KEYS.includes(f.key) &&
+    f.group === 'extra' &&
     f.key !== 'name' && f.key !== 'position' && f.key !== 'summary' &&
-    f.visible &&
-    !f.isBuiltin
+    f.visible
   )
 }
 
@@ -226,6 +263,33 @@ function updateField(itemId: string, field: string, e: FocusEvent) {
   const raw = isRich ? target.innerHTML : target.innerText
   const value = isRich ? normalizeHtml(raw) : raw
   store.updateItem(props.module.id, itemId, field, value)
+}
+
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  if (item.name) parts.push(`姓名：${item.name}`)
+  if (item.position) parts.push(`目标职位：${item.position}`)
+  if (item.summary) parts.push(`已有简介：${item.summary.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
+}
+
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
+}
+
+function updateFieldValue(itemId: string, key: string, value: string) {
+  store.updateItem(props.module.id, itemId, key, value)
+}
+
+function onSelectChange(itemId: string, key: string, e: Event) {
+  const target = e.target as HTMLSelectElement
+  updateFieldValue(itemId, key, target.value)
+}
+
+function onDateChange(itemId: string, key: string, e: Event) {
+  const target = e.target as HTMLInputElement
+  // month 输入值为 "YYYY-MM"，空值则为 ''
+  updateFieldValue(itemId, key, target.value)
 }
 
 function clearField(itemId: string, fieldKey: string) {
@@ -318,9 +382,64 @@ function removeAvatar() {
   background: rgba(99, 102, 241, 0.06);
 }
 
-.personal-info-item.has-value:hover .personal-field-delete-btn {
+.personal-info-item:hover .personal-field-delete-btn {
   opacity: 1;
   visibility: visible;
+}
+
+.personal-info-value {
+  outline: none;
+  border-radius: 3px;
+  padding: 1px 3px;
+  transition: background 0.2s ease;
+}
+
+.personal-info-value:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.personal-info-value:focus {
+  background: var(--primary-50, #eef2ff);
+  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+}
+
+/* 下拉型字段（性别/政治面貌等） */
+.personal-select {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid var(--border-color, #d8dce6);
+  border-radius: 4px;
+  padding: 1px 4px;
+  outline: none;
+  cursor: pointer;
+  max-width: 160px;
+}
+
+.personal-select:focus {
+  border-color: var(--primary-color, #6366f1);
+  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+}
+
+/* 日期（年月）选择器 */
+.personal-date-input {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1px 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.personal-date-input:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.personal-date-input:focus {
+  border-color: var(--primary-color, #6366f1);
+  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
 }
 
 .personal-field-delete-btn {
@@ -340,6 +459,13 @@ function removeAvatar() {
   visibility: hidden;
   transition: all 0.15s ease;
   flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+}
+
+/* 让点击始终命中按钮本身，避免 SVG 子元素干扰 */
+.personal-field-delete-btn svg {
+  pointer-events: none;
 }
 
 .personal-field-delete-btn:hover {
@@ -411,33 +537,59 @@ function removeAvatar() {
   border-color: var(--primary-200);
 }
 
-.personal-custom-row {
+.personal-extra-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  gap: var(--editor-personal-row-gap-y) var(--editor-personal-row-gap-x);
   font-size: var(--font-size-sm);
   color: var(--text-secondary);
-  margin-bottom: 6px;
-  line-height: var(--line-height-relaxed);
+  margin-bottom: 8px;
+  padding: var(--editor-personal-row-py) var(--editor-personal-row-px);
+  border-radius: var(--editor-card-br);
+}
+
+.personal-extra-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
   position: relative;
-  padding: var(--editor-field-py) 6px;
+  padding: var(--editor-field-py) var(--editor-field-px);
   border-radius: var(--editor-field-br);
   transition: background 0.2s ease;
 }
 
-.personal-custom-row:hover {
-  background: rgba(99, 102, 241, 0.04);
+.personal-extra-item:hover {
+  background: rgba(99, 102, 241, 0.06);
 }
 
-.personal-custom-row:hover .personal-field-delete-btn {
+.personal-extra-item:hover .personal-field-delete-btn {
   opacity: 1;
   visibility: visible;
 }
 
-.personal-custom-label {
-  font-weight: 600;
-  color: var(--text-primary);
-  white-space: nowrap;
+.personal-extra-value {
+  outline: none;
+  border-radius: 3px;
+  padding: 1px 3px;
+  transition: background 0.2s ease;
+}
+
+.personal-extra-value:hover {
+  background: rgba(99, 102, 241, 0.06);
+}
+
+.personal-extra-value:focus {
+  background: var(--primary-50, #eef2ff);
+  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+}
+
+/* 打印时隐藏未填写的字段，避免留空标签 */
+@media print {
+  .personal-field-empty {
+    display: none !important;
+  }
 }
 
 .personal-avatar-wrapper {

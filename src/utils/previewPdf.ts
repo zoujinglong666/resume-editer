@@ -186,15 +186,44 @@ export function generatePreviewHtml(
 }
 
 /**
- * 导出简历为 PNG 图片：用干净的预览 HTML 离屏渲染，
- * 再用 html2canvas 截图下载。与屏幕编辑器 DOM 解耦，输出无编辑控件。
+ * 克隆画布内已渲染的简历 DOM（#resume-canvas），清理编辑态控件，
+ * 得到与屏幕「所见即所得」的纯净节点，供打印 / PNG 导出复用。
+ * 这样无论新模型（RenderNode）还是旧模型（modules），导出结果都=屏幕所见，
+ * 不再依赖 generatePreviewHtml 另起炉灶导致的版式漂移。
+ */
+export function cloneCanvasElement(): HTMLElement | null {
+  const src = document.getElementById('resume-canvas')
+  if (!src) return null
+  const clone = src.cloneNode(true) as HTMLElement
+  clone.removeAttribute('id')
+  clone.classList.add('export-clean')
+  // 解除画布的固定单页高度与裁剪，允许内容自然撑高（多页续页）
+  clone.style.overflow = 'visible'
+  clone.style.minHeight = 'auto'
+  clone.style.height = 'auto'
+  clone.style.maxHeight = 'none'
+  // 移除编辑态残留 class / 属性，避免影响渲染
+  clone.querySelectorAll('.is-selected, .sortable-ghost, .sortable-drag').forEach((el) => {
+    el.classList.remove('is-selected', 'sortable-ghost', 'sortable-drag')
+  })
+  // 去掉打印/导出不需要的控件
+  clone.querySelectorAll('.no-print').forEach((el) => el.remove())
+  clone.querySelectorAll('[contenteditable]').forEach((el) => {
+    el.removeAttribute('contenteditable')
+    el.classList.remove('desc-self-toolbar', 'rich-editable')
+  })
+  return clone
+}
+
+/**
+ * 导出简历为 PNG 图片：优先克隆画布真实 DOM（所见即所得），
+ * 再用 html2canvas 截图下载。若画布不可用则回退到独立预览 HTML。
  */
 export async function exportResumeImage(
   modules: ResumeModule[],
   avatar: AvatarConfig,
   config: { fontFamily: string; fontSize: number; lineHeight: number; pageMargin: number; primaryColor: string; marginTop?: number; marginRight?: number; marginBottom?: number; marginLeft?: number },
 ): Promise<void> {
-  const html = generatePreviewHtml(modules, avatar)
   // A4 宽度（96dpi ≈ 210mm）
   const pageWidth = 794
   const mt = config.marginTop ?? config.pageMargin ?? 12
@@ -214,15 +243,16 @@ export async function exportResumeImage(
   wrapper.style.lineHeight = String(config.lineHeight)
   wrapper.style.padding = `${mt}mm ${mr}mm ${mb}mm ${ml}mm`
   wrapper.style.boxSizing = 'border-box'
-  wrapper.innerHTML = html
-  document.body.appendChild(wrapper)
 
-  // 复制主题 CSS 变量，确保主色/描边等正确渲染
-  const rootStyles = getComputedStyle(document.documentElement)
-  for (const name of ['--primary-color', '--primary-600', '--primary-500', '--primary-400', '--primary-300', '--primary-200', '--text-primary', '--text-secondary', '--border-color', '--border-light', '--font-size-lg', '--module-gap', '--item-gap', '--space-1', '--space-2', '--space-3', '--line-height-relaxed']) {
-    const v = rootStyles.getPropertyValue(name)
-    if (v) wrapper.style.setProperty(name, v)
+  const canvasClone = cloneCanvasElement()
+  if (canvasClone) {
+    // 所见即所得：直接复用画布 DOM（已含真实 CSS 变量与版式）
+    wrapper.appendChild(canvasClone)
+  } else {
+    // 兜底：画布不存在时退回独立预览 HTML
+    wrapper.innerHTML = generatePreviewHtml(modules, avatar)
   }
+  document.body.appendChild(wrapper)
 
   try {
     const { default: html2canvas } = await import('html2canvas')

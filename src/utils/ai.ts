@@ -6,7 +6,7 @@
 import type { ResumeModule } from '../types'
 
 export interface AiConfig {
-  provider: 'deepseek' | 'openai' | 'claude' | 'custom'
+  provider: 'deepseek' | 'openai' | 'claude' | 'sensenova' | 'custom'
   apiKey: string
   baseUrl: string
   model: string
@@ -48,6 +48,12 @@ const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
     temperature: 0.7,
     maxTokens: 2000,
   },
+  sensenova: {
+    baseUrl: 'https://token.sensenova.cn/v1',
+    model: 'sensenova-6.7-flash-lite',
+    temperature: 0.7,
+    maxTokens: 2000,
+  },
   custom: {
     baseUrl: '',
     model: '',
@@ -58,6 +64,10 @@ const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
 
 // Load/save AI config from localStorage
 const AI_CONFIG_KEY = 'resume-editor-ai-config'
+
+// 内置兜底 Key（仅前端直连场景使用，用户未手填时生效）
+// 警告：前端源码中的 Key 任何用户均可通过浏览器开发者工具查看，存在泄露风险。
+const BUILTIN_SENSENOVA_KEY = 'sk-npdjDaARj69XmpZQ214tCgbqoatOVRjH'
 
 export function loadAiConfig(): AiConfig | null {
   try {
@@ -76,7 +86,7 @@ export function saveAiConfig(config: AiConfig): void {
 export function getDefaultAiConfig(provider: AiConfig['provider']): AiConfig {
   return {
     provider,
-    apiKey: '',
+    apiKey: provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '',
     ...PROVIDER_DEFAULTS[provider],
   } as AiConfig
 }
@@ -89,7 +99,10 @@ export async function chatCompletion(
   signal?: AbortSignal,
   onChunk?: (delta: string) => void,
 ): Promise<AiResponse> {
-  if (!config.apiKey) {
+  // 空 Key 兜底：SenseNova 用内置 key，避免用户未手填时直接报错
+  const effectiveKey =
+    config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
+  if (!effectiveKey) {
     throw new Error('请先配置 AI API Key')
   }
 
@@ -107,12 +120,14 @@ async function openaiCompletion(
   signal?: AbortSignal,
   onChunk?: (delta: string) => void,
 ): Promise<AiResponse> {
+  const apiKey =
+    config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
   const url = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`
   const res = await fetch(url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${config.apiKey}`,
+      'Authorization': `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
       model: config.model,
@@ -358,6 +373,111 @@ export async function aiScoreResume(
       feedback: response.content.slice(0, 200),
       suggestions: [response.content],
     }
+  }
+}
+
+// ===== AI 解析文本简历 → 结构化字段 =====
+
+/** AI 解析文本简历后得到的结构化结果（字段对齐 ResumeModule schema） */
+export interface ParsedResume {
+  personal: {
+    name?: string
+    position?: string
+    phone?: string
+    email?: string
+    location?: string
+    link?: string
+    summary?: string
+    /** 额外的个人信息键值对，如 gender / age / wechat / github / blog 等 */
+    extra?: Record<string, string>
+  }
+  education: Array<{
+    school?: string
+    degree?: string
+    major?: string
+    dateRange?: string
+    description?: string
+  }>
+  experience: Array<{
+    company?: string
+    position?: string
+    dateRange?: string
+    description?: string
+  }>
+  project: Array<{
+    name?: string
+    role?: string
+    dateRange?: string
+    description?: string
+    link?: string
+  }>
+  /** 个人优势：若干条要点 */
+  strengths: string[]
+  /** 专业技能：按「类别 + 多行内容」组织 */
+  skills: Array<{ name?: string; content: string }>
+}
+
+/**
+ * 将一段纯文本 / 半结构化简历解析为 ParsedResume 结构化对象。
+ * 直接复用现有 chatCompletion（前端直连用户配置的 LLM）。
+ */
+export async function aiParseResume(
+  config: AiConfig,
+  text: string,
+  signal?: AbortSignal,
+): Promise<ParsedResume> {
+  const messages: AiMessage[] = [
+    {
+      role: 'system',
+      content: `你是一位专业的简历信息提取助手。用户会粘贴一段纯文本（可能带 Markdown 符号、占位符如【你的姓名】、[手机号] 等）的简历内容。
+请从中提取结构化字段，并仅返回 JSON（不要包含 markdown 代码块标记、不要任何额外说明）。
+
+字段约定（key 必须严格匹配，没有则省略或留空字符串）：
+{
+  "personal": {
+    "name": "姓名",
+    "position": "求职意向 / 头衔（如：AI Agent 应用开发工程师）",
+    "phone": "手机号",
+    "email": "邮箱",
+    "location": "所在地 / 城市",
+    "link": "个人网站 / 博客 / 主页链接",
+    "summary": "一句话简介或个人概述（如有）",
+    "extra": { "gender": "男/女", "age": "年龄(纯数字)", "wechat": "微信号", "github": "GitHub 链接", "blog": "博客链接", "其他键": "其他值" }
+  },
+  "education": [
+    { "school": "学校", "degree": "学历(本科/硕士/博士)", "major": "专业", "dateRange": "起止时间(如 2019-09 ~ 2023-06)", "description": "排名/证书/奖项等多行文本" }
+  ],
+  "experience": [
+    { "company": "公司", "position": "职位", "dateRange": "起止时间", "description": "工作职责与成果(保留多行与要点)" }
+  ],
+  "project": [
+    { "name": "项目名", "role": "担任角色", "dateRange": "时间", "description": "项目描述(保留多行与要点)", "link": "项目链接/仓库" }
+  ],
+  "strengths": ["个人优势要点1", "个人优势要点2", ...],
+  "skills": [
+    { "name": "技能类别(如 前端开发)", "content": "该类别下的技能描述(可多行)" },
+    ...
+  ]
+}
+
+规则：
+- 只提取文本中真实存在的信息，不要编造。占位符（【】[]() 等包裹的提示文字）视为缺失，留空或省略。
+- 个人信息里 "男 | 25岁 | 微信：xxx | 博客：xxx | GitHub：xxx" 这类混排，请拆分到对应字段；gender/age/wechat/blog/github 放 extra。
+- 工作/项目/教育 的 description 与 skills 的 content 保留原始换行（用 \\n 表示），不要合并成一段。
+- strengths 是「个人优势」模块的若干独立要点；若原文是整段，请拆成 3-6 条。
+- skills 优先按原文的「类别 + 列表」结构归类；若原文是 flat 列表，可归为一个 name 为空的类别。`,
+    },
+    {
+      role: 'user',
+      content: `请解析以下简历文本：\n\n${text}`,
+    },
+  ]
+
+  const response = await chatCompletion(config, messages, signal)
+  try {
+    return extractJson<ParsedResume>(response.content)
+  } catch {
+    throw new Error('AI 返回的内容无法解析为结构化简历，请检查文本或重试。')
   }
 }
 

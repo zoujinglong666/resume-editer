@@ -60,7 +60,7 @@
         </Tip>
       </div>
 
-      <!-- 第二行：学历·专业 | 描述，全部合并在同一行（不换行） -->
+      <!-- 第二行：学历·专业（合并在同一行） -->
       <div class="edu-meta">
         <span
           class="item-subtitle edu-field"
@@ -78,16 +78,17 @@
           @blur="updateField(item.id, 'major', $event)"
           @paste="onPaste"
         >{{ item.major }}</span>
-        <span v-if="(item.degree || item.major) && hasDescription(item)" class="edu-sep">|</span>
-        <span
-          class="item-subtitle item-desc edu-desc"
-          contenteditable="true"
-          :data-placeholder="'排名、奖项、证书...'"
+      </div>
+      <!-- 第三行：描述（独立成行，支持换行 / 列表） -->
+      <div class="edu-desc-row">
+        <DescWithToolbar
+          :model-value="item.description || ''"
+          placeholder="排名、奖项、证书..."
+          ai-label="教育经历描述"
+          :ai-context="buildItemContext(item)"
           @blur="updateField(item.id, 'description', $event)"
-          @paste="onPaste"
-          @keydown="onKeydown"
-          v-sync-html="item.description"
-        ></span>
+          @ai-apply="(t: string) => applyAiContent(item.id, 'description', t)"
+        />
       </div>
     </div>
   </ItemContextMenu>
@@ -96,12 +97,13 @@
 
 <script setup lang="ts">
 import { useResumeStore } from '../../stores/resume'
-import type { ResumeModule } from '../../types'
+import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
-import { handleListEnter, handlePaste } from '../../utils/smartPaste'
+import { handlePaste } from '../../utils/smartPaste'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent, PopoverClose } from 'reka-ui'
 import Switch from '../ui/Switch.vue'
 import Tip from '../ui/Tip.vue'
+import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -171,12 +173,6 @@ function normalizeHtml(html: string): string {
   return html
 }
 
-// 描述是否有实际文本内容（用于决定是否显示分隔符 | ）
-function hasDescription(item: any): boolean {
-  const d = item.description || ''
-  return d.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ').trim().length > 0
-}
-
 function updateField(itemId: string, field: string, e: FocusEvent) {
   const target = e.target as HTMLElement
   const isRich = RICH_FIELDS.includes(field)
@@ -185,14 +181,22 @@ function updateField(itemId: string, field: string, e: FocusEvent) {
   store.updateItem(props.module.id, itemId, field, value)
 }
 
-function onPaste(e: ClipboardEvent) {
-  handlePaste(e)
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  if (item.school) parts.push(`学校：${item.school}`)
+  if (item.degree) parts.push(`学历：${item.degree}`)
+  if (item.major) parts.push(`专业：${item.major}`)
+  if (item.dateRange) parts.push(`时间：${item.dateRange}`)
+  if (item.description) parts.push(`已有内容：${item.description.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    handleListEnter(e)
-  }
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
+}
+
+function onPaste(e: ClipboardEvent) {
+  handlePaste(e)
 }
 
 // ---- Date Picker (Reka Popover) ----

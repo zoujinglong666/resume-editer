@@ -1,7 +1,7 @@
 <template>
   <div class="app-sidebar no-print">
     <!-- Template Gallery Entry (persistent) -->
-    <Button class="template-gallery-trigger" @click="templateGalleryOpen = true">
+    <Button class="template-gallery-trigger" @click="goTemplates">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
       模板库 · 各行业专业简历
     </Button>
@@ -89,6 +89,25 @@
           </div>
           <span class="theme-custom-hex">{{ store.config.primaryColor }}</span>
         </div>
+      </div>
+
+      <!-- Layout Preset（版式预设：一键切换整体版式） -->
+      <div class="panel-section">
+        <div class="panel-section-title">版式</div>
+        <div class="layout-preset-grid">
+          <button
+            v-for="p in store.LAYOUT_PRESETS"
+            :key="p.id"
+            class="layout-preset-btn"
+            :class="{ active: isActiveLayout(p) }"
+            :tip="p.desc"
+            @click="store.applyLayoutPreset(p.id)"
+          >
+            <span class="layout-preset-name">{{ p.name }}</span>
+            <span class="layout-preset-meta">{{ p.fontSize }}px · {{ p.lineHeight }}</span>
+          </button>
+        </div>
+        <p class="layout-preset-hint">一键套用整体版式，底层仍为纵向流布局，导出稳定。</p>
       </div>
 
       <!-- Title Style -->
@@ -395,28 +414,28 @@
 
   <!-- Font Test Dialog -->
   <FontTestDialog v-model:open="fontTestOpen" />
-
-  <!-- Template Gallery Dialog -->
-  <TemplateGalleryDialog v-model:open="templateGalleryOpen" />
 </template>
 
 <script setup lang="ts">
 import Button from './ui/Button.vue'
 import Slider from './ui/Slider.vue'
 import { ref, computed } from 'vue'
+import { useRouter } from 'vue-router'
 import { useResumeStore, THEME_PRESETS, FONT_PRESETS } from '../stores/resume'
 import AvatarUpload from './AvatarUpload.vue'
 import ProgressRing from './ProgressRing.vue'
 import FontTestDialog from './FontTestDialog.vue'
-import TemplateGalleryDialog from './TemplateGalleryDialog.vue'
 import { exportToMarkdown, exportToHtml, exportToDocx } from '../utils/exportFormats'
 
 const store = useResumeStore()
+const router = useRouter()
+function goTemplates() {
+  router.push('/templates')
+}
 const themes = THEME_PRESETS
 const fonts = FONT_PRESETS
 const hoverExportCard = ref<string | null>(null)
 const fontTestOpen = ref(false)
-const templateGalleryOpen = ref(false)
 const snapshotName = ref('')
 
 // 触发浏览器下载
@@ -532,6 +551,13 @@ function updateLineHeight(val: number) {
 function updatePageMargin(val: number) {
   store.config.pageMargin = val
   document.documentElement.style.setProperty('--page-margin', `${val}px`)
+}
+
+// 判断当前 config 是否匹配某个版式预设（用于高亮当前生效的预设）
+function isActiveLayout(p: { fontSize: number; lineHeight: number; pageMargin: number; titleStyle: string }) {
+  const c = store.config
+  return c.fontSize === p.fontSize && c.lineHeight === p.lineHeight &&
+    c.pageMargin === p.pageMargin && c.titleStyle === p.titleStyle
 }
 function applyUniformMargin() {
   const v = store.config.marginTop

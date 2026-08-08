@@ -84,79 +84,92 @@
         <div class="editor-label" style="margin-bottom: var(--space-2); display: flex; align-items: center; justify-content: space-between;">
           <span>字段管理 <span style="font-weight:400; color: var(--text-muted); text-transform: none; letter-spacing: 0;">（拖拽排序、显隐、图标）</span></span>
         </div>
-        <draggable
-          :list="personalFieldsList"
-          item-key="id"
-          handle=".pf-drag-handle"
-          animation="200"
-          ghost-class="sortable-ghost"
-          class="flex flex-col"
-          style="gap: var(--space-1_5);"
-          @end="onPersonalFieldsReordered"
-        >
-          <template #item="{ element: field }">
-            <div class="pf-row" :class="{ 'pf-hidden': !field.visible }">
-              <Tip text="拖拽排序">
-                <span class="pf-drag-handle cursor-move">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg>
-                </span>
-              </Tip>
-              <!-- Visibility toggle -->
-              <Button
-                class="pf-eye-btn"
-                :tip="field.visible ? '隐藏字段' : '显示字段'"
-                @click="store.togglePersonalFieldVisibility(field.id)"
-              >
-                <svg v-if="field.visible" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                <svg v-else width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-              </Button>
-              <!-- Label -->
-              <input
-                type="text"
-                :value="field.label"
-                @input="store.updatePersonalFieldLabel(field.id, ($event.target as HTMLInputElement).value)"
-                class="pf-label-input"
-                :readonly="field.key === 'name'"
-              />
-              <!-- Icon selector (Reka Select) -->
-              <SelectRoot
-                :model-value="field.icon ? field.icon : '__none__'"
-                @update:model-value="store.updatePersonalFieldIcon(field.id, (($event as string) === '__none__' ? '' : ($event as string)))"
-              >
-                <Tip text="选择图标">
-                  <SelectTrigger class="rk-select-trigger">
-                  <SelectValue placeholder="图标" />
-                </SelectTrigger>
+
+        <!-- 常用字段：一键添加 -->
+        <div v-if="availablePresets.length" class="pf-presets">
+          <div class="pf-group-title">常用字段（点击添加）</div>
+          <div class="pf-preset-chips">
+            <button
+              v-for="p in availablePresets"
+              :key="p.key"
+              type="button"
+              class="pf-preset-chip"
+              @click="store.addPresetField(p.key)"
+            >
+              <BaseIcon v-if="p.icon" :name="p.icon" :size="12" :stroke-width="2" />
+              <span>{{ p.label }}</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 分组字段列表 -->
+        <div v-for="grp in fieldGroups" :key="grp.key" class="pf-group">
+          <div class="pf-group-title">{{ grp.title }}</div>
+          <draggable
+            :list="grp.fields"
+            item-key="id"
+            handle=".pf-drag-handle"
+            animation="200"
+            ghost-class="sortable-ghost"
+            class="flex flex-col"
+            style="gap: var(--space-1_5);"
+            @end="onGroupReordered(grp.fields)"
+          >
+            <template #item="{ element: field }">
+              <div class="pf-row" :class="{ 'pf-hidden': !field.visible }">
+                <Tip text="拖拽排序">
+                  <span class="pf-drag-handle cursor-move">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg>
+                  </span>
                 </Tip>
-                <SelectPortal>
-                  <SelectContent class="rk-select-content" :position="'popper'" :side-offset="4">
-                    <SelectViewport>
-                      <SelectItem
-                        v-for="ic in AVAILABLE_ICONS"
-                        :key="ic.name"
-                        :value="ic.name"
-                        class="rk-select-item"
-                      >
-                        <SelectItemIndicator class="rk-select-item-indicator">
-                          <span>✓</span>
-                        </SelectItemIndicator>
-                        <SelectItemText>{{ ic.label }}</SelectItemText>
-                      </SelectItem>
-                    </SelectViewport>
-                  </SelectContent>
-                </SelectPortal>
-              </SelectRoot>
-              <!-- Delete (only for non-builtin) -->
-              <Button
-                v-if="!field.isBuiltin"
-                class="pf-delete-btn"
-                tip="删除字段"
-                @click="store.removePersonalField(field.id)"
-              >×</Button>
-              <Tip v-else text="内置字段"><span class="pf-builtin-badge">内置</span></Tip>
-            </div>
-          </template>
-        </draggable>
+                <!-- Visibility toggle -->
+                <Button
+                  class="pf-eye-btn"
+                  :tip="field.visible ? '隐藏字段' : '显示字段'"
+                  @click="store.togglePersonalFieldVisibility(field.id)"
+                >
+                  <svg v-if="field.visible" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg v-else width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                </Button>
+                <!-- Label -->
+                <input
+                  type="text"
+                  :value="field.label"
+                  @input="store.updatePersonalFieldLabel(field.id, ($event.target as HTMLInputElement).value)"
+                  class="pf-label-input"
+                  :readonly="field.key === 'name'"
+                />
+                <!-- 类型徽章 -->
+                <span v-if="field.type === 'select'" class="pf-type-badge" :tip="'下拉选项'">下拉</span>
+                <span v-else-if="field.type === 'date'" class="pf-type-badge" :tip="'日期选择'">日期</span>
+                <!-- Icon picker -->
+                <Button
+                  class="pf-icon-btn"
+                  :tip="'选择图标'"
+                  @click="openIconPicker(field.id)"
+                >
+                  <BaseIcon v-if="field.icon" :name="field.icon" :size="14" :stroke-width="2" />
+                  <span v-else class="pf-icon-placeholder">图标</span>
+                </Button>
+                <!-- Delete (only for non-builtin) -->
+                <Button
+                  v-if="!field.isBuiltin"
+                  class="pf-delete-btn"
+                  tip="删除字段"
+                  @click="store.removePersonalField(field.id)"
+                >×</Button>
+                <Tip v-else text="内置字段"><span class="pf-builtin-badge">内置</span></Tip>
+              </div>
+            </template>
+          </draggable>
+        </div>
+
+        <IconPicker
+          :open="iconPickerOpen"
+          :current="currentFieldIcon"
+          @update:open="iconPickerOpen = $event"
+          @select="onIconPicked"
+        />
 
         <!-- Add custom field -->
         <div class="pf-add-row">
@@ -323,53 +336,37 @@ import Tip from './ui/Tip.vue'
 import { ref, computed } from 'vue'
 import draggable from 'vuedraggable'
 import { useResumeStore } from '../stores/resume'
-import type { ModuleType } from '../types'
+import type { ModuleType, PersonalFieldGroup, PersonalFieldConfig } from '../types'
 import ItemContextMenu, { type ContextMenuItem } from './ItemContextMenu.vue'
 import RichTextEditor from './RichTextEditor.vue'
 import {
-  SelectRoot,
-  SelectTrigger,
-  SelectValue,
-  SelectPortal,
-  SelectContent,
-  SelectViewport,
-  SelectItem,
-  SelectItemText,
-  SelectItemIndicator,
   CollapsibleRoot,
   CollapsibleTrigger,
   CollapsibleContent,
 } from 'reka-ui'
-
-// Available icons for personal fields
-const AVAILABLE_ICONS = [
-  { name: '__none__', label: '无图标' },
-  { name: 'Phone', label: '📞 电话' },
-  { name: 'Mail', label: '📧 邮件' },
-  { name: 'MapPin', label: '📍 定位' },
-  { name: 'Globe', label: '🌐 网站' },
-  { name: 'Github', label: '🐙 GitHub' },
-  { name: 'Linkedin', label: '💼 LinkedIn' },
-  { name: 'Link', label: '🔗 链接' },
-  { name: 'Briefcase', label: '💼 工作' },
-  { name: 'User', label: '👤 用户' },
-  { name: 'MessageCircle', label: '💬 消息' },
-  { name: 'AtSign', label: '@ 账号' },
-  { name: 'Calendar', label: '📅 日历' },
-  { name: 'Heart', label: '❤️ 爱好' },
-  { name: 'Star', label: '⭐ 星标' },
-  { name: 'Award', label: '🏆 奖项' },
-  { name: 'BookOpen', label: '📖 博客' },
-  { name: 'Code', label: '💻 代码' },
-  { name: 'Monitor', label: '🖥️ 电脑' },
-  { name: 'Smartphone', label: '📱 手机' },
-  { name: 'Send', label: '✈️ 发送' },
-  { name: 'Hash', label: '# 编号' },
-  { name: 'Rss', label: '📡 RSS' },
-  { name: 'ExternalLink', label: '↗️ 外链' },
-]
+import IconPicker from './IconPicker.vue'
+import BaseIcon from './BaseIcon.vue'
 
 const store = useResumeStore()
+
+// ---- 图标选择器 ----
+const iconPickerOpen = ref(false)
+const iconPickerFieldId = ref<string | null>(null)
+
+function openIconPicker(fieldId: string) {
+  iconPickerFieldId.value = fieldId
+  iconPickerOpen.value = true
+}
+
+const currentFieldIcon = computed(() => {
+  if (!iconPickerFieldId.value || !store.selectedModule) return undefined
+  const f = store.getPersonalFields(store.selectedModule).find((x) => x.id === iconPickerFieldId.value)
+  return f?.icon || undefined
+})
+
+function onIconPicked(name: string) {
+  if (iconPickerFieldId.value) store.updatePersonalFieldIcon(iconPickerFieldId.value, name)
+}
 
 // ---- Item Collapse ----
 const collapsedItems = ref<Set<string>>(new Set())
@@ -396,9 +393,17 @@ function onModulesReordered() {
 // ---- Personal Field Management ----
 const newFieldLabel = ref('')
 
-const personalFieldsList = computed({
-  get: () => store.getPersonalFields(store.selectedModule),
-  set: () => {} // handled by drag end event
+const availablePresets = computed(() => store.getAvailablePresets())
+
+const fieldGroups = computed(() => {
+  const all = store.getPersonalFields(store.selectedModule)
+  const groups: { key: PersonalFieldGroup; title: string; fields: PersonalFieldConfig[] }[] = [
+    { key: 'basic', title: '基础信息', fields: [] },
+    { key: 'contact', title: '联系信息', fields: [] },
+    { key: 'extra', title: '其他信息', fields: [] },
+  ]
+  for (const g of groups) g.fields = all.filter(f => (f.group || 'extra') === g.key)
+  return groups
 })
 
 function onAddPersonalField() {
@@ -407,8 +412,9 @@ function onAddPersonalField() {
   newFieldLabel.value = ''
 }
 
-function onPersonalFieldsReordered() {
-  store.reorderPersonalFields(personalFieldsList.value)
+// 分组内拖拽排序后，仅重写该组字段的 order
+function onGroupReordered(fields: PersonalFieldConfig[]) {
+  store.reorderPersonalFields(fields)
 }
 
 // ---- Item Context Menu (Reka UI) ----
@@ -600,3 +606,85 @@ function onAddItem() {
   store.addItem(store.selectedModule.id)
 }
 </script>
+
+<style>
+.pf-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 28px;
+  flex-shrink: 0;
+  color: var(--text-secondary, #475569);
+  background: var(--surface-hover, rgba(0, 0, 0, 0.03));
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+  border-radius: var(--radius-sm, 7px);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pf-icon-btn:hover {
+  border-color: var(--primary-400, #2d5f7c);
+  color: var(--primary-600, #2d5f7c);
+}
+.pf-icon-placeholder {
+  font-size: 11px;
+  color: var(--text-muted, #94a3b8);
+}
+
+/* 分组 */
+.pf-group {
+  margin-bottom: var(--space-2, 8px);
+}
+.pf-group-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  letter-spacing: 0.04em;
+  margin: var(--space-1, 4px) 0 var(--space-1_5, 6px);
+  padding-left: 2px;
+}
+
+/* 常用字段：一键添加 */
+.pf-presets {
+  margin-bottom: var(--space-2, 8px);
+  padding: var(--space-2, 8px);
+  background: var(--surface-hover, rgba(99, 102, 241, 0.04));
+  border: 1px dashed var(--border-color, rgba(99, 102, 241, 0.3));
+  border-radius: var(--radius, 8px);
+}
+.pf-preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: var(--space-1_5, 6px);
+}
+.pf-preset-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  font-size: 12px;
+  color: var(--text-secondary, #475569);
+  background: var(--bg-color, #fff);
+  border: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.pf-preset-chip:hover {
+  border-color: var(--primary-color, #6366f1);
+  color: var(--primary-600, #4f46e5);
+  background: var(--primary-50, #eef2ff);
+}
+
+/* 类型徽章（下拉字段） */
+.pf-type-badge {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--primary-600, #4f46e5);
+  background: rgba(99, 102, 241, 0.14);
+  border-radius: 4px;
+  padding: 1px 5px;
+  flex-shrink: 0;
+}
+</style>

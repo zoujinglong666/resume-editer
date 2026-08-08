@@ -50,7 +50,7 @@
             class="tpl-card"
           >
             <!-- Layout thumbnail -->
-            <div class="tpl-card-thumb" :style="{ '--tpl-c': tpl.color }">
+            <div class="tpl-card-thumb" :style="{ '--tpl-c': 'var(--primary-500)' }">
               <div class="tpl-thumb-name">{{ tplName(tpl) }}</div>
               <div class="tpl-thumb-role">{{ tplRole(tpl) }}</div>
               <div class="tpl-thumb-sec" :class="thumbClass(tpl.data.config.titleStyle)"><i /><span class="tpl-thumb-title">个人优势</span></div>
@@ -67,12 +67,12 @@
             <div class="tpl-card-body">
               <div class="tpl-card-head">
                 <div class="tpl-card-name">{{ tpl.name }}</div>
-                <span class="tpl-card-chip" :style="{ color: tpl.color, borderColor: tpl.color }">{{ tpl.industry }}</span>
+                <span class="tpl-card-chip" :style="{ color: 'var(--primary-600)', borderColor: 'var(--primary-300)' }">{{ tpl.industry }}</span>
               </div>
               <div class="tpl-card-desc">{{ tpl.description }}</div>
               <div class="tpl-card-actions">
                 <Button class="tpl-card-btn tpl-card-btn--ghost" @click="openPreview(tpl)">预览</Button>
-                <Button class="tpl-card-btn tpl-card-btn--primary" :style="{ background: tpl.color }" @click="useTemplate(tpl)">使用模板</Button>
+                <Button class="tpl-card-btn tpl-card-btn--primary" :style="{ background: 'linear-gradient(135deg, var(--primary-600), var(--primary-500))' }" @click="useTemplate(tpl)">使用模板</Button>
               </div>
             </div>
           </div>
@@ -104,6 +104,7 @@ import { useResumeStore } from '../stores/resume'
 import { INDUSTY_TEMPLATES, type BuiltInTemplate } from '../templates/industryTemplates'
 import TemplatePreviewDialog from './TemplatePreviewDialog.vue'
 import { showConfirm } from '../utils/confirm'
+import { toast } from '../utils/toast'
 
 defineProps<{ open: boolean }>()
 const emit = defineEmits<{ (e: 'update:open', value: boolean): void }>()
@@ -169,11 +170,13 @@ function openPreview(tpl: BuiltInTemplate) {
 // 预览弹窗点「加载此模板」时触发
 function applyPreview() {
   if (pending.value) {
+    const name = pending.value.name
     store.importData(pending.value.data)
     previewOpen.value = false
     previewTpl.value = null
     pending.value = null
     emit('update:open', false)
+    toast.success('模板加载成功', `已套用「${name}」`)
   }
 }
 
@@ -185,6 +188,7 @@ async function useTemplate(tpl: BuiltInTemplate) {
   if (ok) {
     store.importData(tpl.data)
     emit('update:open', false)
+    toast.success('模板加载成功', `已套用「${tpl.name}」`)
   }
 }
 </script>

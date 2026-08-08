@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import type {
   ResumeData, ResumeModule, ResumeConfig, AvatarConfig, ThemePreset, ModuleItem, ModuleType,
   ResumeDocument, ResumePage, ResumeElement, ElementType, ResumeTemplate, ResumeVersion, PersonalFieldConfig,
+  PersonalFieldGroup, PersonalFieldType,
 } from '../types'
 import { migrateResumeDataToDocument } from '../types'
 
@@ -53,15 +54,55 @@ export function generateColorScale(baseColor: string): Record<string, string> {
 // ===== Default Personal Fields Config =====
 function createDefaultPersonalFields(): PersonalFieldConfig[] {
   return [
-    { id: 'pf_name',     key: 'name',     label: '姓名',   icon: '',            visible: true,  order: 0, isBuiltin: true },
-    { id: 'pf_position', key: 'position', label: '职位',   icon: 'Briefcase',   visible: true,  order: 1, isBuiltin: true },
-    { id: 'pf_phone',    key: 'phone',    label: '电话',   icon: 'Phone',       visible: true,  order: 2, isBuiltin: true },
-    { id: 'pf_email',    key: 'email',    label: '邮箱',   icon: 'Mail',        visible: true,  order: 3, isBuiltin: true },
-    { id: 'pf_location', key: 'location', label: '所在地', icon: 'MapPin',      visible: true,  order: 4, isBuiltin: false },
-    { id: 'pf_link',     key: 'link',     label: '个人网站', icon: 'Globe',     visible: true,  order: 5, isBuiltin: false },
-    { id: 'pf_summary',  key: 'summary',  label: '个人简介', icon: '',          visible: true,  order: 6, isBuiltin: true },
+    { id: 'pf_name',     key: 'name',     label: '姓名',   icon: '',            visible: true,  order: 0, isBuiltin: true, group: 'basic' },
+    { id: 'pf_position', key: 'position', label: '职位',   icon: 'Briefcase',   visible: true,  order: 1, isBuiltin: true, group: 'basic' },
+    { id: 'pf_phone',    key: 'phone',    label: '电话',   icon: 'Phone',       visible: true,  order: 0, isBuiltin: true, group: 'contact' },
+    { id: 'pf_email',    key: 'email',    label: '邮箱',   icon: 'Mail',        visible: true,  order: 1, isBuiltin: true, group: 'contact' },
+    { id: 'pf_location', key: 'location', label: '所在地', icon: 'MapPin',      visible: true,  order: 2, isBuiltin: false, group: 'contact' },
+    { id: 'pf_link',     key: 'link',     label: '个人网站', icon: 'Globe',     visible: true,  order: 3, isBuiltin: false, group: 'contact' },
+    { id: 'pf_summary',  key: 'summary',  label: '个人简介', icon: '',          visible: true,  order: 2, isBuiltin: true, group: 'basic' },
   ]
 }
+
+// 为缺少 group/type 的旧字段补齐默认值（兼容历史数据）
+function normalizePersonalField(f: PersonalFieldConfig): PersonalFieldConfig {
+  if (!f.group) {
+    if (['name', 'position', 'summary'].includes(f.key)) f.group = 'basic'
+    else if (['phone', 'email', 'location', 'link'].includes(f.key)) f.group = 'contact'
+    else f.group = 'extra'
+  }
+  if (!f.type) f.type = 'text'
+  // 出生年月使用日期选择器
+  if (f.key === 'birthDate') f.type = 'date'
+  return f
+}
+
+// ===== 常用字段目录（供字段管理器一键添加）=====
+export interface PresetFieldDef {
+  key: string
+  label: string
+  icon: string
+  group: PersonalFieldGroup
+  type: PersonalFieldType
+  options?: string[]
+}
+
+export const PRESET_FIELDS: PresetFieldDef[] = [
+  { key: 'gender',         label: '性别',     icon: 'User',        group: 'extra', type: 'select', options: ['男', '女', '保密'] },
+  { key: 'expectedSalary', label: '期望薪资', icon: 'Banknote',    group: 'extra', type: 'text' },
+  { key: 'expectedCity',  label: '期望城市', icon: 'MapPin',      group: 'extra', type: 'text' },
+  { key: 'jobStatus',     label: '求职状态', icon: 'Briefcase',   group: 'extra', type: 'select', options: ['在职-考虑机会', '在职-急切求职', '离职-随时到岗', '应届生-可实习'] },
+  { key: 'age',           label: '年龄',     icon: 'Calendar',    group: 'extra', type: 'text' },
+  { key: 'birthDate',     label: '出生年月', icon: 'Cake',        group: 'extra', type: 'date' },
+  { key: 'nativePlace',   label: '籍贯',     icon: 'MapPin',      group: 'extra', type: 'text' },
+  { key: 'politicalStatus', label: '政治面貌', icon: 'Flag',      group: 'extra', type: 'select', options: ['群众', '共青团员', '中共党员（含预备）', '民主党派'] },
+  { key: 'ethnicity',     label: '民族',     icon: 'Users',       group: 'extra', type: 'text' },
+  { key: 'marriage',      label: '婚姻状况', icon: 'Heart',       group: 'extra', type: 'select', options: ['未婚', '已婚', '保密'] },
+  { key: 'availableDate', label: '到岗时间', icon: 'Clock',       group: 'extra', type: 'text' },
+  { key: 'workYears',     label: '工作年限', icon: 'Briefcase',   group: 'extra', type: 'text' },
+  { key: 'wechat',        label: '微信',     icon: 'MessageCircle', group: 'extra', type: 'text' },
+  { key: 'qq',            label: 'QQ',       icon: 'Hash',        group: 'extra', type: 'text' },
+]
 
 // ===== Content Version for Migration =====
 // Bump this when updating default template content format
@@ -694,8 +735,36 @@ export const useResumeStore = defineStore('resume', () => {
   const selectedElementId = ref<string | null>(null)
   const recycleBin = ref<ResumeElement[]>([])
 
+  // ---- AI 全局上下文：目标岗位 + JD（供 DescWithToolbar / AiPanel 对齐复用，持久化）----
+  const targetRole = ref<string>('')
+  const jobDescription = ref<string>('')
+
   // ---- Templates ----
   const templates = ref<ResumeTemplate[]>([])
+
+  // ---- Onboarding（起手式引导浮层） ----
+  // 首次进入编辑器且内容为空白时，显示"3 步起手式"引导卡。
+  // 用 localStorage 持久标记，避免每次刷新都弹。
+  const ONBOARDING_KEY = 'resume-editor-onboarded'
+  const showOnboarding = ref(false)
+  function maybeShowOnboarding() {
+    if (typeof localStorage === 'undefined') return
+    const done = localStorage.getItem(ONBOARDING_KEY)
+    if (done) { showOnboarding.value = false; return }
+    // 全新空白简历（完成度 0）才弹
+    showOnboarding.value = overallCompletion.value === 0
+  }
+  function dismissOnboarding() {
+    showOnboarding.value = false
+    try { localStorage.setItem(ONBOARDING_KEY, '1') } catch { /* ignore */ }
+  }
+
+  // 跨组件请求打开对话框的标志（onboarding 浮层 → App / GuidePanel 响应）
+  const requestOpenTemplateGallery = ref(false)
+  const requestOpenAiOptimize = ref(false)
+  const requestOpenAiPanel = ref(false)
+  // 请求 AI 面板打开并跳转到指定功能 tab（如 PhaseBar 的「AI 优化」→ 'jd-optimize'）
+  const requestAiTab = ref<string>('')
 
   // ---- Resume Versions (multi-resume per job) ----
   const versions = ref<ResumeVersion[]>([])
@@ -905,6 +974,37 @@ export const useResumeStore = defineStore('resume', () => {
   function setTitleStyle(style: string) {
     config.value.titleStyle = style as ResumeConfig['titleStyle']
     document.documentElement.style.setProperty('--title-style', style)
+  }
+
+  // ---- 版式预设（Layout Preset）：一键切换整体版式，底层仍是 flow 布局，导出稳定 ----
+  interface LayoutPreset {
+    id: string
+    name: string
+    desc: string
+    fontSize: number
+    lineHeight: number
+    pageMargin: number
+    titleStyle: ResumeConfig['titleStyle']
+  }
+  const LAYOUT_PRESETS: LayoutPreset[] = [
+    { id: 'standard', name: '标准', desc: '通用平衡版式', fontSize: 14, lineHeight: 1.6, pageMargin: 20, titleStyle: 'underline' },
+    { id: 'compact', name: '紧凑一页', desc: '字号更小、间距更紧，塞满一页', fontSize: 12, lineHeight: 1.45, pageMargin: 14, titleStyle: 'underline' },
+    { id: 'loose', name: '宽松', desc: '字号更大、留白更多，易读', fontSize: 15, lineHeight: 1.75, pageMargin: 24, titleStyle: 'leftbar' },
+    { id: 'academic', name: '学术小字', desc: '密集排版，适合科研/学术 CV', fontSize: 11, lineHeight: 1.4, pageMargin: 18, titleStyle: 'underline' },
+  ]
+  function applyLayoutPreset(id: string) {
+    const p = LAYOUT_PRESETS.find(x => x.id === id)
+    if (!p) return
+    config.value.fontSize = p.fontSize
+    config.value.lineHeight = p.lineHeight
+    config.value.pageMargin = p.pageMargin
+    config.value.marginTop = p.pageMargin
+    config.value.marginRight = p.pageMargin
+    config.value.marginBottom = p.pageMargin
+    config.value.marginLeft = p.pageMargin
+    setTitleStyle(p.titleStyle)
+    applyCssVarsFromConfig()
+    pushHistory()
   }
 
   function setFontFamily(font: string) {
@@ -1174,6 +1274,11 @@ export const useResumeStore = defineStore('resume', () => {
     lastSaved.value = data.meta.lastSaved
     // Apply theme CSS vars
     applyCssVarsFromConfig()
+    // 若当前为新模型，同步把 modules 迁移进 docRef，保证两套渲染路径内容一致
+    // （套用模板/导入 JSON 后画布不会空白）
+    if (useNewModel.value && docRef.value) {
+      migrateToNewModel()
+    }
   }
 
   function resetToDefault() {
@@ -1207,8 +1312,8 @@ export const useResumeStore = defineStore('resume', () => {
     if (useNewModel.value) {
       useNewModel.value = false
     } else {
-      if (!docRef.value) migrateToNewModel()
-      else useNewModel.value = true
+      // 总是用当前 modules 重建，避免显示旧的、与 modules 不同步的 docRef（表现为「只有标题没内容」）
+      migrateToNewModel()
     }
   }
 
@@ -1342,7 +1447,44 @@ export const useResumeStore = defineStore('resume', () => {
   function getPersonalFields(mod?: ResumeModule | null): PersonalFieldConfig[] {
     const item = getPersonalItem(mod)
     if (!item || !item.personalFields) return []
-    return [...item.personalFields].sort((a, b) => a.order - b.order)
+    return [...item.personalFields]
+      .map(normalizePersonalField)
+      .sort((a, b) => (a.group || '').localeCompare(b.group || '') || a.order - b.order)
+  }
+
+  // 返回尚未添加的常用字段（供字段管理器展示"一键添加"）
+  function getAvailablePresets(): PresetFieldDef[] {
+    const item = getPersonalItem()
+    if (!item || !item.personalFields) return [...PRESET_FIELDS]
+    const keys = new Set(item.personalFields.map(f => f.key))
+    return PRESET_FIELDS.filter(p => !keys.has(p.key))
+  }
+
+  // 一键添加常用字段（已存在则忽略）
+  function addPresetField(key: string) {
+    const preset = PRESET_FIELDS.find(p => p.key === key)
+    if (!preset) return
+    const personalMod = modules.value.find(x => x.type === 'personal')
+    if (!personalMod) return
+    const item = getPersonalItem(personalMod)
+    if (!item) return
+    const fields = item.personalFields as PersonalFieldConfig[]
+    if (fields.some(f => f.key === preset.key)) return
+    const order = fields.filter(f => (f.group || 'extra') === preset.group).length
+    const newField: PersonalFieldConfig = {
+      id: `pf_${preset.key}`,
+      key: preset.key,
+      label: preset.label,
+      icon: preset.icon,
+      visible: true,
+      order,
+      isBuiltin: false,
+      group: preset.group,
+      type: preset.type,
+      options: preset.options,
+    }
+    fields.push(newField)
+    item[preset.key] = ''
   }
 
   function addPersonalField(label: string, icon?: string) {
@@ -1358,8 +1500,10 @@ export const useResumeStore = defineStore('resume', () => {
       label: label.trim() || '自定义字段',
       icon: icon || '',
       visible: true,
-      order: fields.length,
+      order: fields.filter(f => (f.group || 'extra') === 'extra').length,
       isBuiltin: false,
+      group: 'extra',
+      type: 'text',
     }
     fields.push(newField)
     // Also add the key to the item data
@@ -1428,6 +1572,7 @@ export const useResumeStore = defineStore('resume', () => {
     // Phase 1 新文档模型状态
     config, avatar, modules, lastSaved,
     docRef, useNewModel, selectedElementId, recycleBin,
+    targetRole, jobDescription,
     lastDeleted, undoToastAt, undoLastDelete,
     selectedModuleId, selectedItemId, currentPhase, saveStatus, saveFlashAt,
     selectedModule,
@@ -1438,6 +1583,7 @@ export const useResumeStore = defineStore('resume', () => {
     canUndo, canRedo,
     selectModule, selectItem, setPhase, markSaving, saveNow,
     applyTheme, applyCssVars, applyCssVarsFromConfig, setPrimaryColor, setTitleStyle, setFontFamily, resetAppearance,
+    LAYOUT_PRESETS, applyLayoutPreset,
     updateModule, updateItem, addItem, removeItem,
     duplicateItem, moveItem, removeModule, addModule,
     toggleModuleVisibility, toggleModuleTitle, reorderModules, setAvatar,
@@ -1453,6 +1599,10 @@ export const useResumeStore = defineStore('resume', () => {
     getPersonalItem, getPersonalFields,
     addPersonalField, removePersonalField, reorderPersonalFields,
     togglePersonalFieldVisibility, updatePersonalFieldIcon, updatePersonalFieldLabel,
+    getAvailablePresets, addPresetField,
+    // Onboarding
+    showOnboarding, maybeShowOnboarding, dismissOnboarding,
+    requestOpenTemplateGallery, requestOpenAiOptimize, requestOpenAiPanel, requestAiTab,
   }
 }, {
   persist: {
@@ -1465,7 +1615,7 @@ export const useResumeStore = defineStore('resume', () => {
         try { return JSON.parse(data) } catch { return {} }
       },
     },
-    pick: ['config', 'avatar', 'modules', 'lastSaved', 'selectedModuleId', 'currentPhase', 'docRef', 'useNewModel', 'selectedElementId', 'templates', 'contentVersion', 'versions', 'activeVersionId'],
+    pick: ['config', 'avatar', 'modules', 'lastSaved', 'selectedModuleId', 'currentPhase', 'docRef', 'useNewModel', 'selectedElementId', 'templates', 'contentVersion', 'versions', 'activeVersionId', 'targetRole', 'jobDescription'],
     afterHydrate: (ctx: any) => {
       // 迁移旧数据：保留用户已有内容，仅在为空时补默认，并升级版本号
       const version = ctx.store.contentVersion ?? 0
@@ -1474,9 +1624,17 @@ export const useResumeStore = defineStore('resume', () => {
           ctx.store.modules = createDefaultModules()
         }
         ctx.store.contentVersion = CURRENT_CONTENT_VERSION
-        // 立即落盘，避免下次刷新因 contentVersion 未持久化而再次触发重置
-        ctx.store.$persist()
       }
+
+      // 新模型数据自愈：若开启了新模型，且 modules 有内容，则总是用权威数据源
+      // modules 重建 docRef，避免恢复出旧的 / 不完整的 docRef（如只有标题、items 为空）
+      // 导致画布「有标题没内容」。docRef 本就是 modules 的派生快照，重建幂等且安全。
+      if (ctx.store.useNewModel && ctx.store.modules?.length) {
+        ctx.store.migrateToNewModel()
+      }
+
+      // 立即落盘，避免下次刷新因版本号/自愈结果未持久化而再次触发
+      ctx.store.$persist()
     }
   }
 })

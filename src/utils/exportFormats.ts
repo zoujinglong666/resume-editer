@@ -216,7 +216,7 @@ export function exportToHtml(modules: ResumeModule[], config?: ResumeConfig): st
     .item-header { display: flex; justify-content: space-between; align-items: baseline; }
     .item-title { font-weight: 600; font-size: 15px; color: #1a1a2e; }
     .item-date { font-size: 12px; color: #888; }
-    .item-sub { font-size: 13px; color: #6366f1; margin: 2px 0; }
+    .item-sub { font-size: 13px; color: ${primaryColor}; margin: 2px 0; }
     .item-desc { font-size: 13px; color: #444; line-height: 1.7; margin-top: 6px; }
     .skill-row { font-size: 13px; margin-bottom: 4px; color: #444; }
     .strength-row { font-size: 13px; margin-bottom: 4px; color: #444; }

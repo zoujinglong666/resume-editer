@@ -41,12 +41,39 @@ import {
   ToastViewport,
 } from 'reka-ui'
 import { useToasts } from '../utils/toast'
+import { watch } from 'vue'
 
 const { toasts, dismiss } = useToasts()
 
+// reka-ui 在倒计时结束/手动关闭/滑动关闭后 emit update:open=false。
+// 必须把受控的 t.open 同步为 false，ToastRoot 才会进入 data-state="closed"
+// 并播放 CSS 关闭动画（toast-out）；否则节点会瞬间被移除，没有过渡。
 function onOpenChange(id: number, open: boolean) {
-  // reka-ui 在倒计时结束/手动关闭/滑动关闭后会触发 open=false，
-  // 此时关闭动画由 CSS [data-state=closed] 播放，动画结束后再从列表移除。
-  if (!open) setTimeout(() => dismiss(id), 200)
+  if (open) return
+  const t = toasts.value.find((x) => x.id === id)
+  if (t) t.open = false
 }
+
+// 任意路径（内部关闭或外部 removeToast）只要 open 变 false，
+// 都等待关闭动画播完再从列表移除节点，避免无过渡地瞬间消失。
+const timers = new Map<number, ReturnType<typeof setTimeout>>()
+function scheduleDismiss(id: number): void {
+  if (timers.has(id)) return
+  timers.set(
+    id,
+    setTimeout(() => {
+      dismiss(id)
+      timers.delete(id)
+    }, 320)
+  )
+}
+watch(
+  () => toasts.value.map((t) => [t.id, t.open] as const),
+  (list) => {
+    for (const [id, open] of list) {
+      if (open === false) scheduleDismiss(id)
+    }
+  },
+  { deep: true }
+)
 </script>

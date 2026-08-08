@@ -11,15 +11,15 @@
 
       <div class="ai-opt-body">
         <p class="ai-opt-intro">
-          本编辑器已<strong>预留 AI 优化入口</strong>。当前内置的 AI 助手需要 API Key，
-          而更推荐的做法是：把简历交给外部 AI Agent（如已安装
-          <code>dev-resume-opt</code> 技能的 智语 / OpenClaw / Claude Code / Cursor）来诊断与优化。
+          本编辑器已内置 <strong>「JD 优化」</strong> 工作流（参考开源
+          <code>resume-jd-optimizer-cn</code> 技能）：解析 JD → 证据映射 → 缺口追问 → 简历重写，
+          并直接回填到自由编排模块。打开右侧 <strong>AI 助手 → JD优化</strong> 标签即可使用（需先配置 API Key）。
         </p>
 
         <ol class="ai-opt-steps">
-          <li>点击下方按钮，复制「简历 + 优化指令」。</li>
-          <li>在终端运行你的 AI Agent，粘贴并发送即可。</li>
-          <li>把优化后的简历粘回本编辑器（导入 JSON / 直接替换）。</li>
+          <li>打开右侧 AI 助手面板，切换到 <strong>JD优化</strong> 标签。</li>
+          <li>粘贴目标岗位 JD，点击「开始 JD 优化」，按阶段查看解析/映射/追问/重写结果。</li>
+          <li>对重写结果点击「回填全部」，即可写回对应自由编排模块。</li>
         </ol>
 
         <div class="ai-opt-preview-label">将复制的内容预览：</div>

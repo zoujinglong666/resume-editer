@@ -4,20 +4,20 @@
    Tabs / Collapse …）共享这一套视觉令牌，确保全仓交互控件风格一致。
    ════════════════════════════════════════════════════════════════ */
 :root {
-  --ui-accent: #6d28d9;        /* 与 header-btn--ai 的紫色保持一致 */
-  --ui-accent-weak: #c4b5fd;
-  --ui-accent-soft: #ede9fe;
-  --ui-border: #e4e4ec;
-  --ui-track: #e6e7ee;
-  --ui-tip-bg: #1f2233;
-  --ui-tip-fg: #ffffff;
-  --ui-surface: #ffffff;
-  --ui-surface-hover: #f4f5f7;
-  --ui-text: #1a1a2e;
-  --ui-text-2: #575a6b;
-  --ui-text-mute: #9a9db0;
+  --ui-accent: #0f7e6c;         /* graphite-teal 主色（与编辑器 chrome 一致，非 AI 紫） */
+  --ui-accent-weak: #99e6d4;
+  --ui-accent-soft: #ecfdf9;
+  --ui-border: #e2e6e8;
+  --ui-track: #e6e9e9;
+  --ui-tip-bg: #1a1f27;
+  --ui-tip-fg: #f4f6f6;
+  --ui-surface: #fcfdfd;
+  --ui-surface-hover: #f4f6f6;
+  --ui-text: #161b22;
+  --ui-text-2: #515a66;
+  --ui-text-mute: #8b93a1;
   --ui-radius: 8px;
-  --ui-shadow: 0 8px 28px rgba(15, 18, 40, 0.16);
+  --ui-shadow: 0 8px 28px rgba(13, 22, 28, 0.16);
 }
 
 /* ── Tooltip ───────────────────────────────────────────── */

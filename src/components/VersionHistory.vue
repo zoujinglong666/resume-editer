@@ -11,6 +11,18 @@
       </Button>
     </div>
 
+    <!-- Auto-snapshot toggle -->
+    <div class="version-auto-row">
+      <span class="version-auto-label">
+        自动保存快照
+        <span class="version-auto-hint">编辑后自动存档，关闭页面也不丢</span>
+      </span>
+      <Switch
+        :model-value="autoSnapshot"
+        @update:model-value="(v: boolean) => setAuto(v)"
+      />
+    </div>
+
     <!-- Auto-save info -->
     <div class="version-auto-info">
       <span class="version-dot" :class="store.saveStatus" />
@@ -33,18 +45,21 @@
         @click="selectedSnapshotId = snap.id"
       >
         <div class="version-item-header">
-          <span class="version-item-name">{{ snap.name || `快照 #${snapshots.length - idx}` }}</span>
+          <span class="version-item-name">
+            {{ snap.name || (snap.auto ? `自动 · ${formatTime(snap.timestamp)}` : `快照 #${snapshots.length - idx}`) }}
+            <span v-if="snap.auto" class="version-badge">自动</span>
+          </span>
           <span class="version-item-time">{{ formatTime(snap.timestamp) }}</span>
         </div>
         <div class="version-item-meta">
           {{ snap.moduleCount }} 个模块 · {{ snap.charCount }} 字
         </div>
         <div v-if="selectedSnapshotId === snap.id" class="version-item-actions">
-          <Button class="version-action-btn" @click.stop="restoreSnapshot(snap.id)">
+          <Button class="version-action-btn" @click.stop="handleRestore(snap.id)">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
             恢复此版本
           </Button>
-          <Button class="version-action-btn version-action-delete" @click.stop="deleteSnapshot(snap.id)">
+          <Button class="version-action-btn version-action-delete" @click.stop="handleDelete(snap.id)">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
             删除
           </Button>
@@ -56,23 +71,15 @@
 
 <script setup lang="ts">
 import Button from './ui/Button.vue'
+import Switch from './ui/Switch.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useResumeStore } from '../stores/resume'
+import { useSnapshots } from '../composables/useSnapshots'
 import { showToast } from '../utils/toast'
 
 const store = useResumeStore()
+const { snapshots, autoSnapshot, init, saveSnapshot, restoreSnapshot, deleteSnapshot, setAuto } = useSnapshots()
 
-interface Snapshot {
-  id: string
-  name: string
-  timestamp: string
-  moduleCount: number
-  charCount: number
-  data: string // JSON stringified ResumeData
-}
-
-const SNAPSHOTS_KEY = 'resume-editor-snapshots'
-const snapshots = ref<Snapshot[]>([])
 const selectedSnapshotId = ref<string | null>(null)
 
 const saveStatusText = computed(() => {
@@ -100,57 +107,21 @@ function formatTime(iso: string): string {
   }
 }
 
-function loadSnapshots() {
-  try {
-    const raw = localStorage.getItem(SNAPSHOTS_KEY)
-    if (raw) snapshots.value = JSON.parse(raw)
-  } catch {
-    snapshots.value = []
-  }
-}
-
-function persistSnapshots() {
-  localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(snapshots.value))
-}
-
-function saveSnapshot() {
-  const data = store.exportData()
-  const charCount = store.charCount
-  const snap: Snapshot = {
-    id: `snap_${Date.now()}`,
-    name: '',
-    timestamp: new Date().toISOString(),
-    moduleCount: data.modules.length,
-    charCount,
-    data: JSON.stringify(data),
-  }
-  snapshots.value.unshift(snap)
-  // Keep max 20 snapshots
-  if (snapshots.value.length > 20) {
-    snapshots.value = snapshots.value.slice(0, 20)
-  }
-  persistSnapshots()
-}
-
-function restoreSnapshot(id: string) {
-  const snap = snapshots.value.find(s => s.id === id)
-  if (!snap) return
+function handleRestore(id: string) {
   if (!confirm('确定要恢复到此快照版本？当前未保存的更改将丢失。')) return
-  try {
-    const data = JSON.parse(snap.data)
-    store.importData(data)
-  } catch {
+  if (restoreSnapshot(id)) {
+    selectedSnapshotId.value = null
+  } else {
     showToast({ type: 'error', title: '恢复失败', description: '数据解析错误' })
   }
 }
 
-function deleteSnapshot(id: string) {
-  snapshots.value = snapshots.value.filter(s => s.id !== id)
+function handleDelete(id: string) {
+  deleteSnapshot(id)
   if (selectedSnapshotId.value === id) selectedSnapshotId.value = null
-  persistSnapshots()
 }
 
 onMounted(() => {
-  loadSnapshots()
+  init()
 })
 </script>

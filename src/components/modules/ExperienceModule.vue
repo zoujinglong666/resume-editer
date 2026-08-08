@@ -69,15 +69,14 @@
         >{{ getSub(item) }}</span>
       </div>
 
-      <div
-        class="item-desc"
-        contenteditable="true"
-        :data-placeholder="'负责的工作内容和成果...'"
+      <DescWithToolbar
+        :model-value="item.description || ''"
+        placeholder="负责的工作内容和成果..."
+        ai-label="工作经历描述"
+        :ai-context="buildItemContext(item)"
         @blur="updateField(item.id, 'description', $event)"
-        @paste="onPaste"
-        @keydown="onKeydown"
-        v-sync-html="item.description"
-      ></div>
+        @ai-apply="(t: string) => applyAiContent(item.id, 'description', t)"
+      />
     </div>
   </ItemContextMenu>
   </div>
@@ -90,7 +89,8 @@ import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent, PopoverClose } from 'reka-ui'
 import Switch from '../ui/Switch.vue'
 import Tip from '../ui/Tip.vue'
-import { handleListEnter, handlePaste } from '../../utils/smartPaste'
+import DescWithToolbar from './DescWithToolbar.vue'
+import { handlePaste } from '../../utils/smartPaste'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -193,14 +193,25 @@ function updateField(itemId: string, field: string, e: FocusEvent) {
   store.updateItem(props.module.id, itemId, field, value)
 }
 
-function onPaste(e: ClipboardEvent) {
-  handlePaste(e)
+// 为 AI 生成构造该条目的上下文（公司/职位/时间/已有描述）
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  const title = getTitle(item)
+  const sub = getSub(item)
+  if (title) parts.push(`公司/项目：${title}`)
+  if (sub) parts.push(`职位/角色：${sub}`)
+  if (item.dateRange) parts.push(`时间：${item.dateRange}`)
+  if (item.description) parts.push(`已有内容：${item.description.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    handleListEnter(e)
-  }
+// AI 生成结果写回
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
+}
+
+function onPaste(e: ClipboardEvent) {
+  handlePaste(e)
 }
 
 // ---- Date Picker (Reka Popover) ----

@@ -118,6 +118,16 @@
         <span class="header-btn-badge">外部</span>
       </Button>
 
+      <!-- AI 解析：粘贴文本简历 → 结构化填充 -->
+      <Button
+        variant="agent"
+        tip="粘贴文本简历，AI 自动解析填充"
+        @click="$emit('ai-parse')"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+        AI 解析
+      </Button>
+
       <div style="width: 1px; height: 20px; background: var(--sidebar-border); margin: 0 6px;" />
 
       <div class="save-status">
@@ -146,7 +156,7 @@ const store = useResumeStore()
 
 const props = defineProps<{ aiPanelOpen?: boolean }>()
 
-const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'toggle-ai-panel'])
+const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'ai-parse', 'toggle-ai-panel'])
 
 function runAction(e: 'export-pdf' | 'import-json' | 'export-json' | 'reset' | 'preview' | 'quick-export-pdf' | 'export-image') {
   emit(e)

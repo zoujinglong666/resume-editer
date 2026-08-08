@@ -88,15 +88,14 @@
         >{{ item.role }}</span>
       </div>
 
-      <div
-        class="item-desc project-desc"
-        contenteditable="true"
-        :data-placeholder="'项目简介和技术栈...'"
+      <DescWithToolbar
+        :model-value="item.description || ''"
+        placeholder="项目简介和技术栈..."
+        ai-label="项目经历描述"
+        :ai-context="buildItemContext(item)"
         @blur="updateField(item.id, 'description', $event)"
-        @paste="onPaste"
-        @keydown="onKeydown"
-        v-sync-html="{ value: item.description, list: 'ul' }"
-      ></div>
+        @ai-apply="(t: string) => applyAiContent(item.id, 'description', t)"
+      />
     </div>
   </ItemContextMenu>
   </div>
@@ -104,12 +103,13 @@
 
 <script setup lang="ts">
 import { useResumeStore } from '../../stores/resume'
-import type { ResumeModule } from '../../types'
+import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
-import { handleListEnter, handlePaste } from '../../utils/smartPaste'
+import { handlePaste } from '../../utils/smartPaste'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent, PopoverClose } from 'reka-ui'
 import Switch from '../ui/Switch.vue'
 import Tip from '../ui/Tip.vue'
+import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -187,14 +187,21 @@ function updateField(itemId: string, field: string, e: FocusEvent) {
   store.updateItem(props.module.id, itemId, field, value)
 }
 
-function onPaste(e: ClipboardEvent) {
-  handlePaste(e)
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  if (item.name) parts.push(`项目名：${item.name}`)
+  if (item.role) parts.push(`角色：${item.role}`)
+  if (item.dateRange) parts.push(`时间：${item.dateRange}`)
+  if (item.description) parts.push(`已有内容：${item.description.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
 }
 
-function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Enter' && !e.shiftKey) {
-    handleListEnter(e)
-  }
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
+}
+
+function onPaste(e: ClipboardEvent) {
+  handlePaste(e)
 }
 
 // ---- Date Picker (Reka Popover) ----

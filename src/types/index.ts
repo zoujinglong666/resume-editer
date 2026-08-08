@@ -2,14 +2,22 @@
 export type ModuleType = 'personal' | 'education' | 'experience' | 'project' | 'skill' | 'strength' | 'custom'
 
 // ===== Personal Field Config =====
+// 渲染分组：basic=基础(姓名/职位/简介，固定区域)，contact=联系信息(横排)，extra=其他(逐行)
+export type PersonalFieldGroup = 'basic' | 'contact' | 'extra'
+// 字段类型：text=自由文本(富文本占位)，select=固定选项下拉
+export type PersonalFieldType = 'text' | 'select' | 'date'
+
 export interface PersonalFieldConfig {
   id: string
   key: string        // field identifier: name, phone, email, custom_xxx
   label: string      // display label
   icon?: string      // lucide icon name, empty = no icon
   visible: boolean   // show/hide
-  order: number      // display order
+  order: number      // display order (within its group)
   isBuiltin?: boolean // is it a built-in field (cannot delete key)
+  group?: PersonalFieldGroup // render group
+  type?: PersonalFieldType   // text, select or date
+  options?: string[]        // options for select-type fields
 }
 
 export interface ModuleItem {
@@ -354,10 +362,10 @@ export function migrateResumeDataToDocument(
 
   const themePreset = themePresets.find(t => t.id === old.config.theme)
   const theme: ThemeConfig = {
-    id: old.config.theme ?? 'indigo',
-    name: themePreset?.name ?? 'Indigo',
-    primaryColor: old.config.primaryColor ?? '#4F46E5',
-    accentColor: themePreset?.accentColor ?? '#6366F1',
+    id: old.config.theme ?? 'teal',
+    name: themePreset?.name ?? 'Teal',
+    primaryColor: old.config.primaryColor ?? '#0F7E6C',
+    accentColor: themePreset?.accentColor ?? '#2BB39A',
   }
 
   return {

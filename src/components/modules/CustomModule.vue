@@ -10,14 +10,14 @@
         @paste="onPaste"
       >{{ item.title }}</div>
 
-      <div
-        class="item-desc"
-        contenteditable="true"
-        :data-placeholder="'支持富文本内容...'"
+      <DescWithToolbar
+        :model-value="item.content || ''"
+        placeholder="支持富文本内容..."
+        ai-label="自定义模块内容"
+        :ai-context="buildItemContext(item)"
         @blur="updateField(item.id, 'content', $event)"
-        @paste="onPaste"
-        v-sync-html="item.content"
-      ></div>
+        @ai-apply="(t: string) => applyAiContent(item.id, 'content', t)"
+      />
     </div>
   </ItemContextMenu>
   </div>
@@ -25,9 +25,10 @@
 
 <script setup lang="ts">
 import { useResumeStore } from '../../stores/resume'
-import type { ResumeModule } from '../../types'
+import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -103,6 +104,17 @@ function updateField(itemId: string, field: string, e: FocusEvent) {
   const raw = isRich ? target.innerHTML : target.innerText
   const value = isRich ? normalizeHtml(raw) : raw
   store.updateItem(props.module.id, itemId, field, value)
+}
+
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  if (item.title) parts.push(`标题：${item.title}`)
+  if (item.content) parts.push(`已有内容：${item.content.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
+}
+
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
 }
 
 function onPaste(e: ClipboardEvent) {
