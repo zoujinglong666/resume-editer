@@ -51,15 +51,6 @@ const steps = [
 
 <template>
   <div class="landing" @scroll="onScroll">
-    <!-- grain overlay (finesse brand substrate) -->
-    <svg class="landing-grain" aria-hidden="true">
-      <filter id="lg-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#lg-grain)" />
-    </svg>
-
     <!-- Nav -->
     <header class="landing-nav" :class="{ 'is-scrolled': scrolled }">
       <div class="landing-nav-inner">
@@ -159,25 +150,11 @@ const steps = [
   inset: 0;
   overflow-y: auto;
   overflow-x: clip;
-  background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(15, 126, 108, 0.10), transparent 60%),
-    radial-gradient(900px 500px at 0% 0%, rgba(238, 154, 43, 0.07), transparent 55%),
-    #fbfcfc;
+  background: var(--app-bg);
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-.landing-grain {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.035;
-  z-index: 0;
-  mix-blend-mode: multiply;
-}
-.landing > *:not(.landing-grain) { position: relative; z-index: 1; }
 
 /* Nav */
 .landing-nav {
@@ -188,7 +165,7 @@ const steps = [
   transition: background 0.2s ease, box-shadow 0.2s ease, backdrop-filter 0.2s ease;
 }
 .landing-nav.is-scrolled {
-  background: rgba(251, 252, 252, 0.82);
+  background: rgba(238, 240, 242, 0.82);
   backdrop-filter: saturate(1.4) blur(10px);
   box-shadow: 0 1px 0 var(--hairline);
 }
@@ -235,7 +212,7 @@ const steps = [
   border-radius: 999px;
   border: none;
   background: var(--primary-600);
-  color: #fbfdfc;
+  color: var(--primary-50);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -268,7 +245,7 @@ const steps = [
   letter-spacing: -0.03em;
   font-weight: 800;
   margin: 0 0 20px;
-  color: #10161c;
+  color: var(--text-primary);
 }
 .landing-title-accent {
   background: linear-gradient(120deg, var(--primary-600), var(--primary-400));
@@ -300,7 +277,7 @@ const steps = [
   border-radius: 999px;
   border: none;
   background: linear-gradient(135deg, var(--primary-600), var(--primary-500));
-  color: #fbfdfc;
+  color: var(--primary-50);
   font-size: 16px;
   font-weight: 700;
   cursor: pointer;
@@ -372,7 +349,7 @@ const steps = [
   font-weight: 800;
   text-align: center;
   margin: 0 0 8px;
-  color: #10161c;
+  color: var(--text-primary);
 }
 .landing-h2-sub { text-align: center; color: var(--text-secondary); margin: 0 0 32px; font-size: 15px; }
 
@@ -422,7 +399,7 @@ const steps = [
   width: 30px; height: 30px;
   border-radius: 9px;
   background: linear-gradient(135deg, var(--primary-600), var(--primary-400));
-  color: #fbfdfc;
+  color: var(--primary-50);
   font-weight: 700;
   font-size: 14px;
   margin-bottom: 12px;
@@ -432,7 +409,7 @@ const steps = [
 
 /* Final CTA */
 .landing-final { text-align: center; padding: 64px 0 72px; }
-.landing-final-title { font-size: clamp(26px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; color: #10161c; }
+.landing-final-title { font-size: clamp(26px, 4.5vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 10px; color: var(--text-primary); }
 .landing-final-sub { color: var(--text-secondary); margin: 0 0 26px; font-size: 15px; }
 
 /* Footer */
@@ -461,5 +438,19 @@ const steps = [
 @media (max-width: 480px) {
   .landing-values { grid-template-columns: 1fr; }
   .landing-hero { padding: 48px 0 32px; }
+}
+
+/* Reduced motion: disable hover lift */
+@media (prefers-reduced-motion: reduce) {
+  .landing-cta-sm,
+  .landing-cta-lg,
+  .landing-feature {
+    transition: background 0.15s ease, box-shadow 0.18s ease;
+  }
+  .landing-cta-sm:hover,
+  .landing-cta-lg:hover,
+  .landing-feature:hover {
+    transform: none;
+  }
 }
 </style>
