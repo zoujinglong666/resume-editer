@@ -647,7 +647,7 @@ watch(() => store.selectedElementId, (newId) => {
 }
 
 .element-wrapper:hover {
-  background-color: rgba(59, 130, 246, 0.03);
+  background-color: rgba(15, 126, 108, 0.04);
 }
 
 .element-wrapper.is-selected {

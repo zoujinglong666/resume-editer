@@ -379,7 +379,7 @@ function removeAvatar() {
 }
 
 .personal-info-item:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-info-item:hover .personal-field-delete-btn {
@@ -395,12 +395,12 @@ function removeAvatar() {
 }
 
 .personal-info-value:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-info-value:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 /* 下拉型字段（性别/政治面貌等） */
@@ -417,8 +417,8 @@ function removeAvatar() {
 }
 
 .personal-select:focus {
-  border-color: var(--primary-color, #6366f1);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  border-color: var(--primary-color, #129c84);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 /* 日期（年月）选择器 */
@@ -434,12 +434,12 @@ function removeAvatar() {
 }
 
 .personal-date-input:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-date-input:focus {
-  border-color: var(--primary-color, #6366f1);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  border-color: var(--primary-color, #129c84);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .personal-field-delete-btn {
@@ -488,18 +488,18 @@ function removeAvatar() {
 }
 
 .personal-name:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-name:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .personal-position {
   font-size: 15px;
   font-weight: 600;
-  color: var(--primary-500, #6366f1);
+  color: var(--primary-500, #129c84);
   margin-bottom: 10px;
   padding: 2px 4px;
   border-radius: 4px;
@@ -508,12 +508,12 @@ function removeAvatar() {
 }
 
 .personal-position:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-position:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .personal-summary {
@@ -528,12 +528,12 @@ function removeAvatar() {
 }
 
 .personal-summary:hover {
-  background: rgba(99, 102, 241, 0.04);
+  background: rgba(15, 126, 108, 0.04);
 }
 
 .personal-summary:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
   border-color: var(--primary-200);
 }
 
@@ -561,7 +561,7 @@ function removeAvatar() {
 }
 
 .personal-extra-item:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-extra-item:hover .personal-field-delete-btn {
@@ -577,12 +577,12 @@ function removeAvatar() {
 }
 
 .personal-extra-value:hover {
-  background: rgba(99, 102, 241, 0.06);
+  background: rgba(15, 126, 108, 0.06);
 }
 
 .personal-extra-value:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 /* 打印时隐藏未填写的字段，避免留空标签 */

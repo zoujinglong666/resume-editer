@@ -138,7 +138,7 @@
           <span class="text-xs text-[var(--text-muted)] shrink-0">{{ formatDate(ver.updatedAt) }}</span>
           <Button
             class="text-xs opacity-0 group-hover/ver:opacity-100 transition-all shrink-0"
-            style="padding: 2px 4px; color: var(--primary-color); background: rgba(99,102,241,0.08); border-radius: 4px;"
+            style="padding: 2px 4px; color: var(--primary-color); background: rgba(15,126,108,0.08); border-radius: 4px;"
             @click.stop="handleRenameVersion(ver)"
           >改名</Button>
           <Button
@@ -205,7 +205,7 @@
           <span class="text-xs text-[var(--text-muted)] shrink-0">{{ formatDate(tpl.updatedAt) }}</span>
           <Button
             class="text-xs opacity-0 group-hover/tpl:opacity-100 transition-all shrink-0"
-            style="padding: 2px 6px; color: var(--primary-color); background: rgba(99,102,241,0.08); border-radius: 4px;"
+            style="padding: 2px 6px; color: var(--primary-color); background: rgba(15,126,108,0.08); border-radius: 4px;"
             @click.stop="previewTemplate = tpl; previewTemplateOpen = true"
           >查看</Button>
           <Button

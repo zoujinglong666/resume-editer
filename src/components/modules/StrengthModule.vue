@@ -167,9 +167,9 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
   background: var(--surface-hover, rgba(0, 0, 0, 0.02));
 }
 .strength-item:focus-within {
-  border-color: var(--primary-200, #c7d2fe);
-  background: var(--surface-active, rgba(99, 102, 241, 0.03));
-  box-shadow: 0 0 0 3px var(--primary-50, rgba(99, 102, 241, 0.1));
+  border-color: var(--primary-200, #5fd0ba);
+  background: var(--surface-active, rgba(15, 126, 108, 0.03));
+  box-shadow: 0 0 0 3px var(--primary-50, rgba(15, 126, 108, 0.1));
 }
 .strength-item:last-child {
   margin-bottom: 0;
@@ -187,8 +187,8 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
 }
 
 .strength-label:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .strength-label:empty::before {
@@ -212,8 +212,8 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
 }
 
 .strength-fact:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .strength-fact:empty::before {

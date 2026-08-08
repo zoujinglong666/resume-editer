@@ -37,9 +37,9 @@
             :key="mod.id"
             class="flex items-center justify-between text-xs cursor-pointer rounded transition-all"
             style="padding: var(--list-item-padding-y) var(--list-item-padding-x); color: var(--sidebar-text);"
-            :style="store.selectedModuleId === mod.id ? 'background: rgba(99,102,241,0.12);' : ''"
-            @mouseenter="($event.target as HTMLElement).style.background = store.selectedModuleId === mod.id ? 'rgba(99,102,241,0.12)' : 'rgba(255,255,255,0.04)'"
-            @mouseleave="($event.target as HTMLElement).style.background = store.selectedModuleId === mod.id ? 'rgba(99,102,241,0.12)' : ''"
+            :style="store.selectedModuleId === mod.id ? 'background: rgba(15,126,108,0.12);' : ''"
+            @mouseenter="($event.target as HTMLElement).style.background = store.selectedModuleId === mod.id ? 'rgba(15,126,108,0.12)' : 'rgba(255,255,255,0.04)'"
+            @mouseleave="($event.target as HTMLElement).style.background = store.selectedModuleId === mod.id ? 'rgba(15,126,108,0.12)' : ''"
             @click="store.selectModule(mod.id)"
           >
             <span class="truncate flex-1">{{ mod.title }}</span>

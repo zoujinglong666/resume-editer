@@ -272,9 +272,9 @@ const scoreClass = computed(() => {
 }
 
 .ats-check-btn:hover {
-  background: var(--primary-50, #eef2ff);
-  color: var(--primary-600, #4f46e5);
-  border-color: var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  color: var(--primary-600, #0f7e6c);
+  border-color: var(--primary-200, #5fd0ba);
 }
 
 .ats-check-btn:disabled {
@@ -306,7 +306,7 @@ const scoreClass = computed(() => {
 }
 
 .ats-input:focus {
-  border-color: var(--primary-400, #818cf8);
+  border-color: var(--primary-400, #2bb39a);
 }
 
 .ats-results {
@@ -442,7 +442,7 @@ const scoreClass = computed(() => {
 
 .ats-keyword-fill {
   height: 100%;
-  background: var(--primary-500, #6366f1);
+  background: var(--primary-500, #129c84);
   border-radius: 4px;
   transition: width 0.3s ease;
 }

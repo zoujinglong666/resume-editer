@@ -213,9 +213,9 @@ function skillWidth(level: string | boolean | undefined): string {
   background: var(--surface-hover, rgba(0, 0, 0, 0.02));
 }
 .skill-list-item:focus-within {
-  border-color: var(--primary-200, #c7d2fe);
-  background: var(--surface-active, rgba(99, 102, 241, 0.03));
-  box-shadow: 0 0 0 3px var(--primary-50, rgba(99, 102, 241, 0.1));
+  border-color: var(--primary-200, #5fd0ba);
+  background: var(--surface-active, rgba(15, 126, 108, 0.03));
+  box-shadow: 0 0 0 3px var(--primary-50, rgba(15, 126, 108, 0.1));
 }
 .skill-list-item:last-child {
   margin-bottom: 0;
@@ -233,8 +233,8 @@ function skillWidth(level: string | boolean | undefined): string {
 }
 
 .skill-list-category:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .skill-list-category:empty::before {
@@ -259,8 +259,8 @@ function skillWidth(level: string | boolean | undefined): string {
 }
 
 .skill-list-keywords:focus {
-  background: var(--primary-50, #eef2ff);
-  box-shadow: 0 0 0 2px var(--primary-200, #c7d2fe);
+  background: var(--primary-50, #ecfdf9);
+  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
 }
 
 .skill-list-keywords:empty::before {

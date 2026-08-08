@@ -417,8 +417,8 @@ function onKeydown(e: KeyboardEvent) {
 }
 
 .desc-mini-btn:hover {
-  background: var(--primary-50, #eef2ff);
-  color: var(--primary-600, #4f46e5);
+  background: var(--primary-50, #ecfdf9);
+  color: var(--primary-600, #0f7e6c);
 }
 
 .desc-mini-btn.active {
@@ -456,19 +456,19 @@ function onKeydown(e: KeyboardEvent) {
   line-height: 1.6;
 }
 .item-desc :deep(ul > li::marker) {
-  color: var(--primary-500, #6366f1);
+  color: var(--primary-500, #129c84);
 }
 .item-desc :deep(ol > li::marker) {
-  color: var(--primary-500, #6366f1);
+  color: var(--primary-500, #129c84);
   font-weight: 600;
 }
 
 /* ===== AI 帮我写 弹层 ===== */
 .desc-mini-btn-ai {
-  color: var(--primary-600, #4f46e5);
+  color: var(--primary-600, #0f7e6c);
 }
 .desc-mini-btn-ai:hover {
-  background: var(--primary-50, #eef2ff);
+  background: var(--primary-50, #ecfdf9);
   color: var(--primary-700, #4338ca);
 }
 .ai-write-mask {
@@ -537,7 +537,7 @@ function onKeydown(e: KeyboardEvent) {
   transition: border-color 0.15s ease;
 }
 .ai-write-input:focus {
-  border-color: var(--primary-500, #6366f1);
+  border-color: var(--primary-500, #129c84);
 }
 .ai-write-result {
   min-height: 120px;
@@ -553,12 +553,12 @@ function onKeydown(e: KeyboardEvent) {
   margin-bottom: 12px;
 }
 .ai-write-result.streaming {
-  background: color-mix(in srgb, var(--primary-50, #eef2ff) 40%, var(--surface-sunken, #f6f8f9));
+  background: color-mix(in srgb, var(--primary-50, #ecfdf9) 40%, var(--surface-sunken, #f6f8f9));
 }
 .ai-write-result-text { white-space: normal; }
 .ai-write-cursor {
   display: inline-block;
-  color: var(--primary-500, #6366f1);
+  color: var(--primary-500, #129c84);
   animation: aiBlink 1s steps(2) infinite;
 }
 @keyframes aiBlink { 50% { opacity: 0; } }
@@ -588,11 +588,11 @@ function onKeydown(e: KeyboardEvent) {
   transition: all 0.15s ease;
 }
 .ai-write-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-.ai-write-btn:not(:disabled):hover { border-color: var(--primary-400, #818cf8); }
+.ai-write-btn:not(:disabled):hover { border-color: var(--primary-400, #2bb39a); }
 .ai-write-btn-primary {
-  background: var(--primary-600, #4f46e5);
+  background: var(--primary-600, #0f7e6c);
   color: #fff;
-  border-color: var(--primary-600, #4f46e5);
+  border-color: var(--primary-600, #0f7e6c);
 }
 .ai-write-btn-primary:not(:disabled):hover {
   background: var(--primary-700, #4338ca);

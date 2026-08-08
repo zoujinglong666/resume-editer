@@ -635,7 +635,7 @@ function onItemInput(_e: InputEvent) {
 }
 
 .render-node.is-selected {
-  outline: 2px solid var(--accent-color, #6366f1);
+  outline: 2px solid var(--accent-color, #129c84);
   outline-offset: 2px;
 }
 
@@ -926,7 +926,7 @@ function onItemInput(_e: InputEvent) {
 
 .node-item .item-html-content.editing,
 .node-item .item-text-content.editing {
-  outline: 2px solid var(--accent-color, #6366f1);
+  outline: 2px solid var(--accent-color, #129c84);
   outline-offset: 1px;
   border-radius: 2px;
   cursor: text;
@@ -965,7 +965,7 @@ function onItemInput(_e: InputEvent) {
 }
 
 .node-skill-bar .skill-bar-name.editing {
-  outline: 2px solid var(--accent-color, #6366f1);
+  outline: 2px solid var(--accent-color, #129c84);
   outline-offset: 1px;
   border-radius: 2px;
   cursor: text;
@@ -993,7 +993,7 @@ function onItemInput(_e: InputEvent) {
   position: absolute;
   width: 8px;
   height: 8px;
-  background-color: var(--accent-color, #6366f1);
+  background-color: var(--accent-color, #129c84);
   border: 1px solid white;
   border-radius: 1px;
 }

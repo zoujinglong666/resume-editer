@@ -287,7 +287,7 @@ function createDefaultDocument(): ResumeDocument {
     }),
     el('text', {
       content: d.position,
-      style: { fontSize: 16, color: '#6366f1', marginTop: 4, marginBottom: 12 },
+      style: { fontSize: 16, color: '#0f7e6c', marginTop: 4, marginBottom: 12 },
     }),
 
     // ── Contact Info ──
@@ -338,7 +338,7 @@ function createDefaultDocument(): ResumeDocument {
           <strong style="font-size:var(--font-size-lg);color:#1a1a2e">${prj.name}</strong>
           <span style="font-size:var(--font-size-sm);color:#888">${prj.dateRange}</span>
         </div>
-        <div style="font-size:var(--font-size-sm);color:#6366f1;margin:2px 0">${prj.role}</div>
+        <div style="font-size:var(--font-size-sm);color:#0f7e6c;margin:2px 0">${prj.role}</div>
         <ul style="font-size:var(--font-size-sm);color:#444;line-height:1.7;margin-top:6px;padding-left:18px">
           ${prj.description.split('\n\n').pop()?.split('\n').map(line => line.startsWith('•') ? `<li>${line.slice(1).trim()}</li>` : '').filter(Boolean).join('') || ''}
         </ul>

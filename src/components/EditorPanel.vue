@@ -623,8 +623,8 @@ function onAddItem() {
   transition: all 0.15s ease;
 }
 .pf-icon-btn:hover {
-  border-color: var(--primary-400, #2d5f7c);
-  color: var(--primary-600, #2d5f7c);
+  border-color: var(--primary-400, #2bb39a);
+  color: var(--primary-600, #0f7e6c);
 }
 .pf-icon-placeholder {
   font-size: 11px;
@@ -648,8 +648,8 @@ function onAddItem() {
 .pf-presets {
   margin-bottom: var(--space-2, 8px);
   padding: var(--space-2, 8px);
-  background: var(--surface-hover, rgba(99, 102, 241, 0.04));
-  border: 1px dashed var(--border-color, rgba(99, 102, 241, 0.3));
+  background: var(--surface-hover, rgba(15, 126, 108, 0.04));
+  border: 1px dashed var(--border-color, rgba(15, 126, 108, 0.3));
   border-radius: var(--radius, 8px);
 }
 .pf-preset-chips {
@@ -672,17 +672,17 @@ function onAddItem() {
   transition: all 0.15s ease;
 }
 .pf-preset-chip:hover {
-  border-color: var(--primary-color, #6366f1);
-  color: var(--primary-600, #4f46e5);
-  background: var(--primary-50, #eef2ff);
+  border-color: var(--primary-color, #0f7e6c);
+  color: var(--primary-600, #0f7e6c);
+  background: var(--primary-50, #ecfdf9);
 }
 
 /* 类型徽章（下拉字段） */
 .pf-type-badge {
   font-size: 10px;
   font-weight: 600;
-  color: var(--primary-600, #4f46e5);
-  background: rgba(99, 102, 241, 0.14);
+  color: var(--primary-600, #0f7e6c);
+  background: rgba(15, 126, 108, 0.14);
   border-radius: 4px;
   padding: 1px 5px;
   flex-shrink: 0;

@@ -571,7 +571,7 @@ const pm = mk(
 // ══════════════════════════════════════════════════════════════
 const dataAnalyst = mk(
   { id: 'tpl_data', name: '数据分析师', industry: '数据 / Data', icon: '📊', description: '指标体系、BI 看板、业务洞察', category: '互联网技术' },
-  '#6366f1',
+  '#0f7e6c',
   {
     name: '孙沛', position: '数据分析师', phone: '138-0000-2255', email: 'pei.sun@example.com', location: '成都市武侯区',
     summary: '擅长指标体系搭建、SQL 取数与可视化，能将业务问题转化为数据方案，输出可落地的运营策略与增长建议。',
