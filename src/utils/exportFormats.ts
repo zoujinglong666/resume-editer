@@ -222,7 +222,8 @@ export function exportToHtml(modules: ResumeModule[], config?: ResumeConfig): st
     .strength-row { font-size: 13px; margin-bottom: 4px; color: #444; }
     h3 { font-size: 15px; color: #1a1a2e; margin-bottom: 4px; }
     @media print {
-      body { padding: 0; }
+      @page { size: A4; margin: 0; }
+      html, body { background: #fff; }
     }
   </style>
 </head>

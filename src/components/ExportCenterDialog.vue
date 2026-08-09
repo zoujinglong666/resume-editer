@@ -23,6 +23,10 @@ function buildConfig(): ExportConfig {
     fontSize: c.fontSize,
     lineHeight: c.lineHeight,
     pageMargin: c.pageMargin,
+    marginTop: c.marginTop,
+    marginRight: c.marginRight,
+    marginBottom: c.marginBottom,
+    marginLeft: c.marginLeft,
     primaryColor: c.primaryColor,
     titleStyle: c.titleStyle,
   }
@@ -38,6 +42,22 @@ const formats: { key: FmtKey; label: string; desc: string; accent?: boolean }[] 
 ]
 
 type FmtKey = 'pdf' | 'png' | 'docx' | 'word' | 'html' | 'md'
+
+// 导出时可直接调整页面边距（上/右/下/左，单位 mm），写入 store.config 后
+// 所有导出格式（PDF/PNG/Word/HTML）均统一生效，让导出流程自闭环。
+function applyPresetMargin(mm: number) {
+  store.config.marginTop = mm
+  store.config.marginRight = mm
+  store.config.marginBottom = mm
+  store.config.marginLeft = mm
+}
+function applyUniformMargin() {
+  const v = store.config.marginTop
+  store.config.marginRight = v
+  store.config.marginBottom = v
+  store.config.marginLeft = v
+}
+const marginPresets = [4, 8, 12, 16]
 
 async function run(key: FmtKey) {
   if (busy.value) return
@@ -99,6 +119,35 @@ async function run(key: FmtKey) {
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </Button>
       </header>
+
+      <section class="ec-margin">
+        <div class="ec-margin-head">
+          <span class="ec-margin-title">页面边距 (mm)</span>
+          <button type="button" class="ec-margin-uniform" @click="applyUniformMargin">四边统一为「上」</button>
+        </div>
+        <div class="ec-margin-grid">
+          <label class="ec-margin-field">
+            <span>上</span>
+            <input type="number" min="0" max="60" step="1" v-model.number="store.config.marginTop" />
+          </label>
+          <label class="ec-margin-field">
+            <span>右</span>
+            <input type="number" min="0" max="60" step="1" v-model.number="store.config.marginRight" />
+          </label>
+          <label class="ec-margin-field">
+            <span>下</span>
+            <input type="number" min="0" max="60" step="1" v-model.number="store.config.marginBottom" />
+          </label>
+          <label class="ec-margin-field">
+            <span>左</span>
+            <input type="number" min="0" max="60" step="1" v-model.number="store.config.marginLeft" />
+          </label>
+        </div>
+        <div class="ec-margin-presets">
+          <button v-for="mm in marginPresets" :key="mm" type="button" class="ec-margin-preset" @click="applyPresetMargin(mm)">{{ mm }}mm</button>
+        </div>
+        <p class="ec-margin-hint">边距对所有导出格式（PDF / PNG / Word / HTML）统一生效，也可在左侧「导出」面板中设置。</p>
+      </section>
 
       <div class="ec-grid">
         <button
@@ -164,6 +213,61 @@ async function run(key: FmtKey) {
 }
 .ec-close:hover { background: var(--surface-sunken); }
 .ec-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.ec-margin {
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  background: var(--surface-sunken);
+}
+.ec-margin-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.ec-margin-title { font-size: 13.5px; font-weight: 700; color: var(--text-primary); }
+.ec-margin-uniform {
+  font-size: 11.5px; font-weight: 600;
+  color: var(--primary-700);
+  background: var(--primary-50);
+  border: 1px solid var(--hairline);
+  padding: 4px 10px; border-radius: 999px; cursor: pointer;
+  transition: background 0.15s ease;
+}
+.ec-margin-uniform:hover { background: var(--primary-100); }
+.ec-margin-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ec-margin-field {
+  display: flex; flex-direction: column; gap: 4px;
+  font-size: 11.5px; color: var(--text-secondary);
+}
+.ec-margin-field input {
+  width: 100%;
+  padding: 7px 8px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  text-align: center;
+  color: var(--text-primary);
+  background: var(--surface-color);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  -moz-appearance: textfield;
+}
+.ec-margin-field input:focus {
+  border-color: var(--primary-300);
+  box-shadow: 0 0 0 3px var(--primary-50);
+}
+.ec-margin-field input::-webkit-outer-spin-button,
+.ec-margin-field input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.ec-margin-presets { display: flex; gap: 6px; margin-top: 10px; }
+.ec-margin-preset {
+  flex: 1;
+  font-size: 12px; font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--surface-color);
+  border: 1px solid var(--hairline);
+  padding: 5px 0; border-radius: 8px; cursor: pointer;
+  transition: all 0.15s ease;
+}
+.ec-margin-preset:hover { color: var(--primary-700); border-color: var(--primary-300); background: var(--primary-50); }
+.ec-margin-hint { margin: 10px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); }
 .ec-card {
   position: relative;
   display: flex; flex-direction: column; gap: 4px;

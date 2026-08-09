@@ -132,7 +132,7 @@ const builtInTemplates: BuiltInTemplate[] = [
     icon: '🤖',
     category: 'tech',
     tags: ['AI', 'Agent', '后端'],
-    previewColor: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+    previewColor: 'linear-gradient(135deg, #0C6256 0%, #129C84 100%)',
     file: 'ai-agent-engineer.json',
   },
   {
@@ -152,7 +152,7 @@ const builtInTemplates: BuiltInTemplate[] = [
     icon: '📋',
     category: 'product',
     tags: ['产品', 'SaaS', 'B2B'],
-    previewColor: 'linear-gradient(135deg, #9B3A4A 0%, #C25A6A 100%)',
+    previewColor: 'linear-gradient(135deg, #0E8C76 0%, #3DC9B0 100%)',
     file: 'product-manager.json',
   },
   {
@@ -162,7 +162,7 @@ const builtInTemplates: BuiltInTemplate[] = [
     icon: '🎨',
     category: 'design',
     tags: ['设计', 'UI', 'UX'],
-    previewColor: 'linear-gradient(135deg, #B03A5A 0%, #E11D48 100%)',
+    previewColor: 'linear-gradient(135deg, #0A5C50 0%, #1FA98F 100%)',
     file: 'designer.json',
   },
   {
@@ -172,7 +172,7 @@ const builtInTemplates: BuiltInTemplate[] = [
     icon: '📊',
     category: 'business',
     tags: ['数据分析', 'Python', 'SQL'],
-    previewColor: 'linear-gradient(135deg, #2A5090 0%, #3B82F6 100%)',
+    previewColor: 'linear-gradient(135deg, #155E63 0%, #2BA8A0 100%)',
     file: 'data-analyst.json',
   },
   {

@@ -716,7 +716,7 @@ export const useResumeStore = defineStore('resume', () => {
     marginTop: 12, marginRight: 12, marginBottom: 12, marginLeft: 12,
     moduleGap: 16, itemGap: 8, underlineWidth: 2
   })
-  const avatar = ref<AvatarConfig>({ url: '', shape: 'circle' })
+  const avatar = ref<AvatarConfig>({ url: '', shape: 'circle', width: 72, height: 72 })
   const modules = ref<ResumeModule[]>(createDefaultModules())
   const contentVersion = ref<number>(CURRENT_CONTENT_VERSION)
   const lastSaved = ref<string>('')
@@ -1214,7 +1214,10 @@ export const useResumeStore = defineStore('resume', () => {
   }
 
   function setAvatar(url: string, shape: 'circle' | 'rounded') {
-    avatar.value = { url, shape }
+    avatar.value = { url, shape, width: avatar.value.width ?? 72, height: avatar.value.height ?? 72 }
+  }
+  function setAvatarSize(width: number, height: number) {
+    avatar.value = { ...avatar.value, width, height }
   }
 
   // ---- New: Panel Coordination Actions ----
@@ -1269,7 +1272,11 @@ export const useResumeStore = defineStore('resume', () => {
     if (typeof c.marginRight !== 'number') c.marginRight = 12
     if (typeof c.marginBottom !== 'number') c.marginBottom = 12
     if (typeof c.marginLeft !== 'number') c.marginLeft = 12
-    avatar.value = data.avatar
+    // 旧数据可能缺少头像宽高，兜底为 72px
+    const av = data.avatar
+    if (!av || typeof av.width !== 'number') av.width = 72
+    if (!av || typeof av.height !== 'number') av.height = av.width ?? 72
+    avatar.value = av
     modules.value = data.modules
     lastSaved.value = data.meta.lastSaved
     // Apply theme CSS vars
@@ -1586,7 +1593,7 @@ export const useResumeStore = defineStore('resume', () => {
     LAYOUT_PRESETS, applyLayoutPreset,
     updateModule, updateItem, addItem, removeItem,
     duplicateItem, moveItem, removeModule, addModule,
-    toggleModuleVisibility, toggleModuleTitle, reorderModules, setAvatar,
+    toggleModuleVisibility, toggleModuleTitle, reorderModules, setAvatar, setAvatarSize,
     undo, redo,
     exportData, importData, resetToDefault,
     // Phase 1 新 actions

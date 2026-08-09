@@ -171,9 +171,11 @@ export function generatePreviewHtml(
       }
       if (mod.type === 'personal' && avatar.url) {
         const shape = avatar.shape === 'circle' ? 'border-radius:50%' : 'border-radius:8px'
+        const aw = avatar.width ?? 72
+        const ah = avatar.height ?? avatar.width ?? 72
         html += renderItemHtml(effectiveType, {
           ...renderItem,
-          _avatarHtml: `<img src="${avatar.url}" style="width:80px;height:80px;object-fit:cover;${shape};box-shadow:0 2px 8px rgba(0,0,0,0.1);" />`,
+          _avatarHtml: `<img src="${avatar.url}" style="width:${aw}px;height:${ah}px;object-fit:cover;${shape};box-shadow:0 2px 8px rgba(0,0,0,0.1);" />`,
         })
       } else {
         html += renderItemHtml(effectiveType, renderItem)

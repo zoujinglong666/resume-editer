@@ -428,7 +428,7 @@ function onKeydown(e: KeyboardEvent) {
 
 .desc-mini-btn-danger:hover {
   background: rgba(239, 68, 68, 0.08);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
 }
 
 .desc-mini-sep {
@@ -567,7 +567,7 @@ function onKeydown(e: KeyboardEvent) {
   font-size: 13px;
 }
 .ai-write-error {
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
   font-size: 13px;
   line-height: 1.6;
 }

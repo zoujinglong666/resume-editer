@@ -154,19 +154,19 @@
   --normal-gap: var(--space-3);        /* related block elements */
   --loose-gap: var(--space-5);         /* section separators */
 
-  /* ── Typography Scale ── */
+  /* ── Typography Scale (smooth modular ratio ~1.18) ── */
   --font-size-xs: 11px;
   --font-size-sm: 12.5px;
   --font-size-base: 14px;
   --font-size-lg: 16px;
-  --font-size-xl: 18px;
+  --font-size-xl: 18.5px;
   --font-size-2xl: 22px;
   --font-size-3xl: 26px;
   --font-size-4xl: 32px;
 
-  --line-height-tight: 1.25;
-  --line-height-normal: 1.5;
-  --line-height-relaxed: 1.65;
+  --line-height-tight: 1.3;
+  --line-height-normal: 1.55;
+  --line-height-relaxed: 1.7;
 
   /* ── Layout ── */
   --page-margin: var(--space-7);       /* 28px A4 page margin */
@@ -242,6 +242,48 @@ html, body, #app {
   background: var(--sidebar-bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   Responsive Typography — App Shell UI
+   仅缩放编辑器界面（不影响 A4 canvas 用户设定字号），
+   在窄屏逐级收敛，桌面端保持不变。
+   ═══════════════════════════════════════════════════════════════ */
+@media (max-width: 1100px) {
+  :root {
+    --font-size-xs: 10.5px;
+    --font-size-sm: 12px;
+    --font-size-base: 13.5px;
+    --font-size-lg: 15px;
+    --font-size-xl: 17.5px;
+    --font-size-2xl: 21px;
+    --font-size-3xl: 25px;
+    --font-size-4xl: 30px;
+  }
+}
+@media (max-width: 720px) {
+  :root {
+    --font-size-xs: 10px;
+    --font-size-sm: 11.5px;
+    --font-size-base: 13px;
+    --font-size-lg: 14.5px;
+    --font-size-xl: 16.5px;
+    --font-size-2xl: 20px;
+    --font-size-3xl: 24px;
+    --font-size-4xl: 29px;
+    --line-height-normal: 1.5;
+    --line-height-relaxed: 1.65;
+  }
+}
+@media (max-width: 420px) {
+  :root {
+    --font-size-base: 12.5px;
+    --font-size-lg: 14px;
+    --font-size-xl: 16px;
+    --font-size-2xl: 19px;
+    --font-size-3xl: 23px;
+    --font-size-4xl: 28px;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -702,7 +744,7 @@ a:focus-visible,
 }
 
 .save-flash {
-  color: var(--primary-600, #2563eb);
+  color: var(--primary-600, #0f7e6c);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -722,7 +764,7 @@ a:focus-visible,
 .undo-link {
   background: none;
   border: none;
-  color: var(--primary-300, #93c5fd);
+  color: var(--primary-300, #5fd0ba);
   font-weight: 700;
   cursor: pointer;
   padding: 0;
@@ -884,15 +926,29 @@ a:focus-visible,
   transition: box-shadow var(--transition-slow);
 
   /* 全局字号：简历排版刻度相对 --font-size 缩放，
-     使「定制外观」的字号滑块作用于整份简历（不影响左侧编辑器 UI） */
+     使「定制外观」的字号滑块作用于整份简历（不影响左侧编辑器 UI）。
+     比例与 :root 字体阶梯保持一致，层级更平滑清晰。 */
   --font-size-xs: calc(var(--font-size) * 0.79);
   --font-size-sm: calc(var(--font-size) * 0.89);
   --font-size-base: var(--font-size);
   --font-size-lg: calc(var(--font-size) * 1.14);
-  --font-size-xl: calc(var(--font-size) * 1.29);
+  --font-size-xl: calc(var(--font-size) * 1.32);
   --font-size-2xl: calc(var(--font-size) * 1.57);
   --font-size-3xl: calc(var(--font-size) * 1.86);
   --font-size-4xl: calc(var(--font-size) * 2.29);
+}
+
+/* Canvas 响应式：窄屏收敛内边距，让用户在「外观」设定的字号
+   在小屏下依旧透气、不拥挤（不覆盖 --font-size 用户设定）。 */
+@media (max-width: 720px) {
+  .a4-canvas {
+    --page-margin: var(--space-5);
+  }
+}
+@media (max-width: 420px) {
+  .a4-canvas {
+    --page-margin: var(--space-4);
+  }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -3786,6 +3842,37 @@ html { scroll-behavior: smooth; }
   box-shadow: 0 2px 8px rgba(15,126,108,0.25);
 }
 
+/* Avatar size (width / height) */
+.avatar-size-row {
+  display: flex;
+  align-items: center;
+  gap: var(--tight-gap);
+  margin-top: var(--space-2_5);
+}
+.avatar-size-inputs {
+  display: flex;
+  gap: var(--tight-gap);
+  flex: 1;
+}
+.avatar-size-field {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  font-size: 11px;
+  color: var(--sidebar-muted);
+}
+.avatar-size-input {
+  width: 100%;
+  padding: 5px 6px;
+  font-size: 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  -moz-appearance: textfield;
+}
+.avatar-size-input::-webkit-outer-spin-button,
+.avatar-size-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
 /* ═══════════════════════════════════════════════════════════════
    Contact Icons
    ═══════════════════════════════════════════════════════════════ */
@@ -4250,7 +4337,7 @@ html { scroll-behavior: smooth; }
   padding: 2px 6px;
   border-radius: 4px;
   background: rgba(239,68,68,0.08);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
 }
 .tpl-preview-items {
   padding: 8px 14px;
@@ -4968,9 +5055,9 @@ html { scroll-behavior: smooth; }
   flex: 0 0 220px;
   font-family: var(--font-family-mono, ui-monospace, monospace);
   font-size: 12px;
-  color: var(--primary-700, #1d4ed8);
-  background: var(--primary-50, #eff6ff);
-  border: 1px solid var(--primary-100, #dbeafe);
+  color: var(--primary-700, #0c6256);
+  background: var(--primary-50, #ecfdf9);
+  border: 1px solid var(--primary-100, #c8f3e8);
   border-radius: 6px;
   padding: 3px 8px;
   text-align: center;
@@ -5536,6 +5623,13 @@ html { scroll-behavior: smooth; }
 .resume-print-root {
   display: none;
 }
+/* 打印边距默认值：当 App.vue 未注入 --pdf-m* 变量时（如直接 Ctrl+P 兜底）使用 12mm */
+:root {
+  --pdf-mt: 12mm;
+  --pdf-mr: 12mm;
+  --pdf-mb: 12mm;
+  --pdf-ml: 12mm;
+}
 @media print {
   @page {
     size: A4;
@@ -5555,7 +5649,8 @@ html { scroll-behavior: smooth; }
   .app {
     display: none !important;
   }
-  /* 显示矢量简历内容 */
+  /* 显示矢量简历内容；页边距统一由根节点四边距变量控制，
+     主路径（画布克隆）与兜底路径（独立预览 HTML）都生效，不再依赖内联 padding */
   .resume-print-root {
     display: block !important;
     width: 210mm;
@@ -5564,10 +5659,12 @@ html { scroll-behavior: smooth; }
     overflow: visible !important;
     margin: 0;
     background: #ffffff;
+    padding: var(--pdf-mt) var(--pdf-mr) var(--pdf-mb) var(--pdf-ml);
+    box-sizing: border-box;
   }
   .resume-print-root .resume-canvas-preview {
-    /* 兜底默认值；实际外边距由 App.vue 打印前注入的画布克隆内联样式控制 */
-    padding: 12mm;
+    /* 内容容器不再设边距（边距已上移到 .resume-print-root），
+       这里仅保证文字色等继承正确；保留颜色调整优先级 */
     color: var(--text-primary) !important;
   }
   /* 关键：确保主题色、头像底色等被打印出来 */
@@ -5825,7 +5922,7 @@ html { scroll-behavior: smooth; }
   padding: 4px 10px;
   border: 1px solid var(--border-color, #e4e4ec);
   background: var(--surface-color, #fff);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
   border-radius: 6px;
   font-size: 12px;
   cursor: pointer;

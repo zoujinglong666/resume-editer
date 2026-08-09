@@ -330,17 +330,17 @@ const scoreClass = computed(() => {
 
 .ats-score-badge.score-good {
   background: rgba(59, 130, 246, 0.1);
-  color: #3b82f6;
+  color: var(--color-blue-500, #3b82f6);
 }
 
 .ats-score-badge.score-fair {
   background: rgba(245, 158, 11, 0.1);
-  color: #f59e0b;
+  color: var(--color-warning, #f59e0b);
 }
 
 .ats-score-badge.score-poor {
   background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
 }
 
 .ats-score-label {

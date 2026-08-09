@@ -5,7 +5,7 @@
       <div
         class="avatar-container"
         :class="store.avatar.shape === 'circle' ? 'avatar-circle' : 'avatar-rounded'"
-        style="width: 64px; height: 64px;"
+        :style="{ width: (store.avatar.width ?? 72) + 'px', height: (store.avatar.height ?? 72) + 'px' }"
       >
         <img :src="store.avatar.url" alt="头像" style="width:100%;height:100%;" />
       </div>
@@ -40,6 +40,31 @@
         class="avatar-shape-btn"
         :class="{ active: store.avatar.shape === 'rounded' }"
       >圆角矩形</Button>
+    </div>
+
+    <!-- Size (width / height) -->
+    <div v-if="store.avatar.url" class="avatar-size-row">
+      <span class="avatar-shape-label">尺寸 (px)</span>
+      <div class="avatar-size-inputs">
+        <label class="avatar-size-field">
+          <span>宽</span>
+          <input
+            type="number" min="24" max="200" step="1"
+            class="ui-input ui-input--dark avatar-size-input"
+            :value="store.avatar.width ?? 72"
+            @input="onSizeInput('width', $event)"
+          />
+        </label>
+        <label class="avatar-size-field">
+          <span>高</span>
+          <input
+            type="number" min="24" max="200" step="1"
+            class="ui-input ui-input--dark avatar-size-input"
+            :value="store.avatar.height ?? 72"
+            @input="onSizeInput('height', $event)"
+          />
+        </label>
+      </div>
     </div>
   </div>
 </template>
@@ -95,6 +120,13 @@ function setShape(shape: 'circle' | 'rounded') {
   if (store.avatar.url) {
     store.setAvatar(store.avatar.url, shape)
   }
+}
+function onSizeInput(which: 'width' | 'height', e: Event) {
+  const raw = Number((e.target as HTMLInputElement).value)
+  const v = Number.isFinite(raw) ? Math.min(200, Math.max(24, Math.round(raw))) : 72
+  const w = which === 'width' ? v : (store.avatar.width ?? 72)
+  const h = which === 'height' ? v : (store.avatar.height ?? 72)
+  store.setAvatarSize(w, h)
 }
 
 function removeAvatar() {

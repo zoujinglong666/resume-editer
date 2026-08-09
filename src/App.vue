@@ -135,17 +135,25 @@ function exportVectorPdf() {
     window.print()
     return
   }
+  // 把四边距写入根节点 CSS 变量，供打印 CSS（@media print）统一应用边距，
+  // 这样无论主路径（画布克隆）还是兜底路径（独立预览 HTML）都能拿到一致边距，
+  // 不再依赖 @page margin 或内联 padding 单独生效。
+  const mt = store.config.marginTop ?? store.config.pageMargin ?? 12
+  const mr = store.config.marginRight ?? store.config.pageMargin ?? 12
+  const mb = store.config.marginBottom ?? store.config.pageMargin ?? 12
+  const ml = store.config.marginLeft ?? store.config.pageMargin ?? 12
+  const rs = document.documentElement.style
+  rs.setProperty('--pdf-mt', `${mt}mm`)
+  rs.setProperty('--pdf-mr', `${mr}mm`)
+  rs.setProperty('--pdf-mb', `${mb}mm`)
+  rs.setProperty('--pdf-ml', `${ml}mm`)
   // 清空旧内容，注入画布克隆
   root.innerHTML = ''
   const clone = cloneCanvasElement()
   if (clone) {
     clone.classList.add('export-clean')
-    // 用导出四边距包裹（generatePreviewHtml 兜底已不用，这里仅控制外边距）
-    const mt = store.config.marginTop ?? store.config.pageMargin ?? 12
-    const mr = store.config.marginRight ?? store.config.pageMargin ?? 12
-    const mb = store.config.marginBottom ?? store.config.pageMargin ?? 12
-    const ml = store.config.marginLeft ?? store.config.pageMargin ?? 12
-    clone.style.padding = `${mt}mm ${mr}mm ${mb}mm ${ml}mm`
+    // 主路径：外边距由打印 CSS 的 .resume-print-root padding 统一控制，
+    // 这里仅设内容宽度与盒模型，不再单独设 padding（避免与根节点 padding 叠加）。
     clone.style.boxSizing = 'border-box'
     clone.style.width = '210mm'
     clone.style.margin = '0 auto'

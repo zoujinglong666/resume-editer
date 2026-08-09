@@ -59,6 +59,10 @@ export interface ResumeModule {
 export interface AvatarConfig {
   url: string
   shape: 'circle' | 'rounded'
+  /** 头像宽度（px），导出与画布统一使用；缺省回退 72 */
+  width?: number
+  /** 头像高度（px），缺省回退为 width */
+  height?: number
 }
 
 // ===== Config =====

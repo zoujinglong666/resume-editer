@@ -12,6 +12,11 @@ export interface ExportConfig {
   fontSize: number
   lineHeight: number
   pageMargin: number
+  /** 四边距（mm），统一所有导出格式；缺省时回退到 pageMargin */
+  marginTop?: number
+  marginRight?: number
+  marginBottom?: number
+  marginLeft?: number
   primaryColor: string
   titleStyle: string
 }
@@ -74,9 +79,11 @@ function buildBodyHtml(modules: ResumeModule[], avatar: AvatarConfig, cfg: Expor
       }
       if (mod.type === 'personal' && avatar.url) {
         const shape = avatar.shape === 'circle' ? 'border-radius:50%' : 'border-radius:8px'
+        const aw = avatar.width ?? 72
+        const ah = avatar.height ?? avatar.width ?? 72
         html += renderItemHtml(effectiveType, {
           ...renderItem,
-          _avatarHtml: `<img src="${avatar.url}" style="width:80px;height:80px;object-fit:cover;${shape};box-shadow:0 2px 8px rgba(0,0,0,0.1);" />`,
+          _avatarHtml: `<img src="${avatar.url}" style="width:${aw}px;height:${ah}px;object-fit:cover;${shape};box-shadow:0 2px 8px rgba(0,0,0,0.1);" />`,
         })
       } else {
         html += renderItemHtml(effectiveType, renderItem)
@@ -96,6 +103,11 @@ function buildCss(cfg: ExportConfig): string {
   const p300 = shade(pc, 0.32)
   const p200 = shade(pc, 0.52)
   const vars = `--pc:${pc};--pc600:${p600};--pc500:${p500};--pc400:${p400};--pc300:${p300};--pc200:${p200};`
+  // 四边距，缺省回退到单边 pageMargin（mm）
+  const mt = cfg.marginTop ?? cfg.pageMargin
+  const mr = cfg.marginRight ?? cfg.pageMargin
+  const mb = cfg.marginBottom ?? cfg.pageMargin
+  const ml = cfg.marginLeft ?? cfg.pageMargin
 
   return `
 :root{${vars}}
@@ -103,7 +115,7 @@ function buildCss(cfg: ExportConfig): string {
 body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamily}; }
 .resume-doc {
   max-width:794px; margin:0 auto; background:#fff;
-  padding:${cfg.pageMargin}px; color:#1e293b;
+  padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm; color:#1e293b;
   font-size:${cfg.fontSize}px; line-height:${cfg.lineHeight};
   box-shadow:0 4px 24px rgba(15,23,42,0.12);
 }
@@ -189,10 +201,15 @@ body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamil
 // ——— Word 专用兼容样式表（不使用 CSS 变量/渐变/flex/伪元素，标题统一实色下划线） ———
 function buildWordCss(cfg: ExportConfig): string {
   const pc = cfg.primaryColor || '#2D5F7C'
+  // 四边距，缺省回退到单边 pageMargin（mm）
+  const mt = cfg.marginTop ?? cfg.pageMargin
+  const mr = cfg.marginRight ?? cfg.pageMargin
+  const mb = cfg.marginBottom ?? cfg.pageMargin
+  const ml = cfg.marginLeft ?? cfg.pageMargin
   return `
 * { box-sizing: border-box; }
 body { margin:0; font-family:${cfg.fontFamily}; }
-.resume-doc { width:100%; background:#fff; padding:${cfg.pageMargin}px; color:#1e293b; font-size:${cfg.fontSize}px; line-height:${cfg.lineHeight}; }
+.resume-doc { width:100%; background:#fff; padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm; color:#1e293b; font-size:${cfg.fontSize}px; line-height:${cfg.lineHeight}; }
 .module { margin-bottom:20px; }
 .module:last-child { margin-bottom:0; }
 .preview-module-title { font-size:16px; font-weight:700; color:${pc}; margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px solid ${pc}; }

@@ -157,6 +157,7 @@
         <div
           class="personal-avatar-wrapper cursor-pointer"
           :class="store.avatar.shape === 'circle' ? 'avatar-circle' : 'avatar-rounded'"
+          :style="{ width: (store.avatar.width ?? 72) + 'px', height: (store.avatar.height ?? 72) + 'px' }"
           @click="avatarInput?.click()"
         >
         <img v-if="store.avatar.url" :src="store.avatar.url" class="personal-avatar-img" />
@@ -453,7 +454,7 @@ function removeAvatar() {
   border: none;
   border-radius: 50%;
   background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -469,7 +470,7 @@ function removeAvatar() {
 }
 
 .personal-field-delete-btn:hover {
-  background: #ef4444;
+  background: var(--color-error, #ef4444);
   color: #fff;
   transform: scale(1.1);
 }

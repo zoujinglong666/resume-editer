@@ -488,14 +488,14 @@ function close() {
   padding: 10px 12px;
   border-radius: 9px;
   background: rgba(239, 68, 68, 0.08);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
   font-size: 13px;
 }
 .ai-parse-retry {
   margin-left: auto;
   border: none;
   background: transparent;
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
   text-decoration: underline;
   cursor: pointer;
 }

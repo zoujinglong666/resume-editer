@@ -349,7 +349,7 @@ watch(() => props.modelValue, (newVal) => {
 }
 .rte-btn-danger:hover {
   background: rgba(239, 68, 68, 0.15);
-  color: #ef4444;
+  color: var(--color-error, #ef4444);
 }
 
 .rte-divider {
