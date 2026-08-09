@@ -686,4 +686,7 @@ watch(() => store.selectedElementId, (newId) => {
   padding: 0 4px;
   border-radius: 2px;
 }
+@media (prefers-reduced-motion: reduce) {
+  .onboarding-step:hover { transform: none; }
+}
 </style>
