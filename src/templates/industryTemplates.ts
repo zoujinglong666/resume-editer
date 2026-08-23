@@ -134,7 +134,7 @@ const backend = mk(
   { id: 'tpl_backend', name: '后端开发工程师', industry: '后端 / Backend', icon: '💻', description: '高并发、分布式、微服务架构', category: '互联网技术' },
   '#2563eb',
   {
-    name: '陈思源', position: 'Java 后端工程师', phone: '138-0000-8866', email: 'siyuan.chen@example.com', location: '杭州市余杭区',
+    name: '令狐冲', position: 'Java 后端工程师', phone: '138-0000-8866', email: 'linghu.chong@example.com', location: '杭州市余杭区',
     summary: '专注高并发、分布式系统与微服务架构，主导过日活百万级系统的性能优化与稳定性建设。',
     education: [
       { school: '浙江大学', degree: '本科', major: '软件工程', dateRange: '2018.09 ~ 2022.06', description: '• GPA 3.7/4.0，专业排名前 10%\n• ACM 校赛金奖\n• 毕业设计：基于 Redis 的分布式锁中间件' },
@@ -174,7 +174,7 @@ const frontend = mk(
   { id: 'tpl_frontend', name: '前端开发工程师', industry: '前端 / Frontend', icon: '🎨', description: '工程化、性能优化、可视化', category: '互联网技术' },
   '#0891b2',
   {
-    name: '林晚', position: '高级前端工程师', phone: '138-0000-5521', email: 'wan.lin@example.com', location: '上海市徐汇区',
+    name: '任盈盈', position: '高级前端工程师', phone: '138-0000-5521', email: 'ren.yingying@example.com', location: '上海市徐汇区',
     summary: '精通 React / Vue 生态与前端工程化，擅长性能优化、可视化与跨端开发，主导过百万级 Web 应用架构升级。',
     education: [
       { school: '南京大学', degree: '本科', major: '计算机科学与技术', dateRange: '2017.09 ~ 2021.06', description: '• GPA 3.8/4.0\n• 校前端开源社区发起人\n• 毕业设计：基于 WebGL 的数据可视化引擎' },
@@ -257,7 +257,7 @@ const procurement = mk(
   { id: 'tpl_procurement', name: '采购经理', industry: '采购 / Procurement', icon: '🛒', description: '战略寻源、供应商管理、降本增效', category: '职能支持' },
   '#059669',
   {
-    name: '王慧', position: '采购经理', phone: '138-0000-7742', email: 'hui.wang@example.com', location: '北京市海淀区',
+    name: '宁中则', position: '采购经理', phone: '138-0000-7742', email: 'ning.zhongze@example.com', location: '北京市海淀区',
     summary: '熟悉战略寻源、供应商管理与成本优化，主导过亿元级品类降本增效，建立标准化供应商准入与风控体系。',
     education: [
       { school: '中央财经大学', degree: '本科', major: '供应链管理', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.6/4.0\n• 全国供应链大赛二等奖\n• 学生会外联部长' },
@@ -297,7 +297,7 @@ const sales = mk(
   { id: 'tpl_sales', name: '大客户销售经理', industry: '销售 / Sales', icon: '📈', description: '大客户经营、解决方案式销售', category: '产品运营' },
   '#ea580c',
   {
-    name: '赵锐', position: '大客户销售经理', phone: '138-0000-9938', email: 'rui.zhao@example.com', location: '广州市天河区',
+    name: '向问天', position: '大客户销售经理', phone: '138-0000-9938', email: 'xiang.wentian@example.com', location: '广州市天河区',
     summary: '擅长 B 端大客户从 0 到 1 开拓与存量深耕，累计签单超 1.2 亿元，精通解决方案式销售与复杂客情经营。',
     education: [
       { school: '武汉大学', degree: '本科', major: '市场营销', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.5/4.0\n• 校园创业大赛冠军\n• 市场营销协会会长' },
@@ -337,7 +337,7 @@ const business = mk(
   { id: 'tpl_business', name: '业务负责人 / 产品经理', industry: '业务 / Business', icon: '🧭', description: '业务操盘、增长策略、数据驱动', category: '产品运营' },
   '#0d9488',
   {
-    name: '周岚', position: '业务负责人 / 产品经理', phone: '138-0000-6614', email: 'lan.zhou@example.com', location: '成都市高新区',
+    name: '任我行', position: '业务负责人 / 产品经理', phone: '138-0000-6614', email: 'ren.woxing@example.com', location: '成都市高新区',
     summary: '擅长从战略到落地的全链路经营，主导过 0→1 产品与 1→100 业务增长，以数据驱动决策、结果导向。',
     education: [
       { school: '中山大学', degree: '本科', major: '工商管理', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.7/4.0\n• 创业大赛金奖\n• 校辩论队队长' },
@@ -377,7 +377,7 @@ const ui = mk(
   { id: 'tpl_ui', name: 'UI / 交互设计师', industry: 'UI / 设计', icon: '✨', description: '设计系统、交互体验、B/C 端', category: '设计创意' },
   '#db2777',
   {
-    name: '顾清', position: 'UI / 交互设计师', phone: '138-0000-2257', email: 'qing.gu@example.com', location: '杭州市西湖区',
+    name: '蓝凤凰', position: 'UI / 交互设计师', phone: '138-0000-2257', email: 'lan.fenghuang@example.com', location: '杭州市西湖区',
     summary: '专注 B 端复杂系统与 C 端体验设计，主导过设计系统建设，擅长以用户为中心的设计方法与高保真原型。',
     education: [
       { school: '中国传媒大学', degree: '本科', major: '视觉传达设计', dateRange: '2017.09 ~ 2021.06', description: '• GPA 3.8/4.0\n• 全国大学生设计大赛一等奖\n• 校设计工作室负责人' },
@@ -417,7 +417,7 @@ const design = mk(
   { id: 'tpl_design', name: '视觉 / 品牌设计师', industry: '设计 / Design', icon: '🎭', description: '品牌识别、视觉语言、全链路落地', category: '设计创意' },
   '#9333ea',
   {
-    name: '沈墨', position: '视觉 / 品牌设计师', phone: '138-0000-4083', email: 'mo.shen@example.com', location: '上海市静安区',
+    name: '秃笔翁', position: '视觉 / 品牌设计师', phone: '138-0000-4083', email: 'tubi.weng@example.com', location: '上海市静安区',
     summary: '擅长品牌识别、视觉语言与全链路设计落地，服务过多个消费与科技品牌，作品兼具审美与商业转化。',
     education: [
       { school: '广州美术学院', degree: '本科', major: '视觉传达设计', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.7/4.0\n• 靳埭強设计奖入围\n• 校美术馆策展助理' },
@@ -457,7 +457,7 @@ const freshGrad = mk(
   { id: 'tpl_freshgrad', name: '应届生（校招）', industry: '应届 / 校招', icon: '🌱', description: '项目与实习突出、可塑性强的校招模板', category: '通用' },
   '#0ea5e9',
   {
-    name: '李知行', position: '应届毕业生（计算机科学与技术）', phone: '138-0000-1024', email: 'zhixing.li@example.com', location: '南京市栖霞区',
+    name: '林平之', position: '应届毕业生（计算机科学与技术）', phone: '138-0000-1024', email: 'lin.pingzhi@example.com', location: '南京市栖霞区',
     summary: '计算机专业应届毕业生，扎实的算法与工程基础，两段互联网实习，独立主导过完整项目从设计到上线。',
     education: [
       { school: '东南大学', degree: '本科', major: '计算机科学与技术', dateRange: '2021.09 ~ 2025.06', description: '• GPA 3.6/4.0，专业前 15%\n• 蓝桥杯软件赛省一等奖\n• 校级优秀学生干部' },
@@ -497,7 +497,7 @@ const intern = mk(
   { id: 'tpl_intern', name: '实习生', industry: '实习 / 在校', icon: '🐣', description: '在校经历为主、强调学习潜力的实习模板', category: '通用' },
   '#14b8a6',
   {
-    name: '陈安安', position: '在读本科生（市场营销）', phone: '138-0000-3366', email: 'anan.chen@example.com', location: '武汉市洪山区',
+    name: '仪琳', position: '在读本科生（市场营销）', phone: '138-0000-3366', email: 'yi.lin@example.com', location: '武汉市洪山区',
     summary: '市场营销专业在读，熟悉新媒体运营与基础数据分析，有校园活动与社团组织经验，踏实认真、学习意愿强。',
     education: [
       { school: '华中科技大学', degree: '本科（在读）', major: '市场营销', dateRange: '2022.09 ~ 2026.06', description: '• GPA 3.4/4.0\n• 学生会宣传部长\n• 校新媒体中心编辑' },
@@ -536,7 +536,7 @@ const pm = mk(
   { id: 'tpl_pm', name: '产品经理（互联网）', industry: '产品 / PM', icon: '📱', description: '需求拆解、数据驱动、0→1 产品', category: '产品运营' },
   '#f59e0b',
   {
-    name: '郑可', position: '高级产品经理', phone: '138-0000-7788', email: 'ke.zheng@example.com', location: '北京市朝阳区',
+    name: '东方不败', position: '高级产品经理', phone: '138-0000-7788', email: 'dongfang.bubai@example.com', location: '北京市朝阳区',
     summary: '擅长从用户洞察到需求落地，主导过 0→1 产品与核心模块重构，以数据驱动决策、跨团队推动力强。',
     education: [
       { school: '北京邮电大学', degree: '本科', major: '信息管理与信息系统', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校产品策划大赛冠军\n• 产品社团创始人' },
@@ -576,7 +576,7 @@ const dataAnalyst = mk(
   { id: 'tpl_data', name: '数据分析师', industry: '数据 / Data', icon: '📊', description: '指标体系、BI 看板、业务洞察', category: '互联网技术' },
   '#0f7e6c',
   {
-    name: '孙沛', position: '数据分析师', phone: '138-0000-2255', email: 'pei.sun@example.com', location: '成都市武侯区',
+    name: '曲洋', position: '数据分析师', phone: '138-0000-2255', email: 'qu.yang@example.com', location: '成都市武侯区',
     summary: '擅长指标体系搭建、SQL 取数与可视化，能将业务问题转化为数据方案，输出可落地的运营策略与增长建议。',
     education: [
       { school: '电子科技大学', degree: '本科', major: '统计学', dateRange: '2018.09 ~ 2022.06', description: '• GPA 3.7/4.0\n• 全国大学生统计建模二等奖\n• 校数学建模队长' },
@@ -616,7 +616,7 @@ const qa = mk(
   { id: 'tpl_qa', name: '测试开发工程师', industry: '测试 / QA', icon: '🧪', description: '自动化、性能压测、质量保障', category: '互联网技术' },
   '#8b5cf6',
   {
-    name: '何雨桐', position: '测试开发工程师', phone: '138-0000-6699', email: 'yutong.he@example.com', location: '苏州市工业园区',
+    name: '刘正风', position: '测试开发工程师', phone: '138-0000-6699', email: 'liu.zhengfeng@example.com', location: '苏州市工业园区',
     summary: '擅长自动化测试框架搭建与性能压测，注重质量左移与持续集成，推动团队从手工测试向工程化转型。',
     education: [
       { school: '南京理工大学', degree: '本科', major: '软件工程', dateRange: '2017.09 ~ 2021.06', description: '• GPA 3.5/4.0\n• 校软件测试竞赛一等奖\n• 开源社团成员' },
@@ -656,7 +656,7 @@ const operations = mk(
   { id: 'tpl_operations', name: '运营 / 新媒体', industry: '运营 / Operations', icon: '📣', description: '内容运营、用户增长、活动策划', category: '产品运营' },
   '#ec4899',
   {
-    name: '夏沐', position: '内容运营专家', phone: '138-0000-8820', email: 'mu.xia@example.com', location: '长沙市岳麓区',
+    name: '莫大', position: '内容运营专家', phone: '138-0000-8820', email: 'mo.da@example.com', location: '长沙市岳麓区',
     summary: '擅长新媒体矩阵运营与活动增长，操盘过百万级粉丝账号与千万级曝光活动，对数据敏感、对内容有手感。',
     education: [
       { school: '湖南大学', degree: '本科', major: '新闻传播学', dateRange: '2017.09 ~ 2021.06', description: '• GPA 3.6/4.0\n• 校融媒体中心主编\n• 全国大学生广告大赛二等奖' },
@@ -696,7 +696,7 @@ const finance = mk(
   { id: 'tpl_finance', name: '财务 / 会计', industry: '财务 / Finance', icon: '🧮', description: '核算、税务、预算与风控', category: '职能支持' },
   '#1e40af',
   {
-    name: '钱敏', position: '财务主管', phone: '138-0000-4411', email: 'min.qian@example.com', location: '天津市和平区',
+    name: '余沧海', position: '财务主管', phone: '138-0000-4411', email: 'yu.canghai@example.com', location: '天津市和平区',
     summary: '熟悉全盘账务、税务筹划与预算管理，主导过 ERP 财务模块上线与内控体系建设，数据严谨、合规意识强。',
     education: [
       { school: '天津财经大学', degree: '本科', major: '会计学', dateRange: '2013.09 ~ 2017.06', description: '• GPA 3.7/4.0\n• 校级优秀毕业生\n• 会计竞赛一等奖' },
@@ -736,7 +736,7 @@ const hr = mk(
   { id: 'tpl_hr', name: '人力资源（HR）', industry: 'HR / 人力', icon: '🤝', description: '招聘、员工关系、组织发展', category: '职能支持' },
   '#c026d3',
   {
-    name: '许婧', position: 'HRBP / 人力资源经理', phone: '138-0000-5577', email: 'jing.xu@example.com', location: '重庆市渝中区',
+    name: '定逸', position: 'HRBP / 人力资源经理', phone: '138-0000-5577', email: 'ding.yi@example.com', location: '重庆市渝中区',
     summary: '覆盖招聘、绩效、员工关系与组织发展，擅长 HRBP 模式，能将人力策略与业务目标对齐。',
     education: [
       { school: '西南大学', degree: '本科', major: '人力资源管理', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校优秀学生干部\n• 人力资源沙盘大赛季军' },
@@ -776,7 +776,7 @@ const director = mk(
   { id: 'tpl_director', name: '管理岗 / 总监', industry: '管理 / Management', icon: '👑', description: '团队管理、战略规划、经营结果', category: '通用' },
   '#4338ca',
   {
-    name: '韩屹', position: '技术总监 / 研发负责人', phone: '138-0000-1199', email: 'yi.han@example.com', location: '深圳市福田区',
+    name: '风清扬', position: '技术总监 / 研发负责人', phone: '138-0000-1199', email: 'feng.qingyang@example.com', location: '深圳市福田区',
     summary: '12 年研发经验、8 年技术团队管理，从工程师到总监，主导过团队从 10 人到 120 人的规模化建设，擅长技术战略、组织效能与业务落地。',
     education: [
       { school: '华中科技大学', degree: '硕士', major: '计算机科学与技术', dateRange: '2009.09 ~ 2012.06', description: '• 研究方向：分布式系统\n• 校优秀硕士论文\n• 研究生会主席' },
@@ -816,7 +816,7 @@ const teacher = mk(
   { id: 'tpl_teacher', name: '教师 / 教育', industry: '教育 / Education', icon: '📚', description: '教学、教研、学生管理与成果', category: '通用' },
   '#15803d',
   {
-    name: '柳思齐', position: '高中数学教师', phone: '138-0000-3344', email: 'siqi.liu@example.com', location: '西安市雁塔区',
+    name: '方证', position: '高中数学教师', phone: '138-0000-3344', email: 'fang.zheng@example.com', location: '西安市雁塔区',
     summary: '一线教学经验丰富，带过 6 届毕业班，擅长因材施教与班级管理，所带班级成绩名列前茅，注重教研沉淀与学生综合素养培养。',
     education: [
       { school: '陕西师范大学', degree: '本科', major: '数学与应用数学（师范）', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.7/4.0\n• 校级优秀师范生\n• 教学技能大赛一等奖' },
@@ -856,7 +856,7 @@ const defaultLiyupi = mk(
   { id: 'tpl_default_liyupi', name: '默认模板（李鱼皮）', industry: '默认 / Default', icon: '🐟', description: '平台默认模板 · 程序员简历范例', category: '通用' },
   '#2D5F7C',
   {
-    name: '李鱼皮', position: 'Java 后端 + AI 应用开发｜3 年工作经验', phone: '138xxxx8888', email: 'yupi@codefather.cn', location: '',
+    name: '平一指', position: 'Java 后端 + AI 应用开发｜3 年工作经验', phone: '138-0000-8888', email: 'ping.yizhi@example.com', location: '',
     summary: '男｜24岁｜微信：xxxxxx｜个人博客（作品集）：dogyupi.com｜GitHub：github.com/liyupi',
     education: [
       { school: 'XX大学', degree: '本科', major: '软件工程', dateRange: '2019-09 ~ 2023-06', description: '• 排名：前5%，通过 CET-6\n• 上海市挑战杯特等奖\n• 上海市优秀毕业生\n• 国家级创新创业项目负责人\n• 蓝桥杯 Java 组省一等奖\n• 软件设计师认证' },
@@ -913,7 +913,7 @@ const algorithm = mk(
   { id: 'tpl_algorithm', name: '算法工程师', industry: '算法 / Algorithm', icon: '🧠', description: '机器学习、NLP、推荐与搜索', category: '互联网技术' },
   '#4f46e5',
   {
-    name: '江临', position: '算法工程师', phone: '138-0000-2026', email: 'lin.jiang@example.com', location: '北京市海淀区',
+    name: '冲虚', position: '算法工程师', phone: '138-0000-2026', email: 'chong.xu@example.com', location: '北京市海淀区',
     summary: '专注机器学习与推荐/搜索算法，主导过亿级用户推荐系统重构，熟悉 NLP 与大规模特征工程，以离线/在线指标双重提升证明算法价值。',
     education: [
       { school: '清华大学', degree: '硕士', major: '计算机科学与技术（机器学习方向）', dateRange: '2018.09 ~ 2021.06', description: '• GPA 3.8/4.0，研究方向：推荐系统\n• 顶会论文 ICASSP 一作 1 篇\n• 校 AI 竞赛战队核心' },
@@ -953,7 +953,7 @@ const devops = mk(
   { id: 'tpl_devops', name: '运维 / DevOps 工程师', industry: '运维 / DevOps', icon: '⚙️', description: '云原生、CI/CD、稳定性建设', category: '互联网技术' },
   '#0e7490',
   {
-    name: '崔岩', position: '高级 DevOps 工程师', phone: '138-0000-3070', email: 'yan.cui@example.com', location: '深圳市南山区',
+    name: '左冷禅', position: '高级 DevOps 工程师', phone: '138-0000-3070', email: 'zuo.lengchan@example.com', location: '深圳市南山区',
     summary: '擅长云原生体系建设与稳定性保障，主导过从物理机到 K8s 的平滑迁移，建立可观测性与自动化运维体系，大促零重大故障。',
     education: [
       { school: '华中科技大学', degree: '本科', major: '网络工程', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校 Linux 开源社区发起人\n• 网络技术竞赛一等奖' },
@@ -993,7 +993,7 @@ const gameDev = mk(
   { id: 'tpl_gamedev', name: '游戏客户端开发', industry: '游戏 / Game', icon: '🎮', description: 'Unity / Cocos、性能优化、玩法实现', category: '互联网技术' },
   '#7c3aed',
   {
-    name: '叶骁', position: '游戏客户端开发工程师', phone: '138-0000-4090', email: 'xiao.ye@example.com', location: '上海市徐汇区',
+    name: '田伯光', position: '游戏客户端开发工程师', phone: '138-0000-4090', email: 'tian.boguang@example.com', location: '上海市徐汇区',
     summary: '专注 Unity / Cocos 游戏客户端开发，擅长性能优化与核心玩法实现，主导过百万 DAU 手游的客户端架构升级与包体治理。',
     education: [
       { school: '电子科技大学', degree: '本科', major: '数字媒体技术', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.7/4.0\n• 校游戏开发社团负责人\n• 独立游戏获校级金奖' },
@@ -1033,7 +1033,7 @@ const embedded = mk(
   { id: 'tpl_embedded', name: '嵌入式 / 硬件开发', industry: '嵌入式 / Embedded', icon: '🔌', description: 'MCU、RTOS、驱动与物联网', category: '互联网技术' },
   '#334155',
   {
-    name: '邵宇', position: '嵌入式软件工程师', phone: '138-0000-5080', email: 'yu.shao@example.com', location: '苏州市工业园区',
+    name: '丹青生', position: '嵌入式软件工程师', phone: '138-0000-5080', email: 'danqing.sheng@example.com', location: '苏州市工业园区',
     summary: '熟悉 MCU/RTOS 与 Linux 驱动开发，主导过物联网终端从选型到量产的全流程，注重功耗、稳定性与量产良率。',
     education: [
       { school: '东南大学', degree: '本科', major: '电子信息工程', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.6/4.0\n• 电子设计竞赛全国一等奖\n• 校机器人队硬件负责人' },
@@ -1073,7 +1073,7 @@ const marketing = mk(
   { id: 'tpl_marketing', name: '市场营销 / 品牌经理', industry: '市场 / Marketing', icon: '📣', description: '品牌策略、整合营销、增长', category: '产品运营' },
   '#db2777',
   {
-    name: '唐悦', position: '市场营销 / 品牌经理', phone: '138-0000-6070', email: 'yue.tang@example.com', location: '上海市静安区',
+    name: '绿竹翁', position: '市场营销 / 品牌经理', phone: '138-0000-6070', email: 'lvzhu.weng@example.com', location: '上海市静安区',
     summary: '擅长品牌定位与整合营销，操盘过亿级曝光 campaign 与新品上市，以数据驱动渠道投放与 ROI 优化，兼具创意与生意思维。',
     education: [
       { school: '复旦大学', degree: '本科', major: '市场营销', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.7/4.0\n• 全国大学生营销策划大赛冠军\n• 校品牌社团创始人' },
@@ -1113,7 +1113,7 @@ const projectMgr = mk(
   { id: 'tpl_pmm', name: '项目管理（PMO）', industry: '项目 / Project', icon: '🗂️', description: '跨团队协同、交付节奏、风险管控', category: '产品运营' },
   '#0891b2',
   {
-    name: '韦晴', position: '技术项目经理 / PMO', phone: '138-0000-7080', email: 'qing.wei@example.com', location: '杭州市滨江区',
+    name: '计无施', position: '技术项目经理 / PMO', phone: '138-0000-7080', email: 'ji.wushi@example.com', location: '杭州市滨江区',
     summary: '擅长跨团队研发项目交付与流程治理，主导过敏捷转型与多项目组合管理，以节奏把控与风险前置保障项目准时交付。',
     education: [
       { school: '浙江大学', degree: '本科', major: '信息管理与信息系统', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.6/4.0\n• 校项目管理协会会长\n• 案例大赛一等奖' },
@@ -1153,7 +1153,7 @@ const uxr = mk(
   { id: 'tpl_uxr', name: '用户研究（UXR）', industry: '用研 / Research', icon: '🔍', description: '定性定量研究、洞察驱动设计', category: '产品运营' },
   '#0d9488',
   {
-    name: '范晓', position: '用户研究员（UXR）', phone: '138-0000-8090', email: 'xiao.fan@example.com', location: '北京市朝阳区',
+    name: '不戒和尚', position: '用户研究员（UXR）', phone: '138-0000-8090', email: 'bujie.heshang@example.com', location: '北京市朝阳区',
     summary: '擅长定性与定量结合的用户研究，将洞察转化为产品决策，主导过核心功能的前置研究与体验度量，提升关键转化率。',
     education: [
       { school: '北京师范大学', degree: '硕士', major: '应用心理学（人因方向）', dateRange: '2017.09 ~ 2020.06', description: '• GPA 3.8/4.0\n• 校 UX 实验室助理\n• 用户体验大赛金奖' },
@@ -1193,7 +1193,7 @@ const bizAnalyst = mk(
   { id: 'tpl_ba', name: '商业分析（BA）', industry: '商业分析 / BA', icon: '📈', description: '经营分析、建模、决策支持', category: '产品运营' },
   '#2563eb',
   {
-    name: '倪川', position: '商业分析师', phone: '138-0000-9100', email: 'chuan.ni@example.com', location: '成都市高新区',
+    name: '祖千秋', position: '商业分析师', phone: '138-0000-9100', email: 'zu.qianqiu@example.com', location: '成都市高新区',
     summary: '擅长经营分析与商业建模，将业务问题转化为数据方案，输出可落地的增长策略与投资决策支持，驱动营收提升。',
     education: [
       { school: '上海财经大学', degree: '本科', major: '商业分析', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.7/4.0\n• 全国商业案例大赛一等奖\n• 校数据分析俱乐部负责人' },
@@ -1233,7 +1233,7 @@ const admin = mk(
   { id: 'tpl_admin', name: '行政 / 总助', industry: '行政 / Admin', icon: '🗃️', description: '办公运营、会务、高管支持', category: '职能支持' },
   '#64748b',
   {
-    name: '邱宁', position: '行政主管 / 总经理助理', phone: '138-0000-1110', email: 'ning.qiu@example.com', location: '南京市建邺区',
+    name: '王元霸', position: '行政主管 / 总经理助理', phone: '138-0000-1110', email: 'wang.yuanba@example.com', location: '南京市建邺区',
     summary: '熟悉行政运营与高管事务支持，擅长会议组织、流程优化与跨部门协调，主导过办公室数字化与成本管控，效率与体验兼顾。',
     education: [
       { school: '南京大学', degree: '本科', major: '行政管理', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校学生会办公室主任\n• 公文写作竞赛一等奖' },
@@ -1273,7 +1273,7 @@ const legal = mk(
   { id: 'tpl_legal', name: '法务专员', industry: '法务 / Legal', icon: '⚖️', description: '合同、合规、风险防范', category: '职能支持' },
   '#1e3a8a',
   {
-    name: '宋律', position: '法务专员 / 合规', phone: '138-0000-2120', email: 'lv.song@example.com', location: '北京市西城区',
+    name: '黄钟公', position: '法务专员 / 合规', phone: '138-0000-2120', email: 'huangzhong.gong@example.com', location: '北京市西城区',
     summary: '熟悉企业合同审核、合规与知识产权保护，主导过标准化合同体系与数据合规建设，在风险防范与业务效率间取得平衡。',
     education: [
       { school: '中国政法大学', degree: '本科', major: '法学', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.7/4.0\n• 模拟法庭冠军\n• 校法律援助中心成员' },
@@ -1313,7 +1313,7 @@ const customerSuccess = mk(
   { id: 'tpl_csm', name: '客户成功 / 客服', industry: '客服 / CSM', icon: '💬', description: '客户维护、续费、满意度', category: '职能支持' },
   '#059669',
   {
-    name: '尤佳', position: '客户成功经理（CSM）', phone: '138-0000-3130', email: 'jia.you@example.com', location: '武汉市洪山区',
+    name: '游迅', position: '客户成功经理（CSM）', phone: '138-0000-3130', email: 'you.xun@example.com', location: '武汉市洪山区',
     summary: '擅长 B 端客户生命周期经营与续费增长，主导过客户健康度体系搭建，以主动服务降低流失、提升净收入留存。',
     education: [
       { school: '中南财经政法大学', degree: '本科', major: '工商管理', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.6/4.0\n• 校客服大赛冠军\n• 模拟商会最佳谈判' },
