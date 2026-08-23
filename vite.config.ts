@@ -4,6 +4,17 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [vue(), tailwindcss()],
+  server: {
+    proxy: {
+      // 商汤 SenseNova 直连会被浏览器 CORS 拦截（preflight 不过）。
+      // dev 下走同源代理转发，避开 CORS；生产部署可设 VITE_SENSENOVA_PROXY 指向同源网关。
+      '/api/sensenova': {
+        target: 'https://token.sensenova.cn/v1',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/sensenova/, ''),
+      },
+    },
+  },
   build: {
     rollupOptions: {
       output: {

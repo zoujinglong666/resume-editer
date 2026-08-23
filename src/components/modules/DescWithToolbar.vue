@@ -175,7 +175,7 @@ const editorEl = ref<HTMLElement | null>(null)
 const focused = ref(false)
 
 // ---- AI 帮我写 ----
-import { loadAiConfig, aiGenerateContent } from '../../utils/ai'
+import { loadAiConfig, aiGenerateContent, hasEffectiveKey } from '../../utils/ai'
 const aiOpen = ref(false)
 const aiInstruction = ref('')
 // 目标岗位直接代理全局 store（与 AiPanel 共享、持久化，免重复手填）
@@ -208,7 +208,7 @@ function renderResult(): string {
 async function runAi() {
   if (aiStreaming.value) return
   const cfg = loadAiConfig()
-  if (!cfg || !cfg.apiKey) {
+  if (!hasEffectiveKey(cfg)) {
     aiError.value = '请先在右侧 AI 助手面板配置 API Key'
     return
   }
@@ -228,7 +228,7 @@ async function runAi() {
     ? `请为简历的「${props.aiLabel || '这段内容'}」撰写内容。要求：${aiInstruction.value.trim()}`
     : `请为简历的「${props.aiLabel || '这段内容'}」写一段专业、突出量化成果的内容。`
   try {
-    const text = await aiGenerateContent(cfg, prompt, context || undefined, undefined, (delta) => {
+    const text = await aiGenerateContent(cfg!, prompt, context || undefined, undefined, (delta) => {
       aiResult.value += delta
     })
     if (!aiResult.value && text) aiResult.value = text

@@ -159,7 +159,7 @@ AI Agent 应用开发工程师 | 6 年全栈经验
 import { ref, reactive, computed, nextTick } from 'vue'
 import Button from './ui/Button.vue'
 import { useResumeStore } from '../stores/resume'
-import { loadAiConfig, aiParseResume, type ParsedResume } from '../utils/ai'
+import { loadAiConfig, aiParseResume, type ParsedResume, hasEffectiveKey } from '../utils/ai'
 import { showToast } from '../utils/toast'
 
 defineProps<{ open: boolean }>()
@@ -222,7 +222,7 @@ async function pasteClipboard() {
 
 async function parse() {
   const config = loadAiConfig()
-  if (!config?.apiKey) {
+  if (!hasEffectiveKey(config)) {
     showToast({ type: 'warning', title: '未配置 API Key', description: '请先在 AI 助手设置中配置' })
     return
   }
@@ -230,7 +230,7 @@ async function parse() {
   isParsing.value = true
   const ctrl = new AbortController()
   try {
-    parsed.value = await aiParseResume(config, rawText.value, ctrl.signal)
+    parsed.value = await aiParseResume(config!, rawText.value, ctrl.signal)
   } catch (err: unknown) {
     errorState.value = err instanceof Error ? err.message : String(err)
   } finally {

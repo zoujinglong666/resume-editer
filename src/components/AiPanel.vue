@@ -11,10 +11,10 @@
           <div class="ai-form-group">
             <label>AI 服务商</label>
             <select v-model="configForm.provider" class="ai-select">
-              <option value="deepseek">DeepSeek（推荐）</option>
+              <option value="deepseek">DeepSeek</option>
               <option value="openai">OpenAI (GPT)</option>
               <option value="claude">Anthropic (Claude)</option>
-              <option value="sensenova">商汤 SenseNova（免费）</option>
+              <option value="sensenova">商汤 SenseNova（免费·推荐）</option>
               <option value="custom">自定义端点</option>
             </select>
           </div>
@@ -504,6 +504,7 @@ import {
   loadAiConfig, saveAiConfig, getDefaultAiConfig,
   aiGenerateContent, aiPolishContent, aiGenerateFromJD, aiScoreResume,
   aiSummarizeResume, aiAnalyzeJDMatch, aiOptimizeResume, buildResumeText,
+  hasEffectiveKey,
   type AiConfig,
 } from '../utils/ai'
 import {
@@ -601,10 +602,10 @@ function retry() {
 
 // ---- AI Config ----
 const aiConfig = ref<AiConfig | null>(loadAiConfig())
-const hasAiConfig = computed(() => !!aiConfig.value?.apiKey)
+const hasAiConfig = computed(() => hasEffectiveKey(aiConfig.value))
 
 const configForm = reactive<AiConfig>(
-  aiConfig.value || getDefaultAiConfig('deepseek'),
+  aiConfig.value || getDefaultAiConfig('sensenova'),
 )
 
 // DeepSeek 模型下拉（flash / pro / 自定义）

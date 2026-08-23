@@ -1,1 +1,209 @@
-{"meta": {"version": "1.0", "lastSaved": "2026-06-08T12:30:00.000Z"}, "config": {"theme": "default", "primaryColor": "#2C3E50", "fontFamily": "system-ui, -apple-system, sans-serif", "fontSize": 14, "lineHeight": 1.6, "pageMargin": 20}, "avatar": {"url": "", "shape": "circle"}, "modules": [{"id": "mod_personal_001", "type": "personal", "title": "个人信息", "visible": true, "order": 0, "items": [{"id": "item_p_001", "name": "林逸辰", "phone": "138-0000-8888", "email": "yichen.lin@example.com", "location": "北京市海淀区", "position": "AI Agent 工程师 / 高级算法工程师", "summary": "5 年 AI 工程经验，专注大模型应用与智能体（Agent）系统研发。主导过多个从 0 到 1 的 Agent 产品落地，擅长 RAG、Function Calling、多 Agent 协作、Tool Use 等核心技术栈。对 LLM 的工程化落地有深入理解，追求「让 AI 真正可用」的产品体验。"}]}, {"id": "mod_edu_001", "type": "education", "title": "教育经历", "visible": true, "order": 1, "items": [{"id": "item_e_001", "school": "浙江大学", "degree": "硕士", "major": "计算机科学与技术 · 人工智能方向", "dateRange": "2019.09 - 2022.06", "description": "• GPA：3.8/4.0，研究方向：知识图谱与大语言模型的结合\n• 发表 CCF-B 论文 1 篇，核心贡献：基于图神经网络的文档级实体关系抽取\n• 主导实验室「智能问答系统」项目，服务校内 20000+ 师生\n• 获得国家奖学金、浙江省优秀毕业生"}, {"id": "item_e_002", "school": "华中科技大学", "degree": "本科", "major": "软件工程", "dateRange": "2015.09 - 2019.06", "description": "• GPA：3.7/4.0，专业排名前 10%\n• ACM 校队成员，获区域赛银牌\n• 毕业设计：基于深度学习的代码自动补全系统"}]}, {"id": "mod_exp_001", "type": "experience", "title": "工作经历", "visible": true, "order": 2, "items": [{"id": "item_xp_001", "company": "字节跳动", "position": "高级 AI Agent 工程师", "dateRange": "2023.07 - 至今", "description": "• **AI 助手平台架构**：负责公司内部 AI Agent 开发平台的底层架构设计，支持 50+ 业务线接入，日均调用量超 500 万次。自研 Agent Runtime 引擎，实现 Tool Registration → Planning → Execution → Reflection 全链路闭环。\n\n• **Multi-Agent 协作系统**：设计并实现了基于「角色分工 + 消息总线」的多 Agent 协作框架，支持 Manager-Agent-Worker 三层编排模式。在客服自动化场景中，将复杂问题解决率从 42% 提升至 78%。\n\n• **RAG 体系优化**：重构检索增强生成管线，引入 Hybrid Retrieval（BM25 + Dense）+ Re-ranking + Citation 机制，文档问答准确率提升 35%，幻觉率降低至 <3%。\n\n• **Function Calling 引擎**：从零搭建参数提取与工具调度引擎，支持 200+ 内部 API 自动注册与调用，端到端延迟控制在 800ms 以内（P99）。"}, {"id": "item_xp_002", "company": "阿里巴巴 · 达摩院", "position": "算法工程师（大模型方向）", "dateRange": "2022.07 - 2023.06", "description": "• **通义千问应用落地**：参与通义千问大模型在企业场景的适配与微调工作，负责 Prompt Engineering 规范制定和 Evaluation Framework 搭建。\n\n• **智能客服 Agent**：主导开发基于 LLM 的智能客服系统，集成意图识别、知识库检索、多轮对话管理三大模块。上线后人工转接率下降 45%，客户满意度（CSAT）提升 18 个百分点。\n\n• **SFT 数据工程**：构建高质量指令微调数据流水线，含数据清洗、去重、质量评分、格式标准化全流程，累计处理 50 万+ 高质量 SFT 样本。"}]}, {"id": "mod_proj_001", "type": "project", "title": "项目经历", "visible": true, "order": 3, "items": [{"id": "item_prj_001", "name": "AutoCode — AI 编程助手 Agent", "role": "技术负责人 / 核心开发者", "dateRange": "2024.03 - 至今", "description": "一款面向企业研发团队的 AI 编程助手，集成了代码理解、生成、审查、重构等能力。\n\n**技术栈**：LangChain + OpenAI API / 自研模型 + AST 解析 + Vector DB (Milvus) + Git 集成\n\n**核心成果**：\n• 设计了 Code Context Engine，通过 AST 分析 + 语义索引实现精准的代码上下文构建，代码生成采纳率达 38%（行业平均 ~20%）\n• 实现了 Multi-file Editing Agent，支持跨文件代码修改的一致性校验与自动修复\n• 接入 15 个研发团队，日均活跃用户 1200+，人均编码效率提升约 30%", "link": ""}, {"id": "item_prj_002", "name": "DocMind — 企业知识库智能问答系统", "role": "后端负责人", "dateRange": "2023.01 - 2023.10", "description": "基于 RAG 架构的企业级文档智能问答平台，支持 PDF/Word/Markdown 等多格式文档 ingestion 与语义检索。\n\n**技术栈**：Python + FastAPI + LangChain + Elasticsearch + PostgreSQL + Redis + Docker/K8s\n\n**核心成果**：\n• 设计了 Chunking Strategy Pipeline（按标题/段落/语义自适应分块），检索召回率相比固定窗口提升 28%\n• 实现了 Query Rewriting + HyDE 双路查询增强，复杂问题回答准确率达到 85%\n• 支持多租户隔离，已部署服务于 5 家企业客户，累计处理文档 10 万+ 份", "link": ""}, {"id": "item_prj_003", "name": "AgentBench — 大模型 Agent 能力评测框架（开源）", "role": "核心贡献者", "dateRange": "2023.06 - 2023.08", "description": "开源的大语言模型 Agent 能力基准测试框架，GitHub Star 3000+。\n\n**技术栈**：Python + Pytest + Docker + React Dashboard\n\n**核心成果**：\n• 设计了涵盖 Tool Use、Code Execution、Web Browsing、Math Reasoning 等 8 个维度的评测体系\n• 实现了可扩展的 Evaluator 插件机制，支持自定义评测指标与权重配置\n• 已被 3 篇学术论文引用作为基线评测工具", "link": "https://github.com/example/agentbench"}]}, {"id": "mod_skill_001", "type": "skill", "title": "技能特长", "visible": true, "order": 4, "items": [{"id": "item_sk_001", "name": "大语言模型 & Agent", "level": "expert"}, {"id": "item_sk_002", "name": "LangChain / LangGraph / CrewAI", "level": "expert"}, {"id": "item_sk_003", "name": "RAG（检索增强生成）", "level": "expert"}, {"id": "item_sk_004", "name": "Prompt Engineering & SFT", "level": "expert"}, {"id": "item_sk_005", "name": "Python / TypeScript", "level": "advanced"}, {"id": "item_sk_006", "name": "FastAPI / Node.js", "level": "advanced"}, {"id": "item_sk_007", "name": "Vector DB（Milvus / Pinecone / ES）", "level": "advanced"}, {"id": "item_sk_008", "name": "Docker / K8s / CI/CD", "level": "intermediate"}, {"id": "item_sk_009", "name": "PyTorch / HuggingFace Transformers", "level": "advanced"}, {"id": "item_sk_010", "name": "System Design & 分布式系统", "level": "intermediate"}]}, {"id": "mod_custom_001", "type": "custom", "title": "荣誉奖项 & 其他", "visible": true, "order": 5, "items": [{"id": "item_cust_001", "title": "🏆 荣誉奖项", "content": "• 国家奖学金（硕士研究生）\n• 浙江省优秀毕业生\n• ACM-ICPC 亚洲区域赛银牌\n• 字节跳动 2024 Q1 优秀项目奖（AI 助手平台）\n• 开源项目 AgentBench GitHub Star 3000+"}, {"id": "item_cust_002", "title": "🌐 开源 & 社区", "content": "• GitHub：github.com/yichenlin （关注 AI Agent / LLM 应用方向）\n• 技术博客：定期分享 Agent 工程实践与 LLM 落地心得\n• 语言能力：英语 CET-6（550+），可流畅阅读英文论文与技术文档"}]}]}
+{
+  "meta": { "version": "1.0", "lastSaved": "2026-08-09T00:00:00.000Z" },
+  "config": {
+    "theme": "teal",
+    "primaryColor": "#0f7e6c",
+    "fontFamily": "system-ui, -apple-system, 'Noto Sans SC', sans-serif",
+    "fontSize": 14,
+    "lineHeight": 1.6,
+    "pageMargin": 20,
+    "titleStyle": "underline",
+    "underlineWidth": 2
+  },
+  "avatar": { "url": "", "shape": "circle" },
+  "modules": [
+    {
+      "id": "mod_personal_001",
+      "type": "personal",
+      "title": "个人信息",
+      "visible": true,
+      "order": 0,
+      "items": [
+        {
+          "id": "item_p_001",
+          "name": "【你的姓名】",
+          "phone": "【手机号】",
+          "email": "【邮箱】",
+          "location": "",
+          "position": "AI Agent 应用开发工程师（Node.js + 前端全栈）",
+          "summary": "AI Agent 应用开发工程师 | 6 年全栈经验 | Node.js + TypeScript 技术栈",
+          "personalFields": [
+            { "id": "pf_name", "key": "name", "label": "姓名", "icon": "", "visible": true, "order": 0, "isBuiltin": true },
+            { "id": "pf_position", "key": "position", "label": "职位", "icon": "Briefcase", "visible": true, "order": 1, "isBuiltin": true },
+            { "id": "pf_phone", "key": "phone", "label": "电话", "icon": "Phone", "visible": true, "order": 2, "isBuiltin": true },
+            { "id": "pf_email", "key": "email", "label": "邮箱", "icon": "Mail", "visible": true, "order": 3, "isBuiltin": true },
+            { "id": "pf_location", "key": "location", "label": "所在地", "icon": "MapPin", "visible": true, "order": 4, "isBuiltin": true },
+            { "id": "pf_link", "key": "link", "label": "主页/博客", "icon": "Link", "visible": true, "order": 5, "isBuiltin": true },
+            { "id": "pf_github", "key": "github", "label": "GitHub", "icon": "Github", "visible": true, "order": 6, "isBuiltin": false },
+            { "id": "pf_wechat", "key": "wechat", "label": "微信", "icon": "MessageCircle", "visible": true, "order": 7, "isBuiltin": false },
+            { "id": "pf_age", "key": "age", "label": "年龄", "icon": "", "visible": true, "order": 8, "isBuiltin": false },
+            { "id": "pf_gender", "key": "gender", "label": "性别", "icon": "", "visible": true, "order": 9, "isBuiltin": false },
+            { "id": "pf_summary", "key": "summary", "label": "简介", "icon": "", "visible": true, "order": 10, "isBuiltin": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mod_edu_001",
+      "type": "education",
+      "title": "教育经历",
+      "visible": true,
+      "order": 1,
+      "items": [
+        {
+          "id": "item_e_001",
+          "school": "【大学名称】",
+          "degree": "本科",
+          "major": "计算机科学与技术 / 软件工程",
+          "dateRange": "【入学年月】 ~ 【毕业年月】",
+          "description": "• 排名：前 15% | CET-6"
+        }
+      ]
+    },
+    {
+      "id": "mod_strength_001",
+      "type": "strength",
+      "title": "个人优势",
+      "visible": true,
+      "order": 2,
+      "items": [
+        {
+          "id": "item_s_001",
+          "title": "6 年全栈 + 2 年 AI Agent 产品落地",
+          "content": "主导或核心参与过 3 个 Agent 产品从 0 到 1 的落地（AI Agent 平台、智能客服系统、高考 Agent 查分助手），覆盖任务规划、执行编排、工具调用、上下文管理、流式响应等完整 Agent 链路，产品已上线生产环境。"
+        },
+        {
+          "id": "item_s_002",
+          "title": "Node.js / TypeScript 全栈能力扎实",
+          "content": "具备良好的前端工程化（React / Vue / Next.js）与服务端开发能力。独立设计过 Agent 应用中的 Node.js 服务层，负责工具调用链路、任务流转、接口编排、SSE 流式推送等核心模块实现。"
+        },
+        {
+          "id": "item_s_003",
+          "title": "Agent 核心机制理解深入",
+          "content": "熟悉任务拆解、工具调用（Function Calling）、上下文注入、记忆管理（短期/长期）、RAG 检索增强、执行反馈等机制。有 Tool / Skill / MCP 工具集成实战经验，完成过 6 种业务工具的标准化接入。"
+        },
+        {
+          "id": "item_s_004",
+          "title": "产品体验与工程质量并重",
+          "content": "注重 Agent 产品的前端交互体验（任务输入、执行过程展示、工具调用状态、流式反馈），同时在可靠性建设（超时控制、重试降级、幂等保障、执行日志）与安全治理（权限控制、敏感数据脱敏）上有系统落地经验。"
+        }
+      ]
+    },
+    {
+      "id": "mod_skill_001",
+      "type": "skill",
+      "title": "专业技能",
+      "visible": true,
+      "order": 3,
+      "displayMode": "list",
+      "items": [
+        {
+          "id": "item_sk_001",
+          "name": "AI Agent 核心",
+          "content": "任务拆解 / 执行编排 / Tool Calling / Function Calling / 上下文注入 / 短期记忆 / 长期记忆 / RAG 检索增强 / 状态持久化 / 流式响应 / 超时控制 / 重试降级 / 幂等保障"
+        },
+        {
+          "id": "item_sk_002",
+          "name": "前端开发",
+          "content": "React 18（Hooks / Suspense / Concurrent 特性） / Vue3（Composition API） / Next.js（SSR / SSG / API Routes） / TypeScript / 微信小程序 / 性能优化"
+        },
+        {
+          "id": "item_sk_003",
+          "name": "服务端开发",
+          "content": "Node.js（Express / NestJS） / Python（FastAPI） / RESTful API / WebSocket / SSE"
+        },
+        {
+          "id": "item_sk_004",
+          "name": "AI 框架与工具",
+          "content": "LangChain / Dify（熟悉） / MCP 协议 / Function Calling / Agent Skills / 向量数据库（PyCoder / Milvus）"
+        },
+        {
+          "id": "item_sk_005",
+          "name": "数据存储",
+          "content": "PostgreSQL / MySQL / Redis / 向量数据库"
+        },
+        {
+          "id": "item_sk_006",
+          "name": "工程化与质量",
+          "content": "CI/CD（GitHub Actions） / 单元测试 / 集成测试 / 日志埋点 / 灰度发布 / Docker / 监控告警"
+        }
+      ]
+    },
+    {
+      "id": "mod_exp_001",
+      "type": "experience",
+      "title": "工作经历",
+      "visible": true,
+      "order": 4,
+      "items": [
+        {
+          "id": "item_xp_001",
+          "company": "【公司名称 A】",
+          "position": "AI Agent 应用开发 / 全栈工程师",
+          "dateRange": "【入职年月】 ~ 至今",
+          "description": "负责 AI Agent 产品的全栈研发，涵盖 Node.js 服务层、前端交互、工具调用链路、上下文管理与执行可靠性建设。\n\nAI Agent 平台（核心项目）\n• 任务规划与执行编排：设计「调度 Agent + 技能 Agent」分层架构。调度 Agent 负责任务拆解与意图路由，技能 Agent 执行具体任务。基于 Node.js 实现 ReAct 推理循环，支持多步编排与条件分支。\n• Tool / Function Calling 落地：统一 Tool 抽象层设计（输入/输出 Schema + 权限标签 + 超时配置），支持 6 种业务工具标准化接入（联网搜索 / 网页爬虫 / PDF 生成 / 飞书推送 / 数据库查询 / 文件下载）。通过 Function Calling 机制实现模型与工具的解耦调用。\n• 上下文管理能力建设：短期记忆（会话内 Redis 缓存，滑动窗口管理）；长期记忆（跨会话 PostgreSQL + 向量检索）；状态持久化（前后端状态一致性处理，支持会话恢复，恢复率 99%）。\n• RAG 检索增强：ETL 管道 + 多路查询扩展 + 重排序，Top-5 命中率 89%。\n• Node.js 服务层开发：基于 Express + TypeScript 构建 Agent 应用服务；工具调用链路：请求 → 意图识别 → 工具匹配 → 参数校验 → 执行 → 结果解析 → 反馈；任务流转与接口编排：支持同步/异步两种执行模式；SSE 流式推送：实时输出 Agent 思考与执行过程，用户等待感知时间 8→2 秒。\n• 前端交互体验开发：任务输入支持自然语言 + 结构化参数；执行过程展示实时展示 Agent 思考步骤、工具调用状态（调用中/成功/失败）、执行进度；结果反馈与异常提示友好；多轮对话上下文连贯。\n• 执行可靠性建设：超时控制（每步独立超时 + 全局超时熔断）；重试策略（指数退避重试，最多 3 次，区分可重试/不可重试错误）；降级处理（工具不可用时切换缓存/规则兜底）；幂等保障（请求 ID + 执行状态去重）；执行日志追踪（全链路 TraceID）。\n• 安全与权限治理：工具调用权限控制（基于 RBAC 的资源级权限校验）；敏感数据脱敏（PII 信息自动识别与脱敏）；审计日志（全链路调用记录，保留 90 天）；沙箱隔离（工具执行在容器级沙箱中运行）；最小权限原则（每个 Tool 声明所需权限，按需授予）。\n\nAI 智能客服系统（Agent 产品落地）\n• Agent 产品方案设计：与产品、业务团队协作，将「售后自动问答」需求拆解为「RAG 检索 + 意图识别 + 智能路由 + 人工兜底」的可执行 Agent 方案。技术实现：基于 RAG 知识库检索 + 意图识别 + 多轮对话管理；Human-in-the-loop 三级漏斗（AI 优先 → 置信度不足推荐 3 条 FAQ → 转人工）；Python 脚本对接 ERP 售后工单 API，实现工单自动创建与状态同步。质量与效果：自动解决率 35%→78%，转人工率 65%→22%；知识库 Top-5 命中率 89%，问答准确率较纯模型提升 42%；每次 Prompt 迭代用 50 条测试用例验证；TraceID 全链路追踪，平均定位时间 <5 分钟；灰度发布先 10% 流量观察 30 分钟再全量。\n\n高考 Agent 查分助手（独立项目）\n• 独立全栈开发，高考查分季日峰值 PV 5w+。将「高考查分助手」拆解为 4 个核心能力模块（查分/查线/查校/推荐），设计 Agent 任务编排流程；基于 Node.js + TypeScript 实现 3 个核心 Tool（成绩查询 / 分数线检索 / 院校匹配），Function Calling 完成意图→工具→参数→执行→反馈全链路；自建 30+ 数据源爬虫管道，沉淀 10w+ 分数线记录、3000+ 院校库；微信小程序 + H5 双端，对话式输入 + 执行过程可视化 + 结构化结果展示；超时重试 + 缓存降级，查分季可用性 99.5%；缓存命中率 92%，API 调用成本较纯模型方案降低 70%。"
+        }
+      ]
+    },
+    {
+      "id": "mod_proj_001",
+      "type": "project",
+      "title": "项目经历",
+      "visible": true,
+      "order": 5,
+      "items": [
+        {
+          "id": "item_prj_001",
+          "name": "AI Agent 平台（核心贡献）",
+          "role": "技术负责人",
+          "dateRange": "",
+          "description": "• Agent 机制落地：基于 Node.js + TypeScript 实现 ReAct 推理循环、Tool Calling、上下文注入、记忆管理等核心机制。单实例支持 500 QPS，P99 延迟 480ms。\n• 工具集成生态：设计标准化 Tool 接入规范，6 种业务工具 3 天内完成接入。支持 MCP 协议对外暴露 Agent 能力，已有 2 个外部项目调用。\n• 成本优化：策略路由自动切换 5 种 LLM（简单对话用低价模型），API 成本降低 55%。",
+          "link": "【链接】"
+        },
+        {
+          "id": "item_prj_002",
+          "name": "高考 Agent 查分助手（独立项目）",
+          "role": "独立全栈开发",
+          "dateRange": "",
+          "description": "• 独立全栈开发，累计服务考生 3w+，查分季日峰值 PV 5w+。\n• 任务拆解与产品方案：独立将「高考查分助手」拆解为 4 个核心能力模块，设计 Agent 任务编排流程。\n• 工具调用链路：Node.js + TypeScript 实现 3 个核心 Tool，Function Calling 完成全链路。\n• 数据工程：自建 30+ 数据源爬虫管道，沉淀 10w+ 条数据，检索响应 <300ms。\n• 前端交互：微信小程序 + H5 双端，对话式输入 + 执行过程可视化 + 结构化结果展示。\n• 可靠性：超时重试 + 缓存降级，查分季可用性 99.5%。\n• 成本控制：缓存命中率 92%，API 成本降低 70%。",
+          "link": "【小程序码/链接】"
+        },
+        {
+          "id": "item_prj_003",
+          "name": "图灵绘境 · AI 绘画小程序（已上线）",
+          "role": "独立开发者",
+          "dateRange": "",
+          "description": "• 微信小程序原生 + 云开发 + Midjourney / Stable Diffusion 双管道。\n• Cursor + Claude Code 生成 85%+ 代码，开发周期缩短 40%。\n• 异步生成 + 订阅消息通知，生成成功率 97%。\n• 分享裂变机制，35% 新增用户来自分享回流。",
+          "link": ""
+        },
+        {
+          "id": "item_prj_004",
+          "name": "简历编辑器（已上线）",
+          "role": "独立开发者",
+          "dateRange": "",
+          "description": "• 月活 3200+，PDF 导出成功率 99.5%。\n• Next.js + TypeScript 全栈，首屏 FCP 1.2s。\n• 拖拽排序（react-dnd）+ PDF 导出（html2canvas + jsPDF）。\n• Google Analytics + Hotjar 驱动迭代。",
+          "link": ""
+        }
+      ]
+    },
+    {
+      "id": "mod_custom_001",
+      "type": "custom",
+      "title": "荣誉奖项 & 其他",
+      "visible": true,
+      "order": 6,
+      "items": [
+        {
+          "id": "item_cust_001",
+          "title": "荣誉奖项",
+          "content": "• 蓝桥杯 Java 组第一名\n• 上海市挑战杯特等奖\n• 上海市优秀毕业生"
+        },
+        {
+          "id": "item_cust_002",
+          "title": "开源影响力 & 其他",
+          "content": "• 开源影响力：GitHub 2 万+ Followers，ai-guide 仓库 1 万+ Star\n• 技术文章：撰写 AI Agent 开发相关文章 15+ 篇，累计阅读 15w+\n• 技术分享：团队内部主讲 Agent 架构设计分享 6 次"
+        }
+      ]
+    }
+  ]
+}

@@ -5175,6 +5175,37 @@ html { scroll-behavior: smooth; }
   grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
   gap: var(--space-4);
 }
+/* 职业领域分组标题 */
+.tpl-group {
+  margin-bottom: var(--space-5);
+}
+.tpl-group:last-child { margin-bottom: 0; }
+.tpl-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 2px 12px;
+  position: sticky;
+  top: 0;
+  background: var(--surface-color);
+  z-index: 1;
+}
+.tpl-group-icon { font-size: 18px; line-height: 1; }
+.tpl-group-label {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.2px;
+}
+.tpl-group-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary-600);
+  background: var(--primary-50, rgba(15,126,108,0.08));
+  border-radius: 999px;
+  padding: 1px 9px;
+  margin-left: 2px;
+}
 .tpl-card {
   display: flex;
   flex-direction: column;

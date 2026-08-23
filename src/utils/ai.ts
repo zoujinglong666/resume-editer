@@ -52,7 +52,7 @@ const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
     baseUrl: 'https://token.sensenova.cn/v1',
     model: 'sensenova-6.7-flash-lite',
     temperature: 0.7,
-    maxTokens: 2000,
+    maxTokens: 4096,
   },
   custom: {
     baseUrl: '',
@@ -68,6 +68,25 @@ const AI_CONFIG_KEY = 'resume-editor-ai-config'
 // 内置兜底 Key（仅前端直连场景使用，用户未手填时生效）
 // 警告：前端源码中的 Key 任何用户均可通过浏览器开发者工具查看，存在泄露风险。
 const BUILTIN_SENSENOVA_KEY = 'sk-npdjDaARj69XmpZQ214tCgbqoatOVRjH'
+
+// SenseNova 同源代理前缀（绕过浏览器 CORS preflight）。
+// 默认 dev 下走 Vite 代理 /api/sensenova；生产可设 VITE_SENSENOVA_PROXY 指向同源网关。
+const SENSENOVA_PROXY = import.meta.env.DEV
+  ? (import.meta.env.VITE_SENSENOVA_PROXY || '/api/sensenova')
+  : (import.meta.env.VITE_SENSENOVA_PROXY || '')
+
+/**
+ * 解析实际请求的 base URL：
+ * - SenseNova 且配置了代理前缀、且使用默认官方端点时，改写为同源代理路径（避开 CORS）；
+ * - 其余 provider / 用户自定义了 baseUrl / 未配置代理时，使用用户配置的 baseUrl。
+ */
+function resolveRequestBase(provider: AiConfig['provider'], baseUrl: string): string {
+  const isDefaultSensenova = provider === 'sensenova' && baseUrl === PROVIDER_DEFAULTS.sensenova.baseUrl
+  if (isDefaultSensenova && SENSENOVA_PROXY) {
+    return SENSENOVA_PROXY.replace(/\/+$/, '')
+  }
+  return baseUrl.replace(/\/+$/, '')
+}
 
 export function loadAiConfig(): AiConfig | null {
   try {
@@ -91,6 +110,19 @@ export function getDefaultAiConfig(provider: AiConfig['provider']): AiConfig {
   } as AiConfig
 }
 
+/**
+ * 解析实际生效的 API Key：用户手填优先，SenseNova 未手填时回退内置免费 Key。
+ * 供 UI 校验与请求发送统一复用，避免两处逻辑不一致。
+ */
+export function resolveApiKey(config: AiConfig): string {
+  return config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
+}
+
+/** 是否存在可生效的 Key（用户手填或 SenseNova 内置兜底） */
+export function hasEffectiveKey(config: AiConfig | null | undefined): boolean {
+  return !!config && !!resolveApiKey(config)
+}
+
 // Core chat completion function
 // 传入 onChunk 时启用流式输出（仅 OpenAI 兼容接口生效）
 export async function chatCompletion(
@@ -100,8 +132,7 @@ export async function chatCompletion(
   onChunk?: (delta: string) => void,
 ): Promise<AiResponse> {
   // 空 Key 兜底：SenseNova 用内置 key，避免用户未手填时直接报错
-  const effectiveKey =
-    config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
+  const effectiveKey = resolveApiKey(config)
   if (!effectiveKey) {
     throw new Error('请先配置 AI API Key')
   }
@@ -120,9 +151,10 @@ async function openaiCompletion(
   signal?: AbortSignal,
   onChunk?: (delta: string) => void,
 ): Promise<AiResponse> {
-  const apiKey =
-    config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
-  const url = `${config.baseUrl.replace(/\/+$/, '')}/chat/completions`
+  const apiKey = resolveApiKey(config)
+  // SenseNova 浏览器直连会被 CORS preflight 拦截；dev 或部署可经同源代理转发。
+  const base = resolveRequestBase(config.provider, config.baseUrl)
+  const url = `${base}/chat/completions`
   const res = await fetch(url, {
     method: 'POST',
     headers: {
@@ -473,7 +505,9 @@ export async function aiParseResume(
     },
   ]
 
-  const response = await chatCompletion(config, messages, signal)
+  // 简历解析输出较长，临时放大 maxTokens 上限，避免被截断导致 JSON 不完整。
+  const parseConfig: AiConfig = { ...config, maxTokens: Math.max(config.maxTokens ?? 0, 6000) }
+  const response = await chatCompletion(parseConfig, messages, signal)
   try {
     return extractJson<ParsedResume>(response.content)
   } catch {
@@ -505,8 +539,49 @@ export function buildResumeText(
 
 // 从模型返回中提取 JSON（兼容 ```json 代码块标记）
 function extractJson<T>(raw: string): T {
-  const s = raw.replace(/```json?\s*|\s*```/g, '').trim()
-  return JSON.parse(s) as T
+  // 去除 markdown 代码块标记
+  let s = raw.replace(/```json?\s*|\s*```/g, '').trim()
+  // 截取首个 { 到末个 }，容忍模型在 JSON 前后输出的说明文字
+  const start = s.indexOf('{')
+  const end = s.lastIndexOf('}')
+  if (start !== -1 && end > start) s = s.slice(start, end + 1)
+  // 去除对象/数组内尾随逗号（模型偶尔会在截断处留下 ",）
+  s = s.replace(/,(\s*[}\]])/g, '$1')
+  try {
+    return JSON.parse(s) as T
+  } catch {
+    // 末层兜底：尝试补全被截断的 JSON（缺尾随引号/括号时）
+    const healed = tryHealJson(s)
+    if (healed) return JSON.parse(healed) as T
+    throw new Error('AI 返回的内容无法解析为结构化简历，请检查文本或重试。')
+  }
+}
+
+/**
+ * 尽力补全被截断的 JSON：
+ * 模型因 max_tokens 截断时，字符串可能缺 closing quote 或整体缺 closing brace。
+ * 仅在「看起来是被截断」（缺闭合）时补齐，避免误改合法 JSON。
+ */
+function tryHealJson(s: string): string | null {
+  let work = s
+  // 若以未闭合字符串结尾（奇数个未转义引号），补一个引号
+  const quoteCount = (work.match(/"/g) || []).length
+  if (quoteCount % 2 !== 0) work += '"'
+  // 统计括号深度，补缺失的闭合括号
+  let depth = 0
+  let inStr = false
+  let escaped = false
+  for (const ch of work) {
+    if (escaped) { escaped = false; continue }
+    if (ch === '\\') { escaped = true; continue }
+    if (ch === '"') { inStr = !inStr; continue }
+    if (inStr) continue
+    if (ch === '{' || ch === '[') depth++
+    else if (ch === '}' || ch === ']') depth--
+  }
+  while (depth > 0) { work += '}'; depth-- }
+  if (work === s) return null
+  return work
 }
 
 /** AI 摘要 / 个人亮点句 */

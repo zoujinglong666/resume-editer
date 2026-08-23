@@ -212,39 +212,42 @@ const frontend = mk(
 // ══════════════════════════════════════════════════════════════
 const agent = mk(
   { id: 'tpl_agent', name: 'AI Agent 工程师', industry: 'AI / Agent', icon: '🤖', description: '大模型应用、RAG、多 Agent 编排', category: '互联网技术' },
-  '#7c3aed',
+  '#0f7e6c',
   {
-    name: '苏明哲', position: 'AI Agent 应用工程师', phone: '138-0000-3120', email: 'mingzhe.su@example.com', location: '深圳市南山区',
-    summary: '专注大模型应用与 Agent 系统落地，擅长 RAG、Tool Use 与多 Agent 编排，追求「让 AI 真正可用」的产品体验。',
+    name: '【你的姓名】', position: 'AI Agent 应用开发工程师（Node.js + 前端全栈）', phone: '【手机号】', email: '【邮箱】', location: '',
+    summary: 'AI Agent 应用开发工程师 | 6 年全栈经验 | Node.js + TypeScript 技术栈',
     education: [
-      { school: '上海交通大学', degree: '硕士', major: '计算机科学与技术（NLP）', dateRange: '2020.09 ~ 2023.06', description: '• 研究方向：检索增强生成（RAG）\n• 发表 ACL 论文 1 篇\n• 国家奖学金' },
+      { school: '【大学名称】', degree: '本科', major: '计算机科学与技术 / 软件工程', dateRange: '【入学年月】 ~ 【毕业年月】', description: '• 排名：前 15% | CET-6' },
     ],
     strengths: [
-      { title: 'RAG 工程', content: '自研混合检索 + 重排管线，幻觉率降至 <3%，问答准确率 92%' },
-      { title: '多 Agent 编排', content: '设计 Multi-Agent 框架，复杂任务完成率从 45% 提升至 80%' },
-      { title: '研发提效', content: '落地 AI 编程助手，团队研发人效提升约 30%' },
+      { title: '6 年全栈 + 2 年 AI Agent 产品落地', content: '主导或核心参与过 3 个 Agent 产品从 0 到 1 的落地（AI Agent 平台、智能客服系统、高考 Agent 查分助手），覆盖任务规划、执行编排、工具调用、上下文管理、流式响应等完整 Agent 链路，产品已上线生产环境。' },
+      { title: 'Node.js / TypeScript 全栈能力扎实', content: '具备良好的前端工程化（React / Vue / Next.js）与服务端开发能力。独立设计过 Agent 应用中的 Node.js 服务层，负责工具调用链路、任务流转、接口编排、SSE 流式推送等核心模块实现。' },
+      { title: 'Agent 核心机制理解深入', content: '熟悉任务拆解、工具调用（Function Calling）、上下文注入、记忆管理（短期/长期）、RAG 检索增强、执行反馈等机制。有 Tool / Skill / MCP 工具集成实战经验，完成过 6 种业务工具的标准化接入。' },
+      { title: '产品体验与工程质量并重', content: '注重 Agent 产品的前端交互体验（任务输入、执行过程展示、工具调用状态、流式反馈），同时在可靠性建设（超时控制、重试降级、幂等保障、执行日志）与安全治理（权限控制、敏感数据脱敏）上有系统落地经验。' },
     ],
     skills: [
-      { name: '大模型 & Agent', content: '熟练掌握 Prompt Engineering、Function Calling，深入理解 RAG 与 Multi-Agent 编排' },
-      { name: '框架', content: '熟练掌握 LangChain / LangGraph / LlamaIndex，深入理解 CrewAI / Dify 工作流' },
-      { name: '后端', content: '熟练掌握 Python / FastAPI、Node.js、Go 服务开发' },
-      { name: '向量与检索', content: '熟练掌握 Milvus / Pinecone，深入理解混合检索与重排序' },
-      { name: '工程与微调', content: '熟练掌握 Docker / K8s 部署与 vLLM 推理，深入理解 LoRA / SFT 微调' },
+      { name: 'AI Agent 核心', content: '任务拆解 / 执行编排 / Tool Calling / Function Calling / 上下文注入 / 短期记忆 / 长期记忆 / RAG 检索增强 / 状态持久化 / 流式响应 / 超时控制 / 重试降级 / 幂等保障' },
+      { name: '前端开发', content: 'React 18（Hooks / Suspense / Concurrent 特性） / Vue3（Composition API） / Next.js（SSR / SSG / API Routes） / TypeScript / 微信小程序 / 性能优化' },
+      { name: '服务端开发', content: 'Node.js（Express / NestJS） / Python（FastAPI） / RESTful API / WebSocket / SSE' },
+      { name: 'AI 框架与工具', content: 'LangChain / Dify（熟悉） / MCP 协议 / Function Calling / Agent Skills / 向量数据库（PyCoder / Milvus）' },
+      { name: '数据存储', content: 'PostgreSQL / MySQL / Redis / 向量数据库' },
+      { name: '工程化与质量', content: 'CI/CD（GitHub Actions） / 单元测试 / 集成测试 / 日志埋点 / 灰度发布 / Docker / 监控告警' },
     ],
     experience: [
-      { company: '腾讯', position: '高级 AI 工程师', dateRange: '2023.07 ~ 至今', description: '• 主导企业级 AI 知识库问答平台，服务 8 万+ 内部员工，问答准确率 92%\n• 设计 Multi-Agent 协作框架，复杂任务完成率从 45% 提升至 80%\n• 自研 RAG 管线（Hybrid Retrieval + Re-ranking），幻觉率降至 <3%\n• 落地 AI 编程助手，研发人效提升约 30%' },
-      { company: '百度', position: '算法工程师', dateRange: '2022.07 ~ 2023.06', description: '• 参与文心大模型应用适配与评测体系搭建\n• 构建 SFT 数据流水线，处理 50 万+ 高质量样本' },
+      { company: '【公司名称 A】', position: 'AI Agent 应用开发 / 全栈工程师', dateRange: '【入职年月】 ~ 至今', description: '负责 AI Agent 产品的全栈研发，涵盖 Node.js 服务层、前端交互、工具调用链路、上下文管理与执行可靠性建设。\n\nAI Agent 平台（核心项目）\n• 任务规划与执行编排：设计「调度 Agent + 技能 Agent」分层架构。调度 Agent 负责任务拆解与意图路由，技能 Agent 执行具体任务。基于 Node.js 实现 ReAct 推理循环，支持多步编排与条件分支。\n• Tool / Function Calling 落地：统一 Tool 抽象层设计（输入/输出 Schema + 权限标签 + 超时配置），支持 6 种业务工具标准化接入（联网搜索 / 网页爬虫 / PDF 生成 / 飞书推送 / 数据库查询 / 文件下载）。通过 Function Calling 机制实现模型与工具的解耦调用。\n• 上下文管理能力建设：短期记忆（会话内 Redis 缓存，滑动窗口管理）；长期记忆（跨会话 PostgreSQL + 向量检索）；状态持久化（前后端状态一致性处理，支持会话恢复，恢复率 99%）。\n• RAG 检索增强：ETL 管道 + 多路查询扩展 + 重排序，Top-5 命中率 89%。\n• Node.js 服务层开发：基于 Express + TypeScript 构建 Agent 应用服务；工具调用链路：请求 → 意图识别 → 工具匹配 → 参数校验 → 执行 → 结果解析 → 反馈；任务流转与接口编排：支持同步/异步两种执行模式；SSE 流式推送：实时输出 Agent 思考与执行过程，用户等待感知时间 8→2 秒。\n• 前端交互体验开发：任务输入支持自然语言 + 结构化参数；执行过程展示实时展示 Agent 思考步骤、工具调用状态（调用中/成功/失败）、执行进度；结果反馈与异常提示友好；多轮对话上下文连贯。\n• 执行可靠性建设：超时控制（每步独立超时 + 全局超时熔断）；重试策略（指数退避重试，最多 3 次，区分可重试/不可重试错误）；降级处理（工具不可用时切换缓存/规则兜底）；幂等保障（请求 ID + 执行状态去重）；执行日志追踪（全链路 TraceID）。\n• 安全与权限治理：工具调用权限控制（基于 RBAC 的资源级权限校验）；敏感数据脱敏（PII 信息自动识别与脱敏）；审计日志（全链路调用记录，保留 90 天）；沙箱隔离（工具执行在容器级沙箱中运行）；最小权限原则（每个 Tool 声明所需权限，按需授予）。\n\nAI 智能客服系统（Agent 产品落地）\n• Agent 产品方案设计：与产品、业务团队协作，将「售后自动问答」需求拆解为「RAG 检索 + 意图识别 + 智能路由 + 人工兜底」的可执行 Agent 方案。技术实现：基于 RAG 知识库检索 + 意图识别 + 多轮对话管理；Human-in-the-loop 三级漏斗（AI 优先 → 置信度不足推荐 3 条 FAQ → 转人工）；Python 脚本对接 ERP 售后工单 API，实现工单自动创建与状态同步。质量与效果：自动解决率 35%→78%，转人工率 65%→22%；知识库 Top-5 命中率 89%，问答准确率较纯模型提升 42%；每次 Prompt 迭代用 50 条测试用例验证；TraceID 全链路追踪，平均定位时间 <5 分钟；灰度发布先 10% 流量观察 30 分钟再全量。\n\n高考 Agent 查分助手（独立项目）\n• 独立全栈开发，高考查分季日峰值 PV 5w+。将「高考查分助手」拆解为 4 个核心能力模块（查分/查线/查校/推荐），设计 Agent 任务编排流程；基于 Node.js + TypeScript 实现 3 个核心 Tool（成绩查询 / 分数线检索 / 院校匹配），Function Calling 完成意图→工具→参数→执行→反馈全链路；自建 30+ 数据源爬虫管道，沉淀 10w+ 分数线记录、3000+ 院校库；微信小程序 + H5 双端，对话式输入 + 执行过程可视化 + 结构化结果展示；超时重试 + 缓存降级，查分季可用性 99.5%；缓存命中率 92%，API 调用成本较纯模型方案降低 70%。' },
     ],
     projects: [
-      { name: '企业知识库问答 DocQA', role: '项目负责人', dateRange: '2024.01 ~ 至今', description: '技术栈：LangChain + Milvus + FastAPI + React\n• 使用自适应分块 + 混合检索，检索召回率提升 28%\n• 设计多租户隔离，已服务 6 家企业，月活 2 万+\n• 落地人工反馈闭环，bad case 周降幅 40%\n• 支撑合同 / 客服等 12 个高频场景', link: 'github.com/example/docqa' },
-      { name: 'AgentBench 评测框架', role: '核心贡献者', dateRange: '2023.06 ~ 2023.09', description: '技术栈：Python + LangGraph + pytest\n• 覆盖 Tool Use / Code / Web 等 8 个维度，GitHub Star 3k+\n• 设计可插拔评测器，新 Agent 接入成本下降 60%\n• 成为社区主流基准，被 30+ 团队引用', link: 'github.com/example/agentbench' },
+      { name: 'AI Agent 平台（核心贡献）', role: '技术负责人', dateRange: '', description: '• Agent 机制落地：基于 Node.js + TypeScript 实现 ReAct 推理循环、Tool Calling、上下文注入、记忆管理等核心机制。单实例支持 500 QPS，P99 延迟 480ms。\n• 工具集成生态：设计标准化 Tool 接入规范，6 种业务工具 3 天内完成接入。支持 MCP 协议对外暴露 Agent 能力，已有 2 个外部项目调用。\n• 成本优化：策略路由自动切换 5 种 LLM（简单对话用低价模型），API 成本降低 55%。', link: '【链接】' },
+      { name: '高考 Agent 查分助手（独立项目）', role: '独立全栈开发', dateRange: '', description: '• 独立全栈开发，累计服务考生 3w+，查分季日峰值 PV 5w+。\n• 任务拆解与产品方案：独立将「高考查分助手」拆解为 4 个核心能力模块，设计 Agent 任务编排流程。\n• 工具调用链路：Node.js + TypeScript 实现 3 个核心 Tool，Function Calling 完成全链路。\n• 数据工程：自建 30+ 数据源爬虫管道，沉淀 10w+ 条数据，检索响应 <300ms。\n• 前端交互：微信小程序 + H5 双端，对话式输入 + 执行过程可视化 + 结构化结果展示。\n• 可靠性：超时重试 + 缓存降级，查分季可用性 99.5%。\n• 成本控制：缓存命中率 92%，API 成本降低 70%。', link: '【小程序码/链接】' },
+      { name: '图灵绘境 · AI 绘画小程序（已上线）', role: '独立开发者', dateRange: '', description: '• 微信小程序原生 + 云开发 + Midjourney / Stable Diffusion 双管道。\n• Cursor + Claude Code 生成 85%+ 代码，开发周期缩短 40%。\n• 异步生成 + 订阅消息通知，生成成功率 97%。\n• 分享裂变机制，35% 新增用户来自分享回流。', link: '' },
+      { name: '简历编辑器（已上线）', role: '独立开发者', dateRange: '', description: '• 月活 3200+，PDF 导出成功率 99.5%。\n• Next.js + TypeScript 全栈，首屏 FCP 1.2s。\n• 拖拽排序（react-dnd）+ PDF 导出（html2canvas + jsPDF）。\n• Google Analytics + Hotjar 驱动迭代。', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 腾讯 2024 优秀项目奖\n• ACL 论文一作' },
-      { title: '🌐 其他', content: '• 英语 CET-6（580+），可阅读论文与技术文档' },
+      { title: '荣誉奖项', content: '• 蓝桥杯 Java 组第一名\n• 上海市挑战杯特等奖\n• 上海市优秀毕业生' },
+      { title: '开源影响力 & 其他', content: '• 开源影响力：GitHub 2 万+ Followers，ai-guide 仓库 1 万+ Star\n• 技术文章：撰写 AI Agent 开发相关文章 15+ 篇，累计阅读 15w+\n• 技术分享：团队内部主讲 Agent 架构设计分享 6 次' },
     ],
   },
-  { titleStyle: 'grad-underline' },
+  { titleStyle: 'underline' },
 )
 
 // ══════════════════════════════════════════════════════════════
@@ -885,6 +888,465 @@ const defaultLiyupi = mk(
   { titleStyle: 'underline' },
 )
 
+/**
+ * 模板库的职业领域分组（用于按职业分类展示）。
+ * key 与 BuiltInTemplate.category 对应；label/icon 仅用于 UI 展示。
+ * 顺序即分组展示顺序。
+ */
+export interface TemplateGroup {
+  key: string
+  label: string
+  icon: string
+}
+export const TEMPLATE_GROUPS: TemplateGroup[] = [
+  { key: '互联网技术', label: '技术研发', icon: '💻' },
+  { key: '产品运营', label: '产品 · 运营 · 市场', icon: '📱' },
+  { key: '设计创意', label: '设计创意', icon: '🎨' },
+  { key: '职能支持', label: '职能支持', icon: '🧩' },
+  { key: '通用', label: '通用 · 管理 · 教育', icon: '🧭' },
+]
+
+// ══════════════════════════════════════════════════════════════
+// 19. 算法工程师（AI / 机器学习）
+// ══════════════════════════════════════════════════════════════
+const algorithm = mk(
+  { id: 'tpl_algorithm', name: '算法工程师', industry: '算法 / Algorithm', icon: '🧠', description: '机器学习、NLP、推荐与搜索', category: '互联网技术' },
+  '#4f46e5',
+  {
+    name: '江临', position: '算法工程师', phone: '138-0000-2026', email: 'lin.jiang@example.com', location: '北京市海淀区',
+    summary: '专注机器学习与推荐/搜索算法，主导过亿级用户推荐系统重构，熟悉 NLP 与大规模特征工程，以离线/在线指标双重提升证明算法价值。',
+    education: [
+      { school: '清华大学', degree: '硕士', major: '计算机科学与技术（机器学习方向）', dateRange: '2018.09 ~ 2021.06', description: '• GPA 3.8/4.0，研究方向：推荐系统\n• 顶会论文 ICASSP 一作 1 篇\n• 校 AI 竞赛战队核心' },
+    ],
+    strengths: [
+      { title: '推荐增效', content: '主导信息流推荐模型升级，人均时长提升 11%，点击率提升 7%' },
+      { title: '工程落地', content: '搭建特征平台与离线评估体系，模型迭代周期从 2 周缩短至 3 天' },
+      { title: '召回优化', content: '多路召回 + 向量召回重构，召回覆盖率提升 35%，长尾内容曝光翻倍' },
+    ],
+    skills: [
+      { name: '机器学习', content: '熟练掌握 LR / GBDT / DeepFM，深入理解 Transformer、对比学习与多任务模型' },
+      { name: 'NLP / 搜索', content: '熟练掌握文本分类、向量召回（Faiss / ANN），深入理解 Query 理解与时序建模' },
+      { name: '特征与工程', content: '熟练掌握特征工程与特征平台，深入理解 Spark / Flink 离线实时特征' },
+      { name: '框架', content: '熟练掌握 PyTorch / TensorFlow，熟悉 Ray / Triton 推理服务' },
+      { name: '数据', content: '熟练掌握 Hive / SQL，熟悉 Kafka 与离线样本拼接' },
+    ],
+    experience: [
+      { company: '字节跳动', position: '算法工程师', dateRange: '2021.07 ~ 至今', description: '• 负责信息流推荐精排，模型升级后人均时长 +11%、CTR +7%\n• 主导向量召回重构，多路召回覆盖率 +35%，长尾内容曝光翻倍\n• 搭建离线评估与特征平台，模型迭代周期从 2 周缩短至 3 天\n• 设计多目标融合（时长/互动/关注），核心指标全面正向' },
+      { company: '某 AI 实验室', position: '算法实习生', dateRange: '2020.06 ~ 2021.05', description: '• 参与对话意图识别模型训练，F1 提升 6 个百分点\n• 输出特征规范文档，被团队作为标准参考' },
+    ],
+    projects: [
+      { name: '多模态内容理解', role: '算法负责人', dateRange: '2023.02 ~ 2023.09', description: '技术栈：ResNet + BERT + 多模态融合\n• 使用图文联合表征，内容标签准确率提升至 92%\n• 支撑推荐去重与优质内容加权，完播率提升 5%\n• 模型部署至 Triton，推理 P99 < 80ms', link: '' },
+      { name: '向量召回平台', role: '核心开发', dateRange: '2022.04 ~ 2022.11', description: '技术栈：Faiss + ANN + 实时特征\n• 使用双塔模型 + 向量检索，召回候选从千级扩至百万级\n• 通过流式特征更新，新内容冷启动曝光提升 40%\n• 平台化后 5 个业务线复用', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 算法突破奖\n• CCF 推荐系统赛道 Top 3' },
+      { title: '📜 论文 / 证书', content: '• ICASSP 一作论文 1 篇\n• Kaggle 大师（Master）' },
+    ],
+  },
+  { titleStyle: 'leftbar' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 20. 运维 / DevOps 工程师
+// ══════════════════════════════════════════════════════════════
+const devops = mk(
+  { id: 'tpl_devops', name: '运维 / DevOps 工程师', industry: '运维 / DevOps', icon: '⚙️', description: '云原生、CI/CD、稳定性建设', category: '互联网技术' },
+  '#0e7490',
+  {
+    name: '崔岩', position: '高级 DevOps 工程师', phone: '138-0000-3070', email: 'yan.cui@example.com', location: '深圳市南山区',
+    summary: '擅长云原生体系建设与稳定性保障，主导过从物理机到 K8s 的平滑迁移，建立可观测性与自动化运维体系，大促零重大故障。',
+    education: [
+      { school: '华中科技大学', degree: '本科', major: '网络工程', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校 Linux 开源社区发起人\n• 网络技术竞赛一等奖' },
+    ],
+    strengths: [
+      { title: '降本增效', content: '主导容器化与混部，服务器成本下降 32%，资源利用率提升至 45%' },
+      { title: '稳定性', content: '建设全链路可观测，故障定位时效从小时级降至 5 分钟' },
+      { title: '自动化', content: '落地 GitOps 流水线，发布效率提升 4 倍，变更失败率下降 60%' },
+    ],
+    skills: [
+      { name: '云原生', content: '熟练掌握 K8s / Docker，深入理解 Service Mesh（Istio）、Operator 与 Helm' },
+      { name: 'CI/CD', content: '熟练掌握 GitLab CI / Argo CD（GitOps），深入理解 Jenkins Pipeline 与制品管理' },
+      { name: '可观测', content: '熟练掌握 Prometheus / Grafana / Loki，深入理解 OpenTelemetry 与告警治理' },
+      { name: 'IaC', content: '熟练掌握 Terraform / Ansible，深入理解多云编排与基础设施即代码' },
+      { name: '中间件', content: '熟悉 Nginx / Redis / Kafka 运维与高可用部署' },
+    ],
+    experience: [
+      { company: '腾讯', position: '高级 DevOps 工程师', dateRange: '2019.07 ~ 至今', description: '• 主导物理机到 K8s 平滑迁移，服务器成本下降 32%，资源利用率升至 45%\n• 建设全链路可观测体系，故障定位时效从小时级降至 5 分钟\n• 落地 GitOps 流水线，发布效率提升 4 倍，变更失败率下降 60%\n• 大促稳定性保障，连续 3 年零重大故障' },
+      { company: '某 SaaS 公司', position: '运维工程师', dateRange: '2018.07 ~ 2019.06', description: '• 负责生产环境监控告警，告警准确率提升至 90%\n• 编写自动化脚本 200+，重复运维工作量减少 50%' },
+    ],
+    projects: [
+      { name: '多云容器平台', role: '技术负责人', dateRange: '2022.03 ~ 2022.12', description: '技术栈：K8s 多集群 + Istio + Terraform\n• 使用 Terraform 统一多云基础设施，环境交付从 3 天缩短至 2 小时\n• 通过 HPA + 混部，资源成本再降 18%\n• 沉淀运维规范，被 10+ 团队采纳', link: '' },
+      { name: '智能告警治理', role: '核心开发', dateRange: '2021.05 ~ 2021.11', description: '技术栈：Prometheus + AlertManager + 降噪算法\n• 使用动态阈值与告警收敛，无效告警下降 70%\n• 建立 OnCall 轮值与 SLO 体系，MTTR 下降 40%', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 腾讯 2023 运维之星\n• 内部技术分享 8 次' },
+      { title: '📜 证书', content: '• CKA（Kubernetes 管理员认证）\n• AWS Solutions Architect' },
+    ],
+  },
+  { titleStyle: 'minimal' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 21. 游戏客户端开发
+// ══════════════════════════════════════════════════════════════
+const gameDev = mk(
+  { id: 'tpl_gamedev', name: '游戏客户端开发', industry: '游戏 / Game', icon: '🎮', description: 'Unity / Cocos、性能优化、玩法实现', category: '互联网技术' },
+  '#7c3aed',
+  {
+    name: '叶骁', position: '游戏客户端开发工程师', phone: '138-0000-4090', email: 'xiao.ye@example.com', location: '上海市徐汇区',
+    summary: '专注 Unity / Cocos 游戏客户端开发，擅长性能优化与核心玩法实现，主导过百万 DAU 手游的客户端架构升级与包体治理。',
+    education: [
+      { school: '电子科技大学', degree: '本科', major: '数字媒体技术', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.7/4.0\n• 校游戏开发社团负责人\n• 独立游戏获校级金奖' },
+    ],
+    strengths: [
+      { title: '性能优化', content: '主导客户端帧率优化，中低端机平均帧率从 32 提升至 52 FPS' },
+      { title: '包体治理', content: '资源分级 + AssetBundle 重构，安装包体积下降 38%' },
+      { title: '玩法落地', content: '独立实现战斗系统核心模块，支撑 3 个版本活动准时上线' },
+    ],
+    skills: [
+      { name: '引擎', content: '熟练掌握 Unity（C#）/ Cocos Creator（TS），深入理解 ECS、热更新与 Lua 框架' },
+      { name: '性能', content: '熟练掌握 DrawCall / 内存 / GC 优化，深入理解 UWA 性能分析与 GPU Profiler' },
+      { name: '框架', content: '熟练掌握 MVVM / 状态机 / 对象池，深入理解 Addressables 资源管理' },
+      { name: '工具', content: '熟练使用 Git / Jenkins，了解 Shader 与特效调试' },
+      { name: '协作', content: '熟悉与策划 / 美术协作，掌握关卡配置与数值表对接' },
+    ],
+    experience: [
+      { company: '米哈游', position: '游戏客户端工程师', dateRange: '2020.07 ~ 至今', description: '• 负责核心战斗系统，独立实现技能 / buff / 碰撞模块，支撑 3 个版本活动准时上线\n• 主导中低端机性能优化，平均帧率从 32 提升至 52 FPS，崩溃率下降 45%\n• 资源分级 + AssetBundle 重构，安装包体积下降 38%\n• 搭建客户端日志与灰度机制，线上问题定位效率提升 3 倍' },
+      { company: '某休闲游戏公司', position: '客户端开发', dateRange: '2019.07 ~ 2020.06', description: '• 负责休闲玩法开发，周活提升 20%\n• 接入广告 SDK 与埋点，变现数据可量化' },
+    ],
+    projects: [
+      { name: '开放世界渲染优化', role: '客户端负责人', dateRange: '2023.01 ~ 2023.08', description: '技术栈：Unity URP + 分块加载 + LOD\n• 使用分块流式加载，大世界场景内存峰值下降 40%\n• 通过 GPU Instancing，同屏单位数提升 3 倍\n• 帧率稳定性显著改善，商店评分提升 0.3', link: '' },
+      { name: '热更新框架', role: '核心开发', dateRange: '2022.02 ~ 2022.08', description: '技术栈：HybridCLR + 资源差分\n• 使用差分热更，补丁体积下降 70%，更新成功率 99%\n• 支撑运营活动周更，无需发版', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 客户端技术奖\n• Global Game Jam 最佳创意' },
+      { title: '🌐 其他', content: '• 独立游戏上线 TapTap，下载 10w+' },
+    ],
+  },
+  { titleStyle: 'grad-pill' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 22. 嵌入式 / 硬件开发工程师
+// ══════════════════════════════════════════════════════════════
+const embedded = mk(
+  { id: 'tpl_embedded', name: '嵌入式 / 硬件开发', industry: '嵌入式 / Embedded', icon: '🔌', description: 'MCU、RTOS、驱动与物联网', category: '互联网技术' },
+  '#334155',
+  {
+    name: '邵宇', position: '嵌入式软件工程师', phone: '138-0000-5080', email: 'yu.shao@example.com', location: '苏州市工业园区',
+    summary: '熟悉 MCU/RTOS 与 Linux 驱动开发，主导过物联网终端从选型到量产的全流程，注重功耗、稳定性与量产良率。',
+    education: [
+      { school: '东南大学', degree: '本科', major: '电子信息工程', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.6/4.0\n• 电子设计竞赛全国一等奖\n• 校机器人队硬件负责人' },
+    ],
+    strengths: [
+      { title: '功耗优化', content: '主导低功耗设计，待机电流从 1.2mA 降至 80μA，续航提升 10 倍' },
+      { title: '量产交付', content: '负责终端从研发到量产，良率从 92% 提升至 99.2%' },
+      { title: '稳定性', content: '设计看门狗 + 断网自愈机制，设备年离线率下降至 0.5%' },
+    ],
+    skills: [
+      { name: 'MCU', content: '熟练掌握 STM32 / ESP32，深入理解 FreeRTOS、低功耗与中断管理' },
+      { name: 'Linux', content: '熟练掌握 Linux 驱动与设备树，深入理解字符/块设备与内核模块' },
+      { name: '通信', content: '熟练掌握 BLE / Wi-Fi / LoRa / MQTT，深入理解 OTA 与通信协议栈' },
+      { name: '工具', content: '熟练使用示波器 / 逻辑分析仪、J-Link、Keil / VSCode' },
+      { name: '软硬协同', content: '熟悉原理图审阅与 PCB 协作，掌握 C / C++ / Python 测试脚本' },
+    ],
+    experience: [
+      { company: '大疆', position: '嵌入式软件工程师', dateRange: '2018.07 ~ 至今', description: '• 负责飞控外设驱动，主导低功耗设计使待机电流从 1.2mA 降至 80μA\n• 设计看门狗 + 断网自愈，设备年离线率降至 0.5%\n• 负责终端量产导入，良率从 92% 提升至 99.2%\n• 编写自动化产测脚本，单台测试工时下降 60%' },
+      { company: '某 IoT 公司', position: '嵌入式开发', dateRange: '2017.07 ~ 2018.06', description: '• 负责传感器采集固件，采样精度提升 15%\n• 实现 OTA 差分升级，升级失败率 <0.1%' },
+    ],
+    projects: [
+      { name: '低功耗物联网终端', role: '主开发', dateRange: '2022.03 ~ 2022.10', description: '技术栈：ESP32 + FreeRTOS + LoRa\n• 使用 Tickless 低功耗 + 事件唤醒，续航提升 10 倍\n• 通过断点续传 OTA，远程升级成功率 99.5%\n• 量产 5 万台，客户返修率 <1%', link: '' },
+      { name: '电机控制算法', role: '核心开发', dateRange: '2021.04 ~ 2021.11', description: '技术栈：STM32 + FOC 算法\n• 使用无感 FOC 实现静音调速，噪声下降 12dB\n• 通过自整定 PID，启动成功率提升至 99.9%', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 全国电子设计竞赛一等奖\n• 公司 2023 硬件协同奖' },
+      { title: '🌐 其他', content: '• 开源硬件项目 Star 600+' },
+    ],
+  },
+  { titleStyle: 'thin-underline' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 23. 市场营销 / 品牌经理
+// ══════════════════════════════════════════════════════════════
+const marketing = mk(
+  { id: 'tpl_marketing', name: '市场营销 / 品牌经理', industry: '市场 / Marketing', icon: '📣', description: '品牌策略、整合营销、增长', category: '产品运营' },
+  '#db2777',
+  {
+    name: '唐悦', position: '市场营销 / 品牌经理', phone: '138-0000-6070', email: 'yue.tang@example.com', location: '上海市静安区',
+    summary: '擅长品牌定位与整合营销，操盘过亿级曝光 campaign 与新品上市，以数据驱动渠道投放与 ROI 优化，兼具创意与生意思维。',
+    education: [
+      { school: '复旦大学', degree: '本科', major: '市场营销', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.7/4.0\n• 全国大学生营销策划大赛冠军\n• 校品牌社团创始人' },
+    ],
+    strengths: [
+      { title: '品牌增长', content: '主导品牌升级，半年内品牌搜索指数提升 120%，溢价能力提升' },
+      { title: 'Campaign 破圈', content: '操盘整合营销 campaign，总曝光 3 亿+，获客成本下降 28%' },
+      { title: '渠道 ROI', content: '搭建渠道投放模型，营销 ROI 从 1:3 提升至 1:5.2' },
+    ],
+    skills: [
+      { name: '品牌', content: '熟练掌握品牌定位与视觉体系，深入理解 Brand Pyramid 与品牌资产评估' },
+      { name: '整合营销', content: '熟练掌握 campaign 策划与 KOL 矩阵，深入理解内容种草与事件营销' },
+      { name: '增长', content: '熟练掌握渠道投放与转化漏斗，深入理解 ROI / CAC / LTV 优化' },
+      { name: '数据', content: '熟练掌握 GA / 神策 / 巨量引擎看板，深入理解 A/B 与归因分析' },
+      { name: '协作', content: '熟练掌握与产品 / 设计 / 销售协同，熟悉 PR 与媒介采购' },
+    ],
+    experience: [
+      { company: '欧莱雅', position: '品牌经理', dateRange: '2019.07 ~ 至今', description: '• 负责核心产品线品牌，半年品牌搜索指数 +120%，溢价提升\n• 操盘整合营销 campaign，总曝光 3 亿+，获客成本下降 28%\n• 搭建渠道投放模型，营销 ROI 从 1:3 提升至 1:5.2\n• 联动电商大促，品类 GMV 同比 +35%' },
+      { company: '某新消费品牌', position: '市场专员', dateRange: '2018.07 ~ 2019.06', description: '• 负责社媒内容，账号涨粉 50 万+\n• 策划节日活动，互动率提升 3 倍' },
+    ],
+    projects: [
+      { name: '新品上市整合营销', role: '项目负责人', dateRange: '2023.03 ~ 2023.07', description: '技术栈：KOL 矩阵 + 站内外联动 + 效果归因\n• 使用分层种草 + 搜索承接，新品首月销量超预期 60%\n• 通过归因模型优化预算，浪费率下降 22%\n• 沉淀上市 SOP，复用至 3 条产品线', link: '' },
+      { name: '品牌年轻化项目', role: '主操盘', dateRange: '2022.05 ~ 2022.11', description: '技术栈：联名 IP + 内容共创 + 线下快闪\n• 使用跨界联名触达 Z 世代，新客占比提升至 55%\n• 社交媒体话题量 8000 万+，品牌好感度提升 18 分', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 年度市场奖\n• 金投赏优秀奖' },
+      { title: '🌐 其他', content: '• 英语可作为工作语言' },
+    ],
+  },
+  { titleStyle: 'grad-pill' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 24. 项目管理（PMO / 技术项目）
+// ══════════════════════════════════════════════════════════════
+const projectMgr = mk(
+  { id: 'tpl_pmm', name: '项目管理（PMO）', industry: '项目 / Project', icon: '🗂️', description: '跨团队协同、交付节奏、风险管控', category: '产品运营' },
+  '#0891b2',
+  {
+    name: '韦晴', position: '技术项目经理 / PMO', phone: '138-0000-7080', email: 'qing.wei@example.com', location: '杭州市滨江区',
+    summary: '擅长跨团队研发项目交付与流程治理，主导过敏捷转型与多项目组合管理，以节奏把控与风险前置保障项目准时交付。',
+    education: [
+      { school: '浙江大学', degree: '本科', major: '信息管理与信息系统', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.6/4.0\n• 校项目管理协会会长\n• 案例大赛一等奖' },
+    ],
+    strengths: [
+      { title: '准时交付', content: '管理 12 条研发线，项目准时交付率从 78% 提升至 95%' },
+      { title: '流程提效', content: '主导敏捷转型，需求平均交付周期缩短 30%' },
+      { title: '风险管控', content: '建立风险看板，重大风险前置发现率提升至 90%' },
+    ],
+    skills: [
+      { name: '方法论', content: '熟练掌握敏捷 / Scrum / Kanban，深入理解 PMP 与关键路径法（CPM）' },
+      { name: '协同', content: '熟练掌握跨团队项目管理，深入理解干系人管理与冲突协调' },
+      { name: '工具', content: '熟练掌握 Jira / Confluence / Teambition，深入理解甘特图与燃尽图' },
+      { name: '度量', content: '熟练掌握研发效能度量，深入理解 DORA 指标与交付质量' },
+      { name: '软技能', content: '熟练主持复盘与跨部门会议，具备向上汇报能力' },
+    ],
+    experience: [
+      { company: '蚂蚁集团', position: '技术项目经理', dateRange: '2018.07 ~ 至今', description: '• 管理 12 条研发线，项目准时交付率从 78% 提升至 95%\n• 主导敏捷转型，需求平均交付周期缩短 30%\n• 建立风险看板与周度健康度机制，重大风险前置发现率 90%\n• 推动效能度量体系，团队吞吐提升 25%' },
+      { company: '某互联网公司', position: '项目协调', dateRange: '2017.07 ~ 2018.06', description: '• 负责版本排期与跨团队对齐，延期率下降 40%\n• 搭建项目文档库，信息同步效率提升' },
+    ],
+    projects: [
+      { name: '研发效能平台建设', role: '项目负责人', dateRange: '2022.02 ~ 2022.10', description: '技术栈：Jira + 效能度量 + 自动化看板\n• 使用统一交付流程，跨团队对齐成本下降 35%\n• 通过自动化流水线与门禁，发布失败率下降 50%\n• 沉淀效能基线，支撑 20+ 团队', link: '' },
+      { name: '大型项目集交付', role: 'PMO 负责人', dateRange: '2021.03 ~ 2021.12', description: '技术栈：组合管理 + 节奏治理 + 风险看板\n• 统筹 8 个项目并行，按期上线率 100%\n• 通过资源动态调度，关键路径缩短 20%', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 优秀 PMO\n• 年度协作之星' },
+      { title: '📜 证书', content: '• PMP 认证\n• CSPO（Scrum 产品负责人）' },
+    ],
+  },
+  { titleStyle: 'centerline' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 25. 用户研究（UXR）
+// ══════════════════════════════════════════════════════════════
+const uxr = mk(
+  { id: 'tpl_uxr', name: '用户研究（UXR）', industry: '用研 / Research', icon: '🔍', description: '定性定量研究、洞察驱动设计', category: '产品运营' },
+  '#0d9488',
+  {
+    name: '范晓', position: '用户研究员（UXR）', phone: '138-0000-8090', email: 'xiao.fan@example.com', location: '北京市朝阳区',
+    summary: '擅长定性与定量结合的用户研究，将洞察转化为产品决策，主导过核心功能的前置研究与体验度量，提升关键转化率。',
+    education: [
+      { school: '北京师范大学', degree: '硕士', major: '应用心理学（人因方向）', dateRange: '2017.09 ~ 2020.06', description: '• GPA 3.8/4.0\n• 校 UX 实验室助理\n• 用户体验大赛金奖' },
+    ],
+    strengths: [
+      { title: '洞察转化', content: '主导核心功能前置研究，上线后关键转化率提升 14%' },
+      { title: '体验度量', content: '搭建体验度量体系，问题定位效率提升 40%' },
+      { title: '方法体系', content: '沉淀 12 套研究模板，新人上手周期缩短一半' },
+    ],
+    skills: [
+      { name: '定性', content: '熟练掌握深度访谈 / 可用性测试 / 焦点小组，深入理解田野调查与情境访谈' },
+      { name: '定量', content: '熟练掌握问卷设计与统计分析（SPSS / R），深入理解 A/B 与留存建模' },
+      { name: '工具', content: '熟练掌握 Figma 走查、UserTesting、问卷星与热力图工具' },
+      { name: '协作', content: '熟练掌握与产品 / 设计 / 研发协同，深入理解 Jobs-to-be-Done' },
+      { name: '输出', content: '熟练撰写研究报告与 persona，善于向上汇报' },
+    ],
+    experience: [
+      { company: '美团', position: '高级用户研究员', dateRange: '2020.07 ~ 至今', description: '• 负责核心业务用户研究，主导前置研究使关键转化率 +14%\n• 搭建体验度量体系（NPS / TASK SUCCESS），问题定位效率 +40%\n• 输出 30+ 份研究报告，直接驱动 5 项功能改版\n• 沉淀 12 套研究模板，团队复用率 80%' },
+      { company: '某出行平台', position: '用户研究员', dateRange: '2019.07 ~ 2020.06', description: '• 负责司机端体验研究，完单率提升 8%\n• 建立用户分层画像，精准度提升' },
+    ],
+    projects: [
+      { name: '新功能概念验证', role: '研究负责人', dateRange: '2023.02 ~ 2023.06', description: '技术栈：原型测试 + 联合分析 + 留存建模\n• 使用概念测试 + 定价联合分析，避免一次失败上线，节省 200 万+\n• 通过任务成功率指标验证，方案通过率 100%\n• 输出决策报告，被管理层采纳', link: '' },
+      { name: '体验度量平台', role: '核心建设', dateRange: '2022.04 ~ 2022.10', description: '技术栈：埋点 + 问卷 + 看板\n• 使用统一体验指标，跨部门口径一致\n• 通过预警机制，体验问题发现提前 2 周', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 研究价值奖\n• 行业 UX 大会分享' },
+      { title: '📜 证书', content: '• NN/g 用户研究认证\n• 可用性分析师（CUA）' },
+    ],
+  },
+  { titleStyle: 'dots' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 26. 商业分析（BA）
+// ══════════════════════════════════════════════════════════════
+const bizAnalyst = mk(
+  { id: 'tpl_ba', name: '商业分析（BA）', industry: '商业分析 / BA', icon: '📈', description: '经营分析、建模、决策支持', category: '产品运营' },
+  '#2563eb',
+  {
+    name: '倪川', position: '商业分析师', phone: '138-0000-9100', email: 'chuan.ni@example.com', location: '成都市高新区',
+    summary: '擅长经营分析与商业建模，将业务问题转化为数据方案，输出可落地的增长策略与投资决策支持，驱动营收提升。',
+    education: [
+      { school: '上海财经大学', degree: '本科', major: '商业分析', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.7/4.0\n• 全国商业案例大赛一等奖\n• 校数据分析俱乐部负责人' },
+    ],
+    strengths: [
+      { title: '营收提升', content: '输出 20+ 经营分析，推动策略落地，直接增收超 1500 万' },
+      { title: '建模能力', content: '搭建定价与需求预测模型，预测误差降至 8% 以内' },
+      { title: '决策支持', content: '建立经营看板，管理层决策周期缩短 40%' },
+    ],
+    skills: [
+      { name: '分析', content: '熟练掌握指标体系与归因分析，深入理解单元经济（UE）与 LTV/CAC' },
+      { name: '建模', content: '熟练掌握回归 / 时间序列 / 优化模型，深入理解 Python（Pandas / Scikit）' },
+      { name: '数据', content: '熟练掌握 SQL 与 Hive，深入理解数据治理与口径管理' },
+      { name: '可视化', content: '熟练掌握 Tableau / Power BI，深入理解经营故事线' },
+      { name: '协作', content: '熟练对接业务 / 财务 / 战略，输出决策建议' },
+    ],
+    experience: [
+      { company: '滴滴', position: '商业分析师', dateRange: '2020.07 ~ 至今', description: '• 负责区域经营分析，输出 20+ 专题，推动增收超 1500 万\n• 搭建定价与需求预测模型，预测误差降至 8% 以内\n• 建立经营看板，管理层决策周期缩短 40%\n• 主导补贴效率优化，ROI 提升 25%' },
+      { company: '某零售集团', position: '分析专员', dateRange: '2019.07 ~ 2020.06', description: '• 负责门店效能分析，低效门店识别率提升\n• 搭建周报自动化，人工工时下降 50%' },
+    ],
+    projects: [
+      { name: '动态定价系统', role: '分析负责人', dateRange: '2023.01 ~ 2023.07', description: '技术栈：需求弹性 + 优化模型 + A/B\n• 使用弹性定价，高峰期收益提升 12%\n• 通过 A/B 验证，用户负面影响可控\n• 沉淀定价框架，复用至 3 个城市', link: '' },
+      { name: '经营预警平台', role: '核心建设', dateRange: '2022.03 ~ 2022.09', description: '技术栈：指标字典 + 预警规则 + 看板\n• 使用异常检测，经营风险提前 1 周预警\n• 跨部门口径统一，争议下降 60%', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 商业洞察奖\n• 案例大赛全国一等奖' },
+      { title: '📜 证书', content: '• CDMP 数据管理认证\n• Tableau 官方认证' },
+    ],
+  },
+  { titleStyle: 'leftbar' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 27. 行政 / 总经理助理
+// ══════════════════════════════════════════════════════════════
+const admin = mk(
+  { id: 'tpl_admin', name: '行政 / 总助', industry: '行政 / Admin', icon: '🗃️', description: '办公运营、会务、高管支持', category: '职能支持' },
+  '#64748b',
+  {
+    name: '邱宁', position: '行政主管 / 总经理助理', phone: '138-0000-1110', email: 'ning.qiu@example.com', location: '南京市建邺区',
+    summary: '熟悉行政运营与高管事务支持，擅长会议组织、流程优化与跨部门协调，主导过办公室数字化与成本管控，效率与体验兼顾。',
+    education: [
+      { school: '南京大学', degree: '本科', major: '行政管理', dateRange: '2015.09 ~ 2019.06', description: '• GPA 3.6/4.0\n• 校学生会办公室主任\n• 公文写作竞赛一等奖' },
+    ],
+    strengths: [
+      { title: '成本管控', content: '主导办公成本优化，年度行政费用下降 18%' },
+      { title: '效率提升', content: '推行线上审批与资产管理，事务处理效率提升 40%' },
+      { title: '高管支持', content: '支持 CEO 日程与差旅，重要会议零失误 200+ 场' },
+    ],
+    skills: [
+      { name: '行政运营', content: '熟练掌握办公空间与资产、会务与差旅管理，深入理解 ISO 行政体系' },
+      { name: '高管支持', content: '熟练掌握日程 / 行程 / 纪要管理，深入理解商务接待与保密意识' },
+      { name: '流程', content: '熟练掌握流程梳理与 OA 审批，深入理解跨部门协调' },
+      { name: '工具', content: '熟练使用 Word / PPT / Excel、飞书 / 钉钉与 Visio' },
+      { name: '软技能', content: '公文写作熟练，具备较强沟通与抗压能力' },
+    ],
+    experience: [
+      { company: '某科技公司', position: '总经理助理', dateRange: '2019.07 ~ 至今', description: '• 支持 CEO 日程与差旅，重要会议零失误 200+ 场\n• 主导办公成本优化，年度行政费用下降 18%\n• 推行线上审批与资产管理，事务处理效率提升 40%\n• 统筹公司级活动 30+ 场，满意度 95%+' },
+      { company: '某集团', position: '行政专员', dateRange: '2018.07 ~ 2019.06', description: '• 负责前台与资产，资产盘亏率降至 1% 以内\n• 优化快递与采购流程，费用下降 12%' },
+    ],
+    projects: [
+      { name: '办公室数字化', role: '项目负责人', dateRange: '2022.04 ~ 2022.10', description: '技术栈：OA 审批 + 资产系统 + 电子签章\n• 使用线上审批，流程平均耗时下降 50%\n• 通过资产全生命周期管理，盘亏率降至 0.5%\n• 沉淀行政 SOP，新人上手周期减半', link: '' },
+      { name: '大型年会筹备', role: '总统筹', dateRange: '2021.11 ~ 2022.01', description: '技术栈：供应商管理 + 流程表 + 预算管控\n• 统筹 800 人年会，预算执行偏差 <3%\n• 通过分级预案，现场零事故', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 优秀员工\n• 行政技能大赛一等奖' },
+      { title: '📜 证书', content: '• 高级秘书资格证\n• 普通话一级乙等' },
+    ],
+  },
+  { titleStyle: 'pill' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 28. 法务专员
+// ══════════════════════════════════════════════════════════════
+const legal = mk(
+  { id: 'tpl_legal', name: '法务专员', industry: '法务 / Legal', icon: '⚖️', description: '合同、合规、风险防范', category: '职能支持' },
+  '#1e3a8a',
+  {
+    name: '宋律', position: '法务专员 / 合规', phone: '138-0000-2120', email: 'lv.song@example.com', location: '北京市西城区',
+    summary: '熟悉企业合同审核、合规与知识产权保护，主导过标准化合同体系与数据合规建设，在风险防范与业务效率间取得平衡。',
+    education: [
+      { school: '中国政法大学', degree: '本科', major: '法学', dateRange: '2014.09 ~ 2018.06', description: '• GPA 3.7/4.0\n• 模拟法庭冠军\n• 校法律援助中心成员' },
+    ],
+    strengths: [
+      { title: '风险防范', content: '建立合同标准库，合同纠纷率下降 60%' },
+      { title: '合规建设', content: '主导数据合规项目，通过监管检查零处罚' },
+      { title: '效率平衡', content: '搭建合同分级审批，审核时效从 3 天缩短至 4 小时' },
+    ],
+    skills: [
+      { name: '合同', content: '熟练掌握各类商务合同起草与审核，深入理解条款谈判与风险识别' },
+      { name: '合规', content: '熟练掌握数据合规（PIPL）与行业监管，深入理解反垄断与广告法' },
+      { name: '知识产权', content: '熟练掌握商标 / 著作权 / 专利布局，深入理解侵权应对' },
+      { name: '纠纷', content: '熟悉诉讼 / 仲裁流程，具备外部律师管理经验' },
+      { name: '工具', content: '熟练使用合同管理系统、法律数据库与 Office' },
+    ],
+    experience: [
+      { company: '某互联网公司', position: '法务专员', dateRange: '2018.07 ~ 至今', description: '• 负责日均 30+ 合同审核，建立标准库后纠纷率下降 60%\n• 主导数据合规项目，通过监管检查零处罚\n• 搭建合同分级审批，审核时效从 3 天缩短至 4 小时\n• 处理侵权与投诉 100+ 起，维权成功率 85%' },
+      { company: '某律所', position: '律师助理', dateRange: '2017.07 ~ 2018.06', description: '• 协助处理民商事案件，起草文书 200+ 份\n• 参与尽调项目，支持并购交易' },
+    ],
+    projects: [
+      { name: '数据合规体系', role: '核心成员', dateRange: '2022.03 ~ 2022.10', description: '技术栈：PIPL 映射 + 隐私政策 + 流程管控\n• 使用数据资产盘点与合规映射，覆盖 100% 业务线\n• 通过 DPIA 评估，高风险项整改率 100%\n• 支撑产品合规上线，无监管处罚', link: '' },
+      { name: '合同数字化', role: '项目负责人', dateRange: '2021.05 ~ 2021.11', description: '技术栈：CLM 系统 + 模板引擎 + 风险标签\n• 使用模板引擎，标准合同自助生成率 70%\n• 通过风险标签，重点条款审核聚焦，效率提升 3 倍', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 风控贡献奖\n• 优秀合规个人' },
+      { title: '📜 证书', content: '• 法律职业资格证（A 证）\n• 企业合规师（高级）' },
+    ],
+  },
+  { titleStyle: 'centerline' },
+)
+
+// ══════════════════════════════════════════════════════════════
+// 29. 客户成功 / 客服
+// ══════════════════════════════════════════════════════════════
+const customerSuccess = mk(
+  { id: 'tpl_csm', name: '客户成功 / 客服', industry: '客服 / CSM', icon: '💬', description: '客户维护、续费、满意度', category: '职能支持' },
+  '#059669',
+  {
+    name: '尤佳', position: '客户成功经理（CSM）', phone: '138-0000-3130', email: 'jia.you@example.com', location: '武汉市洪山区',
+    summary: '擅长 B 端客户生命周期经营与续费增长，主导过客户健康度体系搭建，以主动服务降低流失、提升净收入留存。',
+    education: [
+      { school: '中南财经政法大学', degree: '本科', major: '工商管理', dateRange: '2016.09 ~ 2020.06', description: '• GPA 3.6/4.0\n• 校客服大赛冠军\n• 模拟商会最佳谈判' },
+    ],
+    strengths: [
+      { title: '续费增长', content: '负责 80 家 KA，年续约率 92%，NRR 达 118%' },
+      { title: '流失防控', content: '搭建健康度体系，流失预警准确率 85%，挽留成功 60%' },
+      { title: '满意度', content: '推动服务标准化，CSAT 从 82% 提升至 94%' },
+    ],
+    skills: [
+      { name: '客户经营', content: '熟练掌握客户生命周期管理与续费，深入理解 NRR / GRR 与健康度' },
+      { name: '服务', content: '熟练掌握工单与服务流程，深入理解 SLA 与投诉处理' },
+      { name: '增长', content: '熟练掌握增购与转介绍，深入理解客户分层运营' },
+      { name: '工具', content: '熟练使用 CRM（Salesforce / 纷享销客）、工单系统与数据看板' },
+      { name: '协作', content: '熟练对接产品 / 销售，具备培训与宣讲能力' },
+    ],
+    experience: [
+      { company: '某 SaaS 公司', position: '客户成功经理', dateRange: '2020.07 ~ 至今', description: '• 负责 80 家 KA，年续约率 92%，NRR 达 118%\n• 搭建健康度体系，流失预警准确率 85%，挽留成功 60%\n• 推动服务标准化，CSAT 从 82% 提升至 94%\n• 主导增购打法，老客户增购贡献营收占比 35%' },
+      { company: '某电商', position: '客服主管', dateRange: '2019.07 ~ 2020.06', description: '• 负责团队 15 人，首次响应时效提升 40%\n• 优化话术库，一次解决率提升至 88%' },
+    ],
+    projects: [
+      { name: '客户健康度体系', role: '项目负责人', dateRange: '2022.04 ~ 2022.10', description: '技术栈：行为数据 + 评分模型 + 主动触达\n• 使用多维健康分，高风险客户提前 30 天预警\n• 通过主动服务，挽留成功 60%，减少流失 300 万+\n• 模型复用于全员 CSM', link: '' },
+      { name: '新手激活计划', role: '核心运营', dateRange: '2021.03 ~ 2021.09', description: '技术栈： onboarding 旅程 + 里程碑 + 自动化\n• 使用分阶段激活，新客 30 天活跃率提升 22%\n• 通过成功案例库，客户自助解决率提升', link: '' },
+    ],
+    custom: [
+      { title: '🏆 荣誉奖项', content: '• 公司 2023 客户成功之星\n• 续费王' },
+      { title: '🌐 其他', content: '• 英语 CET-6，可服务海外客户' },
+    ],
+  },
+  { titleStyle: 'pill' },
+)
+
+// 所有模板变量声明完成后统一定义，避免前向引用（used before declaration）
 export const INDUSTY_TEMPLATES: BuiltInTemplate[] = [
   defaultLiyupi,
   backend,
@@ -900,9 +1362,20 @@ export const INDUSTY_TEMPLATES: BuiltInTemplate[] = [
   pm,
   dataAnalyst,
   qa,
+  algorithm,
+  devops,
+  gameDev,
+  embedded,
   operations,
+  marketing,
+  projectMgr,
+  uxr,
+  bizAnalyst,
   finance,
   hr,
+  admin,
+  legal,
+  customerSuccess,
   director,
   teacher,
 ]
