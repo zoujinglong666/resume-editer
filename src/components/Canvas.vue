@@ -30,19 +30,6 @@
       </div>
     </div>
 
-    <!-- Dev/Test Toggle (remove after Phase 1) -->
-    <div class="no-print flex items-center" style="margin-bottom: var(--tight-gap); gap: var(--tight-gap);" >
-      <label class="text-sm">
-        <input type="checkbox" v-model="store.useNewModel" @change="onModelToggle" />
-        使用新模型 (useNewModel)
-      </label>
-      <Button
-        v-if="!store.docRef"
-        class="ui-btn ui-btn--primary ui-btn--sm"
-        @click="store.migrateToNewModel()"
-      >迁移到新模型</Button>
-    </div>
-
     <div ref="canvasEl" class="a4-canvas relative" id="resume-canvas">
       <!-- Page Break Lines -->
       <div
