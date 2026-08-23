@@ -12,6 +12,9 @@ export interface AiConfig {
   model: string
   temperature?: number
   maxTokens?: number
+  // DeepSeek-V4 深度思考（文档：https://api-docs.deepseek.com/zh-cn/）
+  enableThinking?: boolean
+  reasoningEffort?: 'low' | 'medium' | 'high'
 }
 
 export interface AiMessage {
@@ -32,9 +35,12 @@ export interface AiResponse {
 const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
   deepseek: {
     baseUrl: 'https://api.deepseek.com',
+    // 文档：https://api-docs.deepseek.com/zh-cn/ —— deepseek-v4-flash 即最新 DeepSeek-V4-Flash-0731
     model: 'deepseek-v4-flash',
     temperature: 0.7,
-    maxTokens: 2000,
+    maxTokens: 4096,
+    enableThinking: true,
+    reasoningEffort: 'high',
   },
   openai: {
     baseUrl: 'https://api.openai.com/v1',
@@ -64,10 +70,6 @@ const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
 
 // Load/save AI config from localStorage
 const AI_CONFIG_KEY = 'resume-editor-ai-config'
-
-// 内置兜底 Key（仅前端直连场景使用，用户未手填时生效）
-// 警告：前端源码中的 Key 任何用户均可通过浏览器开发者工具查看，存在泄露风险。
-const BUILTIN_SENSENOVA_KEY = 'sk-npdjDaARj69XmpZQ214tCgbqoatOVRjH'
 
 // SenseNova 同源代理前缀（绕过浏览器 CORS preflight）。
 // 默认 dev 下走 Vite 代理 /api/sensenova；生产可设 VITE_SENSENOVA_PROXY 指向同源网关。
@@ -105,20 +107,21 @@ export function saveAiConfig(config: AiConfig): void {
 export function getDefaultAiConfig(provider: AiConfig['provider']): AiConfig {
   return {
     provider,
-    apiKey: provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '',
+    apiKey: '',
     ...PROVIDER_DEFAULTS[provider],
   } as AiConfig
 }
 
 /**
- * 解析实际生效的 API Key：用户手填优先，SenseNova 未手填时回退内置免费 Key。
+ * 解析实际生效的 API Key：直接取用户填写的 Key。
+ * 项目不内置任何 Key，必须由用户自行申请并填写。
  * 供 UI 校验与请求发送统一复用，避免两处逻辑不一致。
  */
 export function resolveApiKey(config: AiConfig): string {
-  return config.apiKey || (config.provider === 'sensenova' ? BUILTIN_SENSENOVA_KEY : '')
+  return config.apiKey
 }
 
-/** 是否存在可生效的 Key（用户手填或 SenseNova 内置兜底） */
+/** 是否存在可生效的 Key（即用户已填写） */
 export function hasEffectiveKey(config: AiConfig | null | undefined): boolean {
   return !!config && !!resolveApiKey(config)
 }
@@ -131,7 +134,7 @@ export async function chatCompletion(
   signal?: AbortSignal,
   onChunk?: (delta: string) => void,
 ): Promise<AiResponse> {
-  // 空 Key 兜底：SenseNova 用内置 key，避免用户未手填时直接报错
+  // 空 Key 校验：用户未填写时提示先配置
   const effectiveKey = resolveApiKey(config)
   if (!effectiveKey) {
     throw new Error('请先配置 AI API Key')
@@ -143,6 +146,28 @@ export async function chatCompletion(
 
   // Default: OpenAI-compatible API (works with OpenAI, custom endpoints, etc.)
   return openaiCompletion(config, messages, signal, onChunk)
+}
+
+// 构造 OpenAI 兼容请求体；DeepSeek 额外支持深度思考参数（官方文档）
+function buildOpenAiBody(
+  config: AiConfig,
+  messages: AiMessage[],
+  stream: boolean,
+): string {
+  const body: Record<string, unknown> = {
+    model: config.model,
+    messages,
+    temperature: config.temperature ?? 0.7,
+    max_tokens: config.maxTokens ?? 2000,
+    stream,
+  }
+
+  if (config.provider === 'deepseek' && config.enableThinking) {
+    body.thinking = { type: 'enabled' }
+    body.reasoning_effort = config.reasoningEffort ?? 'high'
+  }
+
+  return JSON.stringify(body)
 }
 
 async function openaiCompletion(
@@ -161,13 +186,7 @@ async function openaiCompletion(
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${apiKey}`,
     },
-    body: JSON.stringify({
-      model: config.model,
-      messages,
-      temperature: config.temperature ?? 0.7,
-      max_tokens: config.maxTokens ?? 2000,
-      stream: !!onChunk,
-    }),
+    body: buildOpenAiBody(config, messages, !!onChunk),
     signal,
   })
 

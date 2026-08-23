@@ -41,9 +41,11 @@
       </Button>
     </div>
 
-    <!-- Right: spacer -->
-    <div class="w-32 text-right text-xs text-[var(--text-muted)]">
-      <span v-if="store.lastSaved">自动保存 {{ formatTime(store.lastSaved) }}</span>
+    <!-- Right: spacer + view toggles -->
+    <div class="flex items-center" style="gap: var(--normal-gap);">
+      <div class="w-32 text-right text-xs text-[var(--text-muted)]">
+        <span v-if="store.lastSaved">自动保存 {{ formatTime(store.lastSaved) }}</span>
+      </div>
     </div>
   </div>
 </template>

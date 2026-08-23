@@ -14,7 +14,11 @@
       @ai-optimize="openAiOptimize"
       @ai-parse="showAiParse = true"
       @toggle-ai-panel="rightView = rightView === 'ai' ? 'edit' : 'ai'"
+      @open-settings="showSettings = true"
     />
+
+    <!-- Settings 面板 -->
+    <SettingsDialog v-model:open="showSettings" />
 
     <!-- Main Content -->
     <div class="app-main">
@@ -78,6 +82,7 @@ import ExportCenterDialog from './components/ExportCenterDialog.vue'
 import FloatingToolbar from './components/FloatingToolbar.vue'
 import AiParseDialog from './components/AiParseDialog.vue'
 import ShortcutHelpDialog from './components/ShortcutHelpDialog.vue'
+import SettingsDialog from './components/SettingsDialog.vue'
 import ToastContainer from './components/ToastContainer.vue'
 import { useRouter } from 'vue-router'
 import { useSnapshots } from './composables/useSnapshots'
@@ -91,6 +96,7 @@ const router = useRouter()
 const showPreview = ref(false)
 const showExportCenter = ref(false)
 const showAiParse = ref(false)
+const showSettings = ref(false)
 const rightView = ref<'edit' | 'ai'>('edit')
 const showShortcuts = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)

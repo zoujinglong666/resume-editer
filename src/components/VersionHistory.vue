@@ -11,18 +11,6 @@
       </Button>
     </div>
 
-    <!-- Auto-snapshot toggle -->
-    <div class="version-auto-row">
-      <span class="version-auto-label">
-        自动保存快照
-        <span class="version-auto-hint">编辑后自动存档，关闭页面也不丢</span>
-      </span>
-      <Switch
-        :model-value="autoSnapshot"
-        @update:model-value="(v: boolean) => setAuto(v)"
-      />
-    </div>
-
     <!-- Auto-save info -->
     <div class="version-auto-info">
       <span class="version-dot" :class="store.saveStatus" />
@@ -71,14 +59,13 @@
 
 <script setup lang="ts">
 import Button from './ui/Button.vue'
-import Switch from './ui/Switch.vue'
 import { ref, computed, onMounted } from 'vue'
 import { useResumeStore } from '../stores/resume'
 import { useSnapshots } from '../composables/useSnapshots'
 import { showToast } from '../utils/toast'
 
 const store = useResumeStore()
-const { snapshots, autoSnapshot, init, saveSnapshot, restoreSnapshot, deleteSnapshot, setAuto } = useSnapshots()
+const { snapshots, init, saveSnapshot, restoreSnapshot, deleteSnapshot } = useSnapshots()
 
 const selectedSnapshotId = ref<string | null>(null)
 

@@ -501,7 +501,7 @@ import Button from './ui/Button.vue'
 import { ref, computed, reactive, watch } from 'vue'
 import { useResumeStore } from '../stores/resume'
 import {
-  loadAiConfig, saveAiConfig, getDefaultAiConfig,
+  getDefaultAiConfig,
   aiGenerateContent, aiPolishContent, aiGenerateFromJD, aiScoreResume,
   aiSummarizeResume, aiAnalyzeJDMatch, aiOptimizeResume, buildResumeText,
   hasEffectiveKey,
@@ -600,8 +600,8 @@ function retry() {
   retryFn.value?.()
 }
 
-// ---- AI Config ----
-const aiConfig = ref<AiConfig | null>(loadAiConfig())
+// ---- AI Config（与 store 共享单例，Settings 修改后此处同步生效）----
+const aiConfig = computed(() => store.aiConfig)
 const hasAiConfig = computed(() => hasEffectiveKey(aiConfig.value))
 
 const configForm = reactive<AiConfig>(
@@ -633,8 +633,7 @@ function openConfig() {
 }
 
 function saveConfig() {
-  aiConfig.value = { ...configForm }
-  saveAiConfig(configForm)
+  store.saveAiConfig({ ...configForm })
   showConfig.value = false
 }
 
