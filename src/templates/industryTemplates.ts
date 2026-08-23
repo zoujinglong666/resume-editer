@@ -850,10 +850,10 @@ const teacher = mk(
 )
 
 // ══════════════════════════════════════════════════════════════
-// 0. 默认模板（李鱼皮 · 平台示范简历）
+// 0. 默认模板（金庸 · 平台示范简历）
 // ══════════════════════════════════════════════════════════════
 const defaultLiyupi = mk(
-  { id: 'tpl_default_liyupi', name: '默认模板（李鱼皮）', industry: '默认 / Default', icon: '🐟', description: '平台默认模板 · 程序员简历范例', category: '通用' },
+  { id: 'tpl_default_liyupi', name: '默认模板（金庸）', industry: '默认 / Default', icon: '🐟', description: '平台默认模板 · 程序员简历范例', category: '通用' },
   '#2D5F7C',
   {
     name: '平一指', position: 'Java 后端 + AI 应用开发｜3 年工作经验', phone: '138-0000-8888', email: 'ping.yizhi@example.com', location: '',

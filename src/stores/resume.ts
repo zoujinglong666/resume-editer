@@ -125,7 +125,7 @@ function getCircularReplacer() {
 // Organized following the "codefather" resume structure:
 // 个人信息 → 教育经历 → 专业技能 → 工作经历 → 项目经历 → 个人优势
 const DEFAULT_RESUME_CONTENT = {
-  name: '李鱼皮',
+  name: '金庸',
   position: 'Java 后端 + AI 应用开发｜3 年工作经验',
   phone: '138xxxx8888',
   email: 'yupi@codefather.cn',
