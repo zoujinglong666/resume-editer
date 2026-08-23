@@ -34,6 +34,7 @@
       <!-- Page Break Lines -->
       <div
         v-for="n in pageBreakCount"
+        v-if="store.showPageBreaks"
         :key="`pb-${n}`"
         class="page-break-line no-print"
         :style="{ top: `${n * 297}mm` }"
@@ -412,13 +413,6 @@ function swapModuleOrder(moduleId: string, dir: 'up' | 'down') {
 }
 
 // ---- New Model: Element Operations ----
-
-function onModelToggle() {
-  if (store.useNewModel) {
-    // 总是用当前 modules 重建，避免显示旧的、不同步的 docRef（表现为「只有标题没内容」）
-    store.migrateToNewModel()
-  }
-}
 
 function onElementClick(elementId: string) {
   store.selectElement(elementId)

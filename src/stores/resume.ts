@@ -6,6 +6,7 @@ import type {
   PersonalFieldGroup, PersonalFieldType,
 } from '../types'
 import { migrateResumeDataToDocument } from '../types'
+import { loadAiConfig as _loadAiConfig, saveAiConfig as _saveAiConfig, getDefaultAiConfig, type AiConfig } from '../utils/ai'
 
 // ===== Helper: generate UUID =====
 function uuid(): string {
@@ -757,6 +758,33 @@ export const useResumeStore = defineStore('resume', () => {
   function dismissOnboarding() {
     showOnboarding.value = false
     try { localStorage.setItem(ONBOARDING_KEY, '1') } catch { /* ignore */ }
+  }
+  // 重新查看起手式引导（Settings 调用）：清除「已看过」标记并立即弹出
+  function reopenOnboarding() {
+    try { localStorage.removeItem(ONBOARDING_KEY) } catch { /* ignore */ }
+    showOnboarding.value = true
+  }
+
+  // 是否显示画布上的 A4 分页线（纯 UI 偏好，独立于主数据持久化）
+  const PAGE_BREAKS_KEY = 'resume-editor-show-page-breaks'
+  const showPageBreaks = ref(true)
+  try {
+    const v = localStorage.getItem(PAGE_BREAKS_KEY)
+    if (v !== null) showPageBreaks.value = v !== '0'
+  } catch { /* ignore */ }
+  function togglePageBreaks() {
+    showPageBreaks.value = !showPageBreaks.value
+    try { localStorage.setItem(PAGE_BREAKS_KEY, showPageBreaks.value ? '1' : '0') } catch { /* ignore */ }
+  }
+
+  // AI 配置（全局单例，Settings 与 AiPanel 共享，避免状态分裂）
+  const aiConfig = ref<AiConfig | null>(_loadAiConfig())
+  function saveAiConfig(cfg: AiConfig) {
+    aiConfig.value = { ...cfg }
+    _saveAiConfig(cfg)
+  }
+  function getDefaultAiConfigFor(provider: AiConfig['provider']) {
+    return getDefaultAiConfig(provider)
   }
 
   // 跨组件请求打开对话框的标志（onboarding 浮层 → App / GuidePanel 响应）
@@ -1608,7 +1636,9 @@ export const useResumeStore = defineStore('resume', () => {
     togglePersonalFieldVisibility, updatePersonalFieldIcon, updatePersonalFieldLabel,
     getAvailablePresets, addPresetField,
     // Onboarding
-    showOnboarding, maybeShowOnboarding, dismissOnboarding,
+    showOnboarding, maybeShowOnboarding, dismissOnboarding, reopenOnboarding,
+    showPageBreaks, togglePageBreaks,
+    aiConfig, saveAiConfig, getDefaultAiConfigFor,
     requestOpenTemplateGallery, requestOpenAiOptimize, requestOpenAiPanel, requestAiTab,
   }
 }, {
