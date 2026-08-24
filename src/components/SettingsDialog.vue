@@ -14,6 +14,12 @@
           </Button>
         </div>
 
+        <!-- 隐私说明：明确数据归属与出网边界 -->
+        <div class="st-privacy">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>我们看不到你的数据。简历内容只保存在你本机浏览器中，不会上传到我们的服务器。仅当你主动使用 AI 优化时，内容才会发往你自填的模型服务商。</span>
+        </div>
+
         <div class="st-body">
           <!-- 组 1：编辑与显示 -->
           <section class="st-group">
@@ -280,6 +286,23 @@ async function resetAll() {
   border-radius: 6px;
 }
 .st-close:hover { background: rgba(0, 0, 0, 0.05); }
+.st-privacy {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 20px;
+  background: color-mix(in srgb, var(--primary-color, #e8652b) 8%, transparent);
+  border-bottom: 1px solid var(--border-color, #eef0f3);
+  color: var(--text-color, #1e1814);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.st-privacy svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary-color, #e8652b);
+}
+.st-privacy span { opacity: 0.85; }
 .st-body {
   padding: 8px 20px 20px;
   overflow-y: auto;

@@ -7,6 +7,12 @@
         闪聘
       </span>
 
+      <!-- 信任锚点：本地优先徽标（常驻，hover 出数据去向说明） -->
+      <span class="trust-badge" title="你的简历数据只保存在本机浏览器。除非你主动使用 AI 优化（内容会发往你自填的模型服务商），否则不会上传到任何服务器。">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        本地优先
+      </span>
+
       <div class="phase-stepper">
         <template v-for="(phase, idx) in phases" :key="phase.key">
           <Button
