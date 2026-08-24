@@ -1092,7 +1092,6 @@ a:focus-visible,
    ═══════════════════════════════════════════════════════════════ */
 .a4-canvas .module-section {
   margin-bottom: var(--module-gap);
-  page-break-inside: avoid;
   position: relative;
 }
 .a4-canvas .module-section:last-child {
@@ -2725,16 +2724,20 @@ a:focus-visible,
     padding: 0 !important;
     margin: 0 !important;
   }
-  /* 多页续页：避免单条经历 / 模块被分页线拦腰截断 */
+  /* 多页续页：允许模块与单条经历自由跨页，避免整块被推到下一页导致上一页大片留白。
+     注意：此处用真实渲染类名 .module-section / .item-desc（Canvas.vue 渲染的即为这两个类）。 */
   .export-clean .module-section,
-  .export-clean .element-wrapper,
-  .export-clean .preview-item,
-  .export-clean .item-desc {
-    break-inside: avoid;
-    page-break-inside: avoid;
+  .export-clean .element-wrapper {
+    break-inside: auto;
+    page-break-inside: auto;
   }
-  .export-clean .module-title,
-  .export-clean .preview-module-title {
+  /* 仅对「单条超长描述」做温和保护：尽量不拦腰截断，但若当前页放不下仍允许跨页。 */
+  .export-clean .item-desc {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+  /* 模块标题不与内容脱节（标题独占页尾时，把标题一起带到下页） */
+  .export-clean .module-title {
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -5793,19 +5796,24 @@ html { scroll-behavior: smooth; }
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
-  /* 极致紧凑：允许模块与单条条目自由跨页，不再整块跳页留白 */
-  .resume-print-root .preview-module-section,
-  .resume-print-root .preview-item {
+  /* 极致紧凑：允许模块与单条条目自由跨页，不再整块跳页留白。
+     用真实渲染类名（Canvas.vue 的 .module-section / .item-desc）覆盖屏幕样式的 break-inside:avoid。 */
+  .resume-print-root .module-section,
+  .resume-print-root .element-wrapper,
+  .resume-print-root .item-desc {
     break-inside: auto;
+    page-break-inside: auto;
   }
-  /* 仅让条目标题行 / 姓名行与紧随的内容保持同行，避免割裂感 */
-  .resume-print-root .preview-item-header,
-  .resume-print-root .preview-name-row {
+  /* 仅让条目标题行与紧随内容保持同行，避免标题孤立在页尾 */
+  .resume-print-root .item-header,
+  .resume-print-root .name-row {
     break-after: avoid;
+    page-break-after: avoid;
   }
   /* 模块标题不孤立在页尾 */
-  .resume-print-root .preview-module-title {
+  .resume-print-root .module-title {
     break-after: avoid;
+    page-break-after: avoid;
   }
   .resume-print-root img {
     object-fit: cover;
