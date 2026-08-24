@@ -191,10 +191,9 @@ function exportVectorPdf() {
   if (clone) {
     clone.classList.add('export-clean')
     // 主路径：外边距由打印 CSS 的 .resume-print-root padding 统一控制，
-    // 这里仅设内容宽度与盒模型，不再单独设 padding（避免与根节点 padding 叠加）。
+    // 克隆画布不再设 width/padding（避免与根节点 padding 叠加导致四边距不一致），
+    // 打印 CSS 里 .export-clean 已强制 width:100%/padding:0，这里只保证盒模型。
     clone.style.boxSizing = 'border-box'
-    clone.style.width = '210mm'
-    clone.style.margin = '0 auto'
     root.appendChild(clone)
   } else {
     // 兜底：画布不可用时退回独立预览 HTML

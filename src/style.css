@@ -5774,6 +5774,19 @@ html { scroll-behavior: smooth; }
        这里仅保证文字色等继承正确；保留颜色调整优先级 */
     color: var(--text-primary) !important;
   }
+  /* 关键修复：克隆的画布（.a4-canvas.export-clean）在屏幕上自带
+     padding: var(--page-margin) 与 width: 210mm，打印时会与 .resume-print-root
+     的 padding 叠加导致四边距不一致。这里强制清零，让边距完全由根节点统一控制。 */
+  .resume-print-root .export-clean {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-height: 0 !important;
+  }
   /* 关键：确保主题色、头像底色等被打印出来 */
   .resume-print-root,
   .resume-print-root * {
