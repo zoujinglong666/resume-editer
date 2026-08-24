@@ -793,6 +793,8 @@ export const useResumeStore = defineStore('resume', () => {
   const requestOpenAiPanel = ref(false)
   // 请求 AI 面板打开并跳转到指定功能 tab（如 PhaseBar 的「AI 优化」→ 'jd-optimize'）
   const requestAiTab = ref<string>('')
+  // 移动端：请求关闭右侧面板（编辑/AI 抽屉），回到全屏画布
+  const requestCloseRightPanel = ref(false)
 
   // ---- Resume Versions (multi-resume per job) ----
   const versions = ref<ResumeVersion[]>([])
@@ -1640,6 +1642,7 @@ export const useResumeStore = defineStore('resume', () => {
     showPageBreaks, togglePageBreaks,
     aiConfig, saveAiConfig, getDefaultAiConfigFor,
     requestOpenTemplateGallery, requestOpenAiOptimize, requestOpenAiPanel, requestAiTab,
+    requestCloseRightPanel,
   }
 }, {
   persist: {

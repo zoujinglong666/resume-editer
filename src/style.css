@@ -683,6 +683,27 @@ a:focus-visible,
   50% { opacity: 0.5; transform: scale(0.8); }
 }
 
+/* ── Header Bar：移动端收敛 ──
+   窄屏隐藏：本地优先徽标、阶段步进器、次要 AI 操作与保存状态文案，
+   仅保留 logo + 主操作 + 更多 + 设置齿轮，避免横向溢出。 */
+@media (max-width: 720px) {
+  .app-header {
+    gap: var(--space-2);
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+  .app-header-left { gap: var(--space-2); }
+  .trust-badge,
+  .mobile-hide-stepper { display: none !important; }
+  .app-header-right { gap: var(--space-1); }
+  .mobile-hide-action { display: none !important; }
+  .app-logo { font-size: 15px; }
+}
+@media (max-width: 420px) {
+  .app-header-right .header-more-menu,
+  .app-header-right .save-status { display: none; }
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Layout: Main Content Area
    ═══════════════════════════════════════════════════════════════ */
@@ -734,6 +755,33 @@ a:focus-visible,
   min-width: 330px;
   border-left: 1px solid var(--border-light);
   overflow: hidden;
+}
+
+/* ── 编辑页：移动端适配 ──
+   窄屏：左引导栏隐藏、画布全宽；右编辑/AI 面板改为右侧覆盖抽屉，
+   由顶栏「编辑 / AI 助手」唤起，「返回」收起回到全屏画布。 */
+@media (max-width: 720px) {
+  .app-sidebar { display: none; }
+  .app-canvas-area { flex: 1; }
+  .app-editor,
+  .app-ai-dock {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(380px, 92vw);
+    min-width: 0;
+    border-left: 1px solid var(--border-light);
+    box-shadow: -12px 0 32px rgba(0,0,0,0.18);
+  }
+  /* 仅手机显示的控制项 */
+  .mobile-only-edit { display: inline-flex; }
+  .mobile-only-close { display: inline-flex; }
+}
+@media (min-width: 721px) {
+  .mobile-only-edit,
+  .mobile-only-close { display: none !important; }
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -5182,6 +5230,26 @@ html { scroll-behavior: smooth; }
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(248px, 1fr));
   gap: var(--space-4);
+}
+/* 移动端收敛：弹窗与整页模板库共用 */
+@media (max-width: 720px) {
+  .tpl-gallery-dialog {
+    width: 95vw;
+    max-height: 92vh;
+    padding: var(--space-4);
+  }
+  .tpl-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-3);
+  }
+  .tpl-gallery-header { flex-wrap: wrap; gap: var(--space-2); }
+  .tpl-gallery-toolbar { gap: var(--space-2); }
+}
+@media (max-width: 420px) {
+  .tpl-gallery-dialog { padding: var(--space-3); }
+  .tpl-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
 }
 /* 职业领域分组标题 */
 .tpl-group {

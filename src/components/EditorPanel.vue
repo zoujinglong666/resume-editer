@@ -2,6 +2,10 @@
   <div class="app-editor no-print">
     <!-- Inline Toolbar -->
     <div class="inline-toolbar">
+      <Button class="inline-toolbar-btn mobile-only-close" tip="收起，返回画布" @click="store.requestCloseRightPanel = true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        <span>返回</span>
+      </Button>
       <Button class="inline-toolbar-btn" :disabled="!store.canUndo" tip="撤销 (Ctrl+Z)" @click="store.undo()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7v6h6"/><path d="M21 17a9 9 0 00-9-9 9 9 0 00-6 2.3L3 13"/></svg>
         <span>撤销</span>

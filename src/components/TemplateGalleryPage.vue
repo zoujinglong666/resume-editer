@@ -4,7 +4,7 @@
     <header class="tpl-page-bar">
       <div class="tpl-page-bar-inner">
         <button class="tpl-page-brand" @click="goHome">
-          <span class="tpl-page-brand-dot" />
+          <BrandLogo :size="22" gradient />
           闪聘
         </button>
         <span class="tpl-page-crumb">模板库</span>
@@ -25,6 +25,7 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import TemplateGalleryDialog from './TemplateGalleryDialog.vue'
+import BrandLogo from './BrandLogo.vue'
 
 const router = useRouter()
 function goHome() {
@@ -81,12 +82,6 @@ function onClose() {
   color: var(--text-primary);
   cursor: pointer;
 }
-.tpl-page-brand-dot {
-  width: 12px; height: 12px;
-  border-radius: 4px;
-  background: linear-gradient(135deg, var(--primary-500), var(--primary-300));
-  box-shadow: 0 2px 8px rgba(15, 126, 108, 0.35);
-}
 .tpl-page-crumb {
   font-size: 14px;
   font-weight: 600;
@@ -128,6 +123,8 @@ function onClose() {
 
 @media (max-width: 640px) {
   .tpl-page-crumb { display: none; }
-  .tpl-page-bar-inner { padding: 0 var(--space-4); }
+  .tpl-page-bar-inner { padding: 0 var(--space-4); gap: 10px; }
+  .tpl-page-brand { font-size: 15px; }
+  .tpl-page-ghost { padding: 7px 13px; font-size: 13px; }
 }
 </style>

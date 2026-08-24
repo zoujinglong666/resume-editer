@@ -1,4 +1,4 @@
-<template>
+b<template>
   <div class="h-12 flex items-center justify-between px-4 bg-white border-b border-[var(--border-color)] no-print shrink-0">
     <!-- Left: Logo + Undo/Redo -->
     <div class="flex items-center" style="gap: var(--normal-gap);">

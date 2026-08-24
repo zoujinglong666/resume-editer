@@ -14,6 +14,7 @@
       @ai-optimize="openAiOptimize"
       @ai-parse="showAiParse = true"
       @toggle-ai-panel="rightView = rightView === 'ai' ? 'edit' : 'ai'"
+      @toggle-edit="rightView = rightView === 'edit' ? null : 'edit'"
       @open-settings="showSettings = true"
     />
 
@@ -97,7 +98,11 @@ const showPreview = ref(false)
 const showExportCenter = ref(false)
 const showAiParse = ref(false)
 const showSettings = ref(false)
-const rightView = ref<'edit' | 'ai'>('edit')
+// 初始值直接按视口宽度决定：移动端默认全屏画布（右侧面板改为抽屉由按钮唤起），
+// 避免「刚进入移动端右侧栏会闪现、需刷新才正常」的问题。
+const isNarrowInitial =
+  typeof window !== 'undefined' && window.innerWidth <= 720
+const rightView = ref<'edit' | 'ai' | null>(isNarrowInitial ? null : 'edit')
 const showShortcuts = ref(false)
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
@@ -127,6 +132,33 @@ watch(() => store.requestOpenAiOptimize, (v) => {
 })
 watch(() => store.requestOpenAiPanel, (v) => {
   if (v) { store.requestOpenAiPanel = false; rightView.value = 'ai' }
+})
+// 移动端：编辑/AI 抽屉请求关闭 → 回到全屏画布
+watch(() => store.requestCloseRightPanel, (v) => {
+  if (v) { store.requestCloseRightPanel = false; rightView.value = null }
+})
+
+// 视口跨越 720px 边界时，按方向重置右侧面板：
+// 宽→窄（进入移动端）：收起为全屏画布（null），避免右侧栏残留显示；
+// 窄→宽（回到 web 端）：恢复为编辑栏（edit）。
+// 用「上一次是否窄屏」判断边界穿越，而不是只看当前 rightView 的值，
+// 这样无论是首次加载、拖窄窗口还是 DevTools 切移动视口都能正确收起/恢复。
+let wasNarrow = isNarrowInitial
+function syncRightViewForViewport() {
+  if (typeof window === 'undefined') return
+  const narrow = window.innerWidth <= 720
+  if (narrow !== wasNarrow) {
+    wasNarrow = narrow
+    rightView.value = narrow ? null : 'edit'
+  }
+}
+let resizeHandler: (() => void) | null = null
+onMounted(() => {
+  resizeHandler = () => syncRightViewForViewport()
+  window.addEventListener('resize', resizeHandler)
+})
+onUnmounted(() => {
+  if (resizeHandler) window.removeEventListener('resize', resizeHandler)
 })
 
 

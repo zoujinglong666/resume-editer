@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
+import BrandLogo from './BrandLogo.vue'
 
 const router = useRouter()
 function enterEditor() {
@@ -47,6 +48,32 @@ const steps = [
   { t: '智能打磨', d: '用 JD 优化与 AI 助手，把经历对齐到目标岗位。' },
   { t: '一键导出', d: '选好格式导出，无水印、不限次、永久免费。' },
 ]
+
+// 给正在失业或找工作的你，每天一句暖心的话（按日期轮换，同一天固定）。
+const warmWords = [
+  '今天也许没有回音，但你的坚持本身就有重量。',
+  '投出的每一份简历，都是在为未来的自己铺路。',
+  '慢一点没关系，对的机会值得等。',
+  '你不是在“待业”，你是在认真挑选下一段人生。',
+  '被拒绝的是某次匹配，不是你的价值。',
+  '今天好好吃饭、好好睡，明天再战也不迟。',
+  '你比上个月的自己，已经多走了很远。',
+  '空窗期不是空白，是你重新认识自己的时间。',
+  '面试官没看到的，是你深夜改稿的倔强。',
+  '这一程难，但走过去你就多了一种底气。',
+  '先照顾好自己，offer 会顺着状态找上门。',
+  '你已经足够努力了，剩下的交给时间。',
+  '今天的小进步，也是 progress。',
+  '别拿别人的节奏，为难自己的旅程。',
+  '你正在做的事，很多人想做却没敢开始。',
+]
+function todayWarmWord() {
+  const now = new Date()
+  // 以本地日期为种子，保证同一天同一句、每天轮换。
+  const seed = now.getFullYear() * 1000 + (now.getMonth() + 1) * 31 + now.getDate()
+  return warmWords[seed % warmWords.length]
+}
+const warmWord = todayWarmWord()
 </script>
 
 <template>
@@ -55,7 +82,7 @@ const steps = [
     <header class="landing-nav" :class="{ 'is-scrolled': scrolled }">
       <div class="landing-nav-inner">
         <button class="landing-brand" @click="(($event.currentTarget as HTMLElement).closest('.landing') as HTMLElement)?.scrollTo({ top: 0, behavior: 'smooth' })">
-          <span class="landing-brand-dot" />
+          <BrandLogo :size="24" gradient />
           闪聘
         </button>
         <nav class="landing-nav-links">
@@ -92,6 +119,11 @@ const steps = [
           <li>✓ 无限导出</li>
           <li>✓ 本地优先</li>
         </ul>
+
+        <p class="landing-warm" aria-live="polite">
+          <svg class="landing-warm-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+          <span>{{ warmWord }}</span>
+        </p>
       </section>
 
       <!-- Value props -->
@@ -312,6 +344,32 @@ const steps = [
   border-radius: 999px;
 }
 
+/* 每日暖心话 */
+.landing-warm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  margin: 26px auto 0;
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(18, 156, 132, 0.08), rgba(43, 179, 154, 0.05));
+  border: 1px solid var(--hairline);
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-align: left;
+  animation: landing-warm-in 0.6s ease both;
+}
+.landing-warm-icon {
+  flex: none;
+  color: var(--primary-500);
+}
+@keyframes landing-warm-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 /* Values */
 .landing-values {
   display: grid;
@@ -438,6 +496,11 @@ const steps = [
 @media (max-width: 480px) {
   .landing-values { grid-template-columns: 1fr; }
   .landing-hero { padding: 48px 0 32px; }
+  .landing-nav-inner { padding: 0 14px; gap: 10px; }
+  .landing-brand { font-size: 15px; }
+  .landing-cta-sm { padding: 7px 13px; font-size: 13px; }
+  .landing-footer { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .landing-title { font-size: clamp(28px, 9vw, 38px); }
 }
 
 /* Reduced motion: disable hover lift */
@@ -452,5 +515,6 @@ const steps = [
   .landing-feature:hover {
     transform: none;
   }
+  .landing-warm { animation: none; }
 }
 </style>

@@ -3,7 +3,7 @@
     <!-- Left: Logo + Phase Stepper -->
     <div class="app-header-left">
       <span class="app-logo">
-        <span class="app-logo-dot" />
+        <BrandLogo :size="22" />
         闪聘
       </span>
 
@@ -13,7 +13,7 @@
         本地优先
       </span>
 
-      <div class="phase-stepper">
+      <div class="phase-stepper mobile-hide-stepper">
         <template v-for="(phase, idx) in phases" :key="phase.key">
           <Button
             class="phase-step"
@@ -111,6 +111,17 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
       </Button>
 
+      <!-- 移动端：编辑抽屉入口（仅窄屏显示） -->
+      <Button
+        class="mobile-only-edit"
+        variant="primary"
+        tip="编辑简历内容"
+        @click="$emit('toggle-edit')"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        编辑
+      </Button>
+
       <!-- AI 面板开关（内置 AI 助手） -->
       <Button
         variant="ai"
@@ -124,6 +135,7 @@
 
       <!-- AI 优化入口（预留：对接外部 AI Agent） -->
       <Button
+        class="mobile-hide-action"
         variant="agent"
         tip="对接外部 AI Agent（即将开放）"
         @click="$emit('ai-optimize')"
@@ -135,6 +147,7 @@
 
       <!-- AI 解析：粘贴文本简历 → 结构化填充 -->
       <Button
+        class="mobile-hide-action"
         variant="agent"
         tip="粘贴文本简历，AI 自动解析填充"
         @click="$emit('ai-parse')"
@@ -143,9 +156,9 @@
         AI 解析
       </Button>
 
-      <div style="width: 1px; height: 20px; background: var(--sidebar-border); margin: 0 6px;" />
+      <div class="header-divider mobile-hide-action" style="width: 1px; height: 20px; background: var(--sidebar-border); margin: 0 6px;" />
 
-      <div class="save-status">
+      <div class="save-status mobile-hide-action">
         <span class="save-status-dot" :class="store.saveStatus" />
         <span>
           {{ store.saveStatus === 'saved' ? '已保存' : store.saveStatus === 'saving' ? '保存中' : '未保存' }}
@@ -158,6 +171,7 @@
 <script setup lang="ts">
 import { useResumeStore } from '../stores/resume'
 import Button from './ui/Button.vue'
+import BrandLogo from './BrandLogo.vue'
 import {
   DropdownMenuContent,
   DropdownMenuItem,
@@ -171,7 +185,7 @@ const store = useResumeStore()
 
 const props = defineProps<{ aiPanelOpen?: boolean }>()
 
-const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'ai-parse', 'toggle-ai-panel', 'open-settings'])
+const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'ai-parse', 'toggle-ai-panel', 'toggle-edit', 'open-settings'])
 
 function runAction(e: 'export-pdf' | 'import-json' | 'export-json' | 'reset' | 'preview' | 'quick-export-pdf' | 'export-image') {
   emit(e)
