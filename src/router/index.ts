@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import LandingPage from '../components/LandingPage.vue'
-import App from '../App.vue'
-import TemplateGalleryPage from '../components/TemplateGalleryPage.vue'
+
+const LandingPage = () => import('../components/LandingPage.vue')
+const App = () => import('../App.vue')
+const TemplateGalleryPage = () => import('../components/TemplateGalleryPage.vue')
 
 const router = createRouter({
   history: createWebHistory(),

@@ -29,18 +29,21 @@
           />
         </div>
         <div class="ip-grid">
-          <button type="button" class="ip-cell ip-cell--none" title="无图标" @click="pick('')">无</button>
-          <button
-            v-for="ic in filtered"
-            :key="ic.value"
-            type="button"
-            class="ip-cell"
-            :class="{ 'ip-cell--selected': ic.value === current }"
-            :title="ic.label"
-            @click="pick(ic.value)"
-          >
-            <BaseIcon :name="ic.value" :size="18" />
-          </button>
+          <div v-if="loading" class="ip-loading">图标加载中…</div>
+          <template v-else>
+            <button type="button" class="ip-cell ip-cell--none" title="无图标" @click="pick('')">无</button>
+            <button
+              v-for="ic in filtered"
+              :key="ic.value"
+              type="button"
+              class="ip-cell"
+              :class="{ 'ip-cell--selected': ic.value === current }"
+              :title="ic.label"
+              @click="pick(ic.value)"
+            >
+              <BaseIcon :name="ic.value" :size="18" />
+            </button>
+          </template>
         </div>
         <div v-if="filtered.length === 0" class="ip-empty">未找到匹配的图标，换一个关键词试试</div>
       </DialogContent>
@@ -51,7 +54,7 @@
 <script setup lang="ts">
 import { ref, computed, watch } from 'vue'
 import { DialogRoot, DialogPortal, DialogOverlay, DialogContent, DialogTitle } from 'reka-ui'
-import { ICON_FAMILIES, searchIcons } from '../utils/icons'
+import { ICON_FAMILIES, searchIcons, ensureIconsLoaded } from '../utils/icons'
 import BaseIcon from './BaseIcon.vue'
 
 const props = defineProps<{ open: boolean; current?: string }>()
@@ -60,18 +63,26 @@ const emit = defineEmits<{ 'update:open': [boolean]; select: [string] }>()
 const families = ICON_FAMILIES
 const activeFamily = ref(families[0].id)
 const query = ref('')
+const loading = ref(false)
 
-// 打开时根据当前已选图标自动定位到对应风格
+// 打开时：定位风格 + 懒加载 iconify 数据集（首次会动态拉取 ~6MB JSON）
 watch(
   () => props.open,
-  (o) => {
-    if (!o || !props.current) return
-    if (props.current.includes(':')) {
+  async (o) => {
+    if (!o) return
+    if (props.current?.includes(':')) {
       const prefix = props.current.split(':')[0]
       const fam = families.find((f) => f.prefixes?.includes(prefix))
       if (fam) activeFamily.value = fam.id
     } else {
       activeFamily.value = 'lucide'
+    }
+    // 非 lucide 家族需要 iconify 数据集，按需懒加载（仅首次）
+    const fam = families.find((f) => f.id === activeFamily.value)
+    if (fam?.prefixes) {
+      loading.value = true
+      await ensureIconsLoaded()
+      loading.value = false
     }
   },
 )
@@ -223,6 +234,13 @@ function pick(name: string) {
 }
 .ip-empty {
   padding: 0 var(--space-4, 16px) var(--space-4, 16px);
+  font-size: 13px;
+  color: var(--text-muted, #64748b);
+  text-align: center;
+}
+.ip-loading {
+  grid-column: 1 / -1;
+  padding: var(--space-6, 24px) 0;
   font-size: 13px;
   color: var(--text-muted, #64748b);
   text-align: center;

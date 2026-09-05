@@ -136,6 +136,16 @@ const builtInTemplates: BuiltInTemplate[] = [
     file: 'ai-agent-engineer.json',
   },
   {
+    id: 'ai-agent-engineer-v2',
+    name: 'AI Agent 工程师（详版）',
+    description: '完整版 AI Agent 简历：含基础平台、知识库/客服 Agent 落地与独立产品细节',
+    icon: '🤖',
+    category: 'tech',
+    tags: ['AI', 'Agent', '全栈'],
+    previewColor: 'linear-gradient(135deg, #0B5247 0%, #11A98C 100%)',
+    file: 'ai-agent-engineer-v2.json',
+  },
+  {
     id: 'frontend-engineer',
     name: '高级前端工程师',
     description: '适合前端方向，突出 React/Vue 生态、性能优化、工程化',

@@ -70,9 +70,9 @@
               <button
                 type="button"
                 class="personal-field-delete-btn no-print"
-                :title="'清除' + field.label"
+                :title="'删除字段 ' + field.label"
                 @mousedown.prevent
-                @click.stop="clearField(item.id, field.key)"
+                @click.stop="store.removePersonalField(field.id)"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -124,9 +124,9 @@
               <button
                 type="button"
                 class="personal-field-delete-btn no-print"
-                :title="'清除' + field.label"
+                :title="'删除字段 ' + field.label"
                 @mousedown.prevent
-                @click.stop="clearField(item.id, field.key)"
+                @click.stop="store.removePersonalField(field.id)"
               >
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
                   <line x1="18" y1="6" x2="6" y2="18"></line>
@@ -293,10 +293,6 @@ function onDateChange(itemId: string, key: string, e: Event) {
   updateFieldValue(itemId, key, target.value)
 }
 
-function clearField(itemId: string, fieldKey: string) {
-  store.updateItem(props.module.id, itemId, fieldKey, '')
-}
-
 function onPaste(e: ClipboardEvent) {
   handlePaste(e)
 }
@@ -389,6 +385,8 @@ function removeAvatar() {
 }
 
 .personal-info-value {
+  display: inline-block;
+  min-width: 48px;
   outline: none;
   border-radius: 3px;
   padding: 1px 3px;
@@ -571,6 +569,8 @@ function removeAvatar() {
 }
 
 .personal-extra-value {
+  display: inline-block;
+  min-width: 48px;
   outline: none;
   border-radius: 3px;
   padding: 1px 3px;

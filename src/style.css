@@ -295,14 +295,12 @@ html, body, #app {
 ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.22); }
 
 .bg-white::-webkit-scrollbar-thumb,
-[class*="bg-white"]::-webkit-scrollbar-thumb,
-.bg-[var(--surface-color)]::-webkit-scrollbar-thumb {
+[class*="bg-white"]::-webkit-scrollbar-thumb {
   background: #d1d5db;
   border-radius: 10px;
 }
 .bg-white::-webkit-scrollbar-thumb:hover,
-[class*="bg-white"]::-webkit-scrollbar-thumb:hover,
-.bg-[var(--surface-color)]::-webkit-scrollbar-thumb:hover {
+[class*="bg-white"]::-webkit-scrollbar-thumb:hover {
   background: #9ca3af;
 }
 
@@ -791,7 +789,7 @@ a:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 28px;
+  height: 44px;
   padding: 0 var(--space-4);
   font-size: 11px;
   color: var(--sidebar-muted);
@@ -1526,6 +1524,44 @@ a:focus-visible,
   text-decoration: underline;
 }
 
+/* 项目链接：编辑态始终可输入（空值也有可点击区域） */
+.item-link-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.item-link-edit {
+  display: inline-block;
+  min-width: 140px;
+  min-height: 1.4em;
+  color: var(--primary-600, #0f7e6c);
+  font-size: var(--font-size-sm);
+  word-break: break-all;
+  cursor: text;
+  text-decoration: none;
+}
+.item-link-clear {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: none;
+  border-radius: 50%;
+  background: var(--text-muted, #9b9b9b);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.7;
+  transition: opacity 0.15s ease;
+}
+.item-link-clear:hover {
+  opacity: 1;
+}
+
 /* ═══════════════════════════════════════════════════════════════
    Personal Info Section (A4)
    ═══════════════════════════════════════════════════════════════ */
@@ -2193,13 +2229,11 @@ a:focus-visible,
 
 /* ── Light panels override ── */
 .bg-white .panel-section,
-[class*="bg-white"] .panel-section,
-.bg-[var(--surface-color)] .panel-section {
+[class*="bg-white"] .panel-section {
   border-bottom-color: var(--border-light);
 }
 .bg-white .panel-section-title,
-[class*="bg-white"] .panel-section-title,
-.bg-[var(--surface-color)] .panel-section-title {
+[class*="bg-white"] .panel-section-title {
   color: var(--text-muted);
 }
 
@@ -6223,7 +6257,7 @@ html { scroll-behavior: smooth; }
   color: #fff;
   background: var(--primary-500, #129c84);
 }
-.ai-feature.active .ai-feature-icon :deep(svg) { stroke: #fff; }
+.ai-feature.active .ai-feature-icon svg { stroke: #fff; }
 .ai-feature-icon { display: inline-flex; line-height: 0; }
 
 /* ── Tab Content ── */

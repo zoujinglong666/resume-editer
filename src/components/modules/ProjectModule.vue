@@ -59,23 +59,26 @@
         </Tip>
       </div>
 
-      <div class="mt-1">
-        <a
-          v-if="item.link"
-          :href="String(item.link)"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="item-link"
-        >{{ item.link }}</a>
-        <!-- 编辑态占位符：仅在编辑模式下显示，导出时隐藏 -->
+      <div class="mt-1 item-link-wrap">
+        <!-- 始终可编辑：空值时显示占位符，有值时可直接修改 -->
         <span
-          v-else
-          class="item-date text-sm opacity-50 no-print"
+          ref="linkEl"
+          class="item-link-edit no-print"
           contenteditable="true"
           :data-placeholder="'项目链接（可选）'"
-          @blur="updateField(item.id, 'link', $event)"
+          @focus="onLinkFocus"
+          @blur="onLinkBlur(item.id, $event)"
           @paste="onPaste"
-        ></span>
+        >{{ item.link }}</span>
+        <!-- 聚焦且有内容时显示清空图标 -->
+        <button
+          v-if="linkFocused && item.link"
+          type="button"
+          class="item-link-clear no-print"
+          title="清空链接"
+          @mousedown.prevent
+          @click.stop="clearLink(item.id)"
+        >×</button>
       </div>
 
       <div>
@@ -103,6 +106,7 @@
 
 <script setup lang="ts">
 import { useResumeStore } from '../../stores/resume'
+import { ref, nextTick } from 'vue'
 import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
@@ -202,6 +206,25 @@ function applyAiContent(itemId: string, field: string, text: string) {
 
 function onPaste(e: ClipboardEvent) {
   handlePaste(e)
+}
+
+// ---- 项目链接：聚焦时显示清空图标 ----
+const linkFocused = ref(false)
+const linkEl = ref<HTMLElement | null>(null)
+
+function onLinkFocus() {
+  linkFocused.value = true
+}
+
+function onLinkBlur(itemId: string, e: FocusEvent) {
+  linkFocused.value = false
+  updateField(itemId, 'link', e)
+}
+
+function clearLink(itemId: string) {
+  store.updateItem(props.module.id, itemId, 'link', '')
+  // 保持聚焦在输入框，清空后直接显示占位符并可续写
+  nextTick(() => linkEl.value?.focus())
 }
 
 // ---- Date Picker (Reka Popover) ----

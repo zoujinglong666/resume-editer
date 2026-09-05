@@ -122,39 +122,36 @@
         编辑
       </Button>
 
-      <!-- AI 面板开关（内置 AI 助手） -->
-      <Button
-        variant="ai"
-        :active="aiPanelOpen"
-        :tip="aiPanelOpen ? '返回编辑' : '打开 AI 助手'"
-        @click="$emit('toggle-ai-panel')"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
-        AI 助手
-      </Button>
-
-      <!-- AI 优化入口（预留：对接外部 AI Agent） -->
-      <Button
-        class="mobile-hide-action"
-        variant="agent"
-        tip="对接外部 AI Agent（即将开放）"
-        @click="$emit('ai-optimize')"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" transform="translate(-2 -1)"/></svg>
-        AI 优化
-        <span class="header-btn-badge">外部</span>
-      </Button>
-
-      <!-- AI 解析：粘贴文本简历 → 结构化填充 -->
-      <Button
-        class="mobile-hide-action"
-        variant="agent"
-        tip="粘贴文本简历，AI 自动解析填充"
-        @click="$emit('ai-parse')"
-      >
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
-        AI 解析
-      </Button>
+      <!-- AI 能力入口：整合「AI 助手 / AI 优化 / AI 解析」为一个菜单，收敛顶部按钮 -->
+      <DropdownMenuRoot>
+        <DropdownMenuTrigger as-child>
+          <Button
+            variant="ai"
+            :active="aiPanelOpen"
+            :tip="'AI 功能'"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+            AI 助手
+            <svg class="more-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left:2px"><polyline points="6 9 12 15 18 9"/></svg>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuPortal>
+          <DropdownMenuContent class="header-more-menu" :side-offset="6" align="end">
+            <DropdownMenuItem class="header-more-item" @select="emit('toggle-ai-panel')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+              打开 AI 助手
+            </DropdownMenuItem>
+            <DropdownMenuItem class="header-more-item" @select="emit('ai-optimize')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" transform="translate(-2 -1)"/></svg>
+              AI 优化（JD 对齐）
+            </DropdownMenuItem>
+            <DropdownMenuItem class="header-more-item" @select="emit('ai-parse')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6"/><path d="M9 17h6"/></svg>
+              AI 解析（粘贴文本）
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenuPortal>
+      </DropdownMenuRoot>
 
       <div class="header-divider mobile-hide-action" style="width: 1px; height: 20px; background: var(--sidebar-border); margin: 0 6px;" />
 

@@ -953,6 +953,8 @@ export const useResumeStore = defineStore('resume', () => {
       pushHistory()
       lastSaved.value = new Date().toISOString()
       saveStatus.value = 'saved'
+      // 自动保存后给出提示（状态栏「已保存到本地 ✓」）
+      saveFlashAt.value = Date.now()
     }, 500)
   }, { deep: true })
 
@@ -1556,11 +1558,24 @@ export const useResumeStore = defineStore('resume', () => {
     const idx = fields.findIndex(f => f.id === fieldId)
     if (idx < 0) return
     const field = fields[idx]
-    // Don't allow removing builtin fields
-    if (field.isBuiltin) return
     fields.splice(idx, 1)
     // Remove data key from item
     delete item[field.key]
+  }
+
+  // 恢复被删除的默认（内置）字段：仅补齐当前缺失的默认字段，不破坏现有自定义字段与布局
+  function resetPersonalFields() {
+    const personalMod = modules.value.find(x => x.type === 'personal')
+    if (!personalMod) return
+    const item = getPersonalItem(personalMod)
+    if (!item) return
+    const fields = item.personalFields as PersonalFieldConfig[]
+    const defaults = createDefaultPersonalFields()
+    for (const def of defaults) {
+      if (!fields.some(f => f.id === def.id)) {
+        fields.push({ ...def })
+      }
+    }
   }
 
   function reorderPersonalFields(newOrder: PersonalFieldConfig[]) {
@@ -1634,7 +1649,7 @@ export const useResumeStore = defineStore('resume', () => {
     versions, activeVersionId, saveVersion, updateActiveVersion, loadVersion, deleteVersion, renameVersion,
     // Personal field management
     getPersonalItem, getPersonalFields,
-    addPersonalField, removePersonalField, reorderPersonalFields,
+    addPersonalField, removePersonalField, reorderPersonalFields, resetPersonalFields,
     togglePersonalFieldVisibility, updatePersonalFieldIcon, updatePersonalFieldLabel,
     getAvailablePresets, addPresetField,
     // Onboarding

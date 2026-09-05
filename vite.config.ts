@@ -16,15 +16,33 @@ export default defineConfig({
     },
   },
   build: {
+    // 合理阈值：lucide 全量（全站图标基础设施，gzip ~152KB）与按需图标数据集
+    // （仅打开图标选择器时拉取，不在首屏）均会超过默认 500KB，属预期，故提高告警阈值。
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks(id) {
           if (!id.includes('node_modules')) return
+          // 核心框架：跨路由共享、变更频率低，独立分包利于浏览器长效缓存
+          if (
+            id.includes('/vue/') ||
+            id.includes('/vue-router/') ||
+            id.includes('/pinia') ||
+            id.includes('/@vue/') ||
+            id.includes('pinia-plugin-persistedstate')
+          ) {
+            return 'vue-vendor'
+          }
           // 保持已动态 import 的重型库独立分包，不被合并回主包
-          if (id.includes('html2canvas') || id.includes('/docx/')) return
+          if (id.includes('html2canvas')) return 'vendor-html2canvas'
+          if (id.includes('/docx/')) return 'vendor-docx'
           if (id.includes('reka-ui')) return 'vendor-reka'
           if (id.includes('vuedraggable') || id.includes('sortablejs')) return 'vendor-drag'
           if (id.includes('lucide-vue-next')) return 'vendor-icons'
+          // @iconify-json 数据集已在 utils/icons.ts 改为动态 import() 懒加载，
+          // 不归并到 vendor，交回 Rolldown 自动切成按需 async chunk，避免被主链路静态拉取。
+          if (id.includes('@iconify-json')) return
+          if (id.includes('@iconify/vue')) return 'vendor-iconify-runtime'
           return 'vendor'
         },
       },

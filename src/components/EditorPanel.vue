@@ -86,7 +86,11 @@
       <!-- Personal Field Management (only for personal module) -->
       <div v-if="store.selectedModule.type === 'personal'" class="personal-field-manager">
         <div class="editor-label" style="margin-bottom: var(--space-2); display: flex; align-items: center; justify-content: space-between;">
-          <span>字段管理 <span style="font-weight:400; color: var(--text-muted); text-transform: none; letter-spacing: 0;">（拖拽排序、显隐、图标）</span></span>
+          <span>字段管理</span>
+          <button type="button" class="pf-manage-btn" @click="showFieldManager = true">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            管理字段
+          </button>
         </div>
 
         <!-- 常用字段：一键添加 -->
@@ -106,94 +110,10 @@
           </div>
         </div>
 
-        <!-- 分组字段列表 -->
-        <div v-for="grp in fieldGroups" :key="grp.key" class="pf-group">
-          <div class="pf-group-title">{{ grp.title }}</div>
-          <draggable
-            :list="grp.fields"
-            item-key="id"
-            handle=".pf-drag-handle"
-            animation="200"
-            ghost-class="sortable-ghost"
-            class="flex flex-col"
-            style="gap: var(--space-1_5);"
-            @end="onGroupReordered(grp.fields)"
-          >
-            <template #item="{ element: field }">
-              <div class="pf-row" :class="{ 'pf-hidden': !field.visible }">
-                <Tip text="拖拽排序">
-                  <span class="pf-drag-handle cursor-move">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg>
-                  </span>
-                </Tip>
-                <!-- Visibility toggle -->
-                <Button
-                  class="pf-eye-btn"
-                  :tip="field.visible ? '隐藏字段' : '显示字段'"
-                  @click="store.togglePersonalFieldVisibility(field.id)"
-                >
-                  <svg v-if="field.visible" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                  <svg v-else width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-                </Button>
-                <!-- Label -->
-                <input
-                  type="text"
-                  :value="field.label"
-                  @input="store.updatePersonalFieldLabel(field.id, ($event.target as HTMLInputElement).value)"
-                  class="pf-label-input"
-                  :readonly="field.key === 'name'"
-                />
-                <!-- 类型徽章 -->
-                <span v-if="field.type === 'select'" class="pf-type-badge" :tip="'下拉选项'">下拉</span>
-                <span v-else-if="field.type === 'date'" class="pf-type-badge" :tip="'日期选择'">日期</span>
-                <!-- Icon picker -->
-                <Button
-                  class="pf-icon-btn"
-                  :tip="'选择图标'"
-                  @click="openIconPicker(field.id)"
-                >
-                  <BaseIcon v-if="field.icon" :name="field.icon" :size="14" :stroke-width="2" />
-                  <span v-else class="pf-icon-placeholder">图标</span>
-                </Button>
-                <!-- Delete (only for non-builtin) -->
-                <Button
-                  v-if="!field.isBuiltin"
-                  class="pf-delete-btn"
-                  tip="删除字段"
-                  @click="store.removePersonalField(field.id)"
-                >×</Button>
-                <Tip v-else text="内置字段"><span class="pf-builtin-badge">内置</span></Tip>
-              </div>
-            </template>
-          </draggable>
-        </div>
-
-        <IconPicker
-          :open="iconPickerOpen"
-          :current="currentFieldIcon"
-          @update:open="iconPickerOpen = $event"
-          @select="onIconPicked"
-        />
-
-        <!-- Add custom field -->
-        <div class="pf-add-row">
-          <input
-            v-model="newFieldLabel"
-            type="text"
-            placeholder="新字段名称，如：微信"
-            class="editor-input flex-1"
-            @keydown.enter="onAddPersonalField"
-          />
-          <Button
-            class="pf-add-btn"
-            :disabled="!newFieldLabel.trim()"
-            @click="onAddPersonalField"
-          >
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            添加
-          </Button>
-        </div>
+        <p class="pf-hint">点击「管理字段」可拖拽排序、显隐、改图标与删除。</p>
       </div>
+
+      <FieldManagerPanel :open="showFieldManager" @close="showFieldManager = false" />
 
       <!-- Items Editor -->
       <draggable
@@ -340,7 +260,7 @@ import Tip from './ui/Tip.vue'
 import { ref, computed } from 'vue'
 import draggable from 'vuedraggable'
 import { useResumeStore } from '../stores/resume'
-import type { ModuleType, PersonalFieldGroup, PersonalFieldConfig } from '../types'
+import type { ModuleType } from '../types'
 import ItemContextMenu, { type ContextMenuItem } from './ItemContextMenu.vue'
 import RichTextEditor from './RichTextEditor.vue'
 import {
@@ -348,29 +268,13 @@ import {
   CollapsibleTrigger,
   CollapsibleContent,
 } from 'reka-ui'
-import IconPicker from './IconPicker.vue'
 import BaseIcon from './BaseIcon.vue'
+import FieldManagerPanel from './FieldManagerPanel.vue'
 
 const store = useResumeStore()
 
-// ---- 图标选择器 ----
-const iconPickerOpen = ref(false)
-const iconPickerFieldId = ref<string | null>(null)
-
-function openIconPicker(fieldId: string) {
-  iconPickerFieldId.value = fieldId
-  iconPickerOpen.value = true
-}
-
-const currentFieldIcon = computed(() => {
-  if (!iconPickerFieldId.value || !store.selectedModule) return undefined
-  const f = store.getPersonalFields(store.selectedModule).find((x) => x.id === iconPickerFieldId.value)
-  return f?.icon || undefined
-})
-
-function onIconPicked(name: string) {
-  if (iconPickerFieldId.value) store.updatePersonalFieldIcon(iconPickerFieldId.value, name)
-}
+// ---- 字段管理面板 ----
+const showFieldManager = ref(false)
 
 // ---- Item Collapse ----
 const collapsedItems = ref<Set<string>>(new Set())
@@ -395,31 +299,7 @@ function onModulesReordered() {
 }
 
 // ---- Personal Field Management ----
-const newFieldLabel = ref('')
-
 const availablePresets = computed(() => store.getAvailablePresets())
-
-const fieldGroups = computed(() => {
-  const all = store.getPersonalFields(store.selectedModule)
-  const groups: { key: PersonalFieldGroup; title: string; fields: PersonalFieldConfig[] }[] = [
-    { key: 'basic', title: '基础信息', fields: [] },
-    { key: 'contact', title: '联系信息', fields: [] },
-    { key: 'extra', title: '其他信息', fields: [] },
-  ]
-  for (const g of groups) g.fields = all.filter(f => (f.group || 'extra') === g.key)
-  return groups
-})
-
-function onAddPersonalField() {
-  if (!newFieldLabel.value.trim()) return
-  store.addPersonalField(newFieldLabel.value.trim())
-  newFieldLabel.value = ''
-}
-
-// 分组内拖拽排序后，仅重写该组字段的 order
-function onGroupReordered(fields: PersonalFieldConfig[]) {
-  store.reorderPersonalFields(fields)
-}
 
 // ---- Item Context Menu (Reka UI) ----
 
