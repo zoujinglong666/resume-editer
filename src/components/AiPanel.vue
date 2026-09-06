@@ -525,6 +525,7 @@ import {
   type JdParseResult, type EvidenceMapping, type JdOptimizeResult,
 } from '../utils/jdOptimizer'
 import { showToast } from '../utils/toast'
+import { sanitizeRichHtml } from '../utils/sanitizeHtml'
 
 const store = useResumeStore()
 
@@ -1070,8 +1071,10 @@ function copyResult() {
 }
 
 function renderResult(text: string): string {
-  return text
+  const html = text
     .replace(/\n/g, '<br/>')
     .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+  // AI 返回内容不可信，写入 DOM 前统一清洗
+  return sanitizeRichHtml(html)
 }
 </script>

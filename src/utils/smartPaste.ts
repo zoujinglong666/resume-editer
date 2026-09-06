@@ -2,6 +2,7 @@
  * Smart Paste Utility — Auto-converts plain text with numbering/bullets into HTML lists.
  * Inspired by TiPTap / Notion paste behavior.
  */
+import { sanitizeRichHtml } from './sanitizeHtml'
 
 /** Detect if a line starts with a numbered pattern: "1.", "1)", "1、", "1.", "(1)" etc. */
 function isNumberedLine(line: string): boolean {
@@ -75,7 +76,8 @@ export function handlePaste(e: ClipboardEvent, onAfter?: () => void): void {
   if (html) {
     // escape list content to avoid injecting any markup from pasted text
     const safe = html.replace(/<li>(.*?)<\/li>/gs, (_m, c) => `<li>${escapeHtml(String(c))}</li>`)
-    document.execCommand('insertHTML', false, safe)
+    // 再过一道统一清洗，确保注入内容即使绕过转义也无法进入文档
+    document.execCommand('insertHTML', false, sanitizeRichHtml(safe))
   } else {
     document.execCommand('insertText', false, text)
   }

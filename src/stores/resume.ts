@@ -7,6 +7,7 @@ import type {
 } from '../types'
 import { migrateResumeDataToDocument } from '../types'
 import { loadAiConfig as _loadAiConfig, saveAiConfig as _saveAiConfig, getDefaultAiConfig, type AiConfig } from '../utils/ai'
+import { sanitizeRichTextFields } from '../utils/sanitizeHtml'
 
 // ===== Helper: generate UUID =====
 function uuid(): string {
@@ -231,6 +232,43 @@ function createDefaultModules(): ResumeModule[] {
       id: `mod_str_001`, type: 'strength', title: '个人优势',
       visible: true, order: 6,
       items: d.strengths.map((s, i) => ({ id: `item_str_00${i + 1}`, title: s.title, content: s.content }))
+    },
+  ]
+}
+
+// ===== 空白简历结构（首屏「从空白开始」使用） =====
+// 结构与 createDefaultModules 保持一致，但所有字段为空，
+// 让用户逐项填写自己的真实经历（可再通过「添加模块」扩展）。
+function createBlankModules(): ResumeModule[] {
+  return [
+    {
+      id: `mod_personal_001`, type: 'personal', title: '个人信息',
+      visible: true, order: 0,
+      items: [{
+        id: `item_p_001`, name: '', position: '', phone: '', email: '', location: '', link: '', summary: '',
+        personalFields: createDefaultPersonalFields(),
+      }],
+    },
+    {
+      id: `mod_edu_001`, type: 'education', title: '教育经历',
+      visible: true, order: 1,
+      items: [{ id: `item_e_001`, school: '', degree: '', major: '', dateRange: '', description: '' }],
+    },
+    {
+      id: `mod_skill_001`, type: 'skill', title: '专业技能',
+      visible: true, order: 2,
+      displayMode: 'list',
+      items: [{ id: `item_sk_001`, name: '', content: '' }],
+    },
+    {
+      id: `mod_exp_001`, type: 'experience', title: '工作经历',
+      visible: true, order: 3,
+      items: [{ id: `item_xp_001`, company: '', position: '', dateRange: '', description: '' }],
+    },
+    {
+      id: `mod_proj_001`, type: 'project', title: '项目经历',
+      visible: true, order: 4,
+      items: [{ id: `item_prj_001`, name: '', role: '', dateRange: '', description: '', link: '' }],
     },
   ]
 }
@@ -719,6 +757,11 @@ export const useResumeStore = defineStore('resume', () => {
   })
   const avatar = ref<AvatarConfig>({ url: '', shape: 'circle', width: 72, height: 72 })
   const modules = ref<ResumeModule[]>(createDefaultModules())
+  // 首屏「示例 / 空白 / 模板」三选一：false 表示新用户尚未选择，需要弹出选择层
+  const startModeChosen = ref(false)
+  // 主动唤起选择层（不持久化）：用于设置里「切换开始方式」，避免改动 startModeChosen
+  // 造成下次刷新又自动弹出
+  const showStartMode = ref(false)
   const contentVersion = ref<number>(CURRENT_CONTENT_VERSION)
   const lastSaved = ref<string>('')
 
@@ -1309,6 +1352,8 @@ export const useResumeStore = defineStore('resume', () => {
     if (!av || typeof av.width !== 'number') av.width = 72
     if (!av || typeof av.height !== 'number') av.height = av.width ?? 72
     avatar.value = av
+    // 纵深防御：导入的 JSON 不可信（可能来自他人分享），入库前清洗富文本字段
+    sanitizeRichTextFields(data.modules)
     modules.value = data.modules
     lastSaved.value = data.meta.lastSaved
     // Apply theme CSS vars
@@ -1318,6 +1363,19 @@ export const useResumeStore = defineStore('resume', () => {
     if (useNewModel.value && docRef.value) {
       migrateToNewModel()
     }
+  }
+
+  // ===== 首屏开始方式：示例 / 空白 / 模板 =====
+  function chooseStartMode(mode: 'sample' | 'blank' | 'template') {
+    if (mode === 'blank') {
+      modules.value = createBlankModules()
+    } else if (mode === 'sample') {
+      modules.value = createDefaultModules()
+    } else if (mode === 'template') {
+      // 内容仍为示例，由 UI 打开模板库供用户挑选
+      requestOpenTemplateGallery.value = true
+    }
+    startModeChosen.value = true
   }
 
   function resetToDefault() {
@@ -1641,6 +1699,8 @@ export const useResumeStore = defineStore('resume', () => {
     toggleModuleVisibility, toggleModuleTitle, reorderModules, setAvatar, setAvatarSize,
     undo, redo,
     exportData, importData, resetToDefault,
+    // 首屏开始方式
+    startModeChosen, showStartMode, chooseStartMode,
     // Phase 1 新 actions
     initDocument, migrateToNewModel, toggleModel, addElement, updateElement, removeElement, selectElement,
     // Template actions
@@ -1670,9 +1730,24 @@ export const useResumeStore = defineStore('resume', () => {
         try { return JSON.parse(data) } catch { return {} }
       },
     },
-    pick: ['config', 'avatar', 'modules', 'lastSaved', 'selectedModuleId', 'currentPhase', 'docRef', 'useNewModel', 'selectedElementId', 'templates', 'contentVersion', 'versions', 'activeVersionId', 'targetRole', 'jobDescription'],
+    pick: ['config', 'avatar', 'modules', 'lastSaved', 'selectedModuleId', 'currentPhase', 'docRef', 'useNewModel', 'selectedElementId', 'templates', 'contentVersion', 'versions', 'activeVersionId', 'targetRole', 'jobDescription', 'startModeChosen'],
     afterHydrate: (ctx: any) => {
+      // 安全边界：localStorage 内容可能被恶意导入文件污染，恢复后先清洗富文本字段
+      // （渲染出口仍会再洗一次，此处为纵深防御，避免脏数据留在 store 里被导出传播）
+      sanitizeRichTextFields(ctx.store.modules)
+      sanitizeRichTextFields(ctx.store.docRef)
+
       // 迁移旧数据：保留用户已有内容，仅在为空时补默认，并升级版本号
+      // 已有本地数据的老用户不弹「开始方式」选择，避免打扰
+      // （全新用户 localStorage 里没有这份 key，才会看到三选一）
+      try {
+        if (!ctx.store.startModeChosen && localStorage.getItem('resume-editor-data')) {
+          ctx.store.startModeChosen = true
+        }
+      } catch {
+        // 隐私模式等场景下 localStorage 不可用，忽略即可
+      }
+
       const version = ctx.store.contentVersion ?? 0
       if (version < CURRENT_CONTENT_VERSION) {
         if (!ctx.store.modules || ctx.store.modules.length === 0) {

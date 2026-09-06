@@ -140,6 +140,14 @@
 
             <div class="st-row">
               <div class="st-row-text">
+                <div class="st-row-label">切换开始方式</div>
+                <div class="st-row-hint">在「示例简历 / 空白简历 / 模板库」之间重新选择（会替换当前内容）。</div>
+              </div>
+              <Button class="st-btn st-btn--ghost" @click="switchStartMode">选择</Button>
+            </div>
+
+            <div class="st-row">
+              <div class="st-row-text">
                 <div class="st-row-label">重置本地数据</div>
                 <div class="st-row-hint">清除所有本地简历内容、快照与偏好设置，恢复初始状态。</div>
               </div>
@@ -215,6 +223,12 @@ function saveAi() {
 // ---- 数据与引导 ----
 function reopenGuide() {
   store.reopenOnboarding()
+  emit('update:open', false)
+}
+
+function switchStartMode() {
+  // 用非持久化的开关唤起选择层，避免改动 startModeChosen 导致下次刷新又自动弹出
+  store.showStartMode = true
   emit('update:open', false)
 }
 

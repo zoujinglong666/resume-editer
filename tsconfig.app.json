@@ -11,5 +11,8 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"]
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
+  /* 测试文件由 vitest 独立运行，不参与应用构建的类型检查
+     （避免 vitest 未安装时 vue-tsc -b 因找不到模块而失败） */
+  "exclude": ["src/**/*.test.ts"]
 }

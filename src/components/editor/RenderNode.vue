@@ -37,7 +37,7 @@
         @input="onRichTextInput"
         @paste="onPaste"
         ref="richTextEl"
-        v-html="element.html || element.content || ''"
+        v-html="sanitizeRichHtml(element.html || element.content || '')"
       ></div>
     </template>
 
@@ -259,6 +259,7 @@
 import { ref, computed, nextTick } from 'vue'
 import { useResumeStore } from '../../stores/resume'
 import type { ResumeElement } from '../../types'
+import { sanitizeRichHtml } from '../../utils/sanitizeHtml'
 
 const props = defineProps<{
   element: ResumeElement

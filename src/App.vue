@@ -54,6 +54,13 @@
     <!-- 快捷键帮助浮层 -->
     <ShortcutHelpDialog v-model:open="showShortcuts" />
 
+    <!-- 首屏开始方式：示例 / 空白 / 模板（仅新用户首次进入时出现一次） -->
+    <StartModeDialog
+      v-if="!store.startModeChosen || store.showStartMode"
+      @choose="onStartModeChoose"
+      @skip="onStartModeSkip"
+    />
+
     <!-- Hidden file input -->
     <input ref="fileInputRef" type="file" accept=".json" class="hidden" @change="onFileSelected" />
 
@@ -85,6 +92,7 @@ import ExportCenterDialog from './components/ExportCenterDialog.vue'
 import FloatingToolbar from './components/FloatingToolbar.vue'
 import AiParseDialog from './components/AiParseDialog.vue'
 import ShortcutHelpDialog from './components/ShortcutHelpDialog.vue'
+import StartModeDialog from './components/StartModeDialog.vue'
 import SettingsDialog from './components/SettingsDialog.vue'
 import ToastContainer from './components/ToastContainer.vue'
 import { useRouter } from 'vue-router'
@@ -106,6 +114,30 @@ const isNarrowInitial =
   typeof window !== 'undefined' && window.innerWidth <= 720
 const rightView = ref<'edit' | 'ai' | null>(isNarrowInitial ? null : 'edit')
 const showShortcuts = ref(false)
+
+// ---- 首屏开始方式（示例 / 空白 / 模板）----
+async function onStartModeChoose(mode: 'sample' | 'blank' | 'template') {
+  // 非首次进入时切换会覆盖现有简历内容，先确认（首次无内容可丢，不必打扰）
+  if (store.startModeChosen) {
+    const ok = await showConfirm({
+      title: '切换开始方式',
+      description: '这会替换当前简历内容且不可撤销。建议先导出一份 JSON 备份。确定继续？',
+      confirmText: '继续',
+      cancelText: '取消',
+    })
+    if (!ok) {
+      store.showStartMode = false
+      return
+    }
+  }
+  store.chooseStartMode(mode)
+  store.showStartMode = false
+}
+
+function onStartModeSkip() {
+  store.startModeChosen = true
+  store.showStartMode = false
+}
 const fileInputRef = ref<HTMLInputElement | null>(null)
 
 // 主动回到落地页（StatusBar 的 home 按钮）

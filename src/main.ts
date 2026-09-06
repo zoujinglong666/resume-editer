@@ -5,6 +5,7 @@ import RootApp from './RootApp.vue'
 import router from './router'
 import './style.css'
 import './ui.css'
+import { sanitizeRichHtml } from './utils/sanitizeHtml'
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
@@ -88,7 +89,7 @@ app.directive('sync-html', {
     // 标记为富文本可编辑区域，供浮动工具栏识别（仅对 description/summary/content 生效）
     el.classList.add('rich-editable')
     const { value, list } = normalizeSyncHtmlBinding(binding.value)
-    el.innerHTML = formatTextForHtml(value ?? '', list)
+    el.innerHTML = sanitizeRichHtml(formatTextForHtml(value ?? '', list))
   },
   updated(el: HTMLElement, binding) {
     if (binding.value === binding.oldValue) return
@@ -97,8 +98,10 @@ app.directive('sync-html', {
     // 用户正在编辑该元素且新值非空时跳过，避免光标跳动；
     // 但清空（新值为空，如删除按钮场景）时始终强制同步，确保清除生效。
     if (value && document.activeElement === el) return
-    if (el.innerHTML !== newVal) {
-      el.innerHTML = newVal
+    // 统一安全边界：任何来源（AI / 导入 / 粘贴 / 持久化恢复）的 HTML 写入 DOM 前必须清洗
+    const safeVal = sanitizeRichHtml(newVal)
+    if (el.innerHTML !== safeVal) {
+      el.innerHTML = safeVal
     }
   }
 })
