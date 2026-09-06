@@ -71,7 +71,7 @@
       <!-- AI 帮我写 -->
       <Tip text="AI 帮我写这段">
         <Button type="button" class="desc-mini-btn desc-mini-btn-ai" @click="openAi">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/></svg>
+          <BaseIcon name="Wand2" :size="13" :stroke-width="2.2" />
         </Button>
       </Tip>
     </div>
@@ -150,6 +150,7 @@
 <script setup lang="ts">
 import Button from '../ui/Button.vue'
 import Tip from '../ui/Tip.vue'
+import BaseIcon from '../BaseIcon.vue'
 import { ref, reactive, nextTick, computed } from 'vue'
 import { handleListEnter, isCursorInListItem, handlePaste } from '../../utils/smartPaste'
 import { useResumeStore } from '../../stores/resume'

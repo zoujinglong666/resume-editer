@@ -102,6 +102,14 @@
         </Button>
       </template>
 
+      <!-- 快捷键 & 使用引导：常驻可发现入口 -->
+      <Button variant="ghost" tip="快捷键 (?)" :tip-margin="6" class="phasebar-icon-btn" @click="$emit('open-shortcuts')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01"/><path d="M6 14h12"/></svg>
+      </Button>
+      <Button variant="ghost" tip="使用引导" :tip-margin="6" class="phasebar-icon-btn" @click="$emit('open-help')">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.8.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>
+      </Button>
+
       <!-- Settings 面板入口（齿轮） -->
       <Button
         variant="ghost"
@@ -182,7 +190,7 @@ const store = useResumeStore()
 
 const props = defineProps<{ aiPanelOpen?: boolean }>()
 
-const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'ai-parse', 'toggle-ai-panel', 'toggle-edit', 'open-settings'])
+const emit = defineEmits(['export-pdf', 'import-json', 'export-json', 'reset', 'preview', 'quick-export-pdf', 'export-image', 'ai-optimize', 'ai-parse', 'toggle-ai-panel', 'toggle-edit', 'open-settings', 'open-shortcuts', 'open-help'])
 
 function runAction(e: 'export-pdf' | 'import-json' | 'export-json' | 'reset' | 'preview' | 'quick-export-pdf' | 'export-image') {
   emit(e)

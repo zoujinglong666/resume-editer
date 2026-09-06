@@ -66,6 +66,20 @@
           </div>
         </template>
       </draggable>
+
+      <!-- 添加模块入口（离线可用，无需 AI） -->
+      <button class="add-module-btn" @click="showAddMenu = !showAddMenu">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        添加模块
+      </button>
+      <div v-if="showAddMenu" class="add-module-menu">
+        <button
+          v-for="t in addableModules"
+          :key="t.type"
+          class="add-module-item"
+          @click="addModuleOfType(t.type)"
+        >{{ t.label }}</button>
+      </div>
     </div>
 
     <!-- Selected Module Detail -->
@@ -147,7 +161,7 @@
                   </Button>
                 </CollapsibleTrigger>
                 <Tip text="拖拽排序">
-                  <span class="item-drag-handle cursor-move opacity-0 group-hover/item:opacity-100 transition-opacity">
+                  <span class="item-drag-handle cursor-move opacity-50 group-hover/item:opacity-100 focus-visible:opacity-100 transition-opacity">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="5" r="2"/><circle cx="15" cy="5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="9" cy="19" r="2"/><circle cx="15" cy="19" r="2"/></svg>
                   </span>
                 </Tip>
@@ -155,7 +169,7 @@
                 <span class="text-xs font-semibold" style="color: var(--primary-600);">条目</span>
               </div>
               <Button
-                class="ui-btn ui-btn--danger ui-btn--sm opacity-0 group-hover/item:opacity-100"
+                class="ui-btn ui-btn--danger ui-btn--sm opacity-50 group-hover/item:opacity-100 focus-visible:opacity-100"
                 @click="store.removeItem(store.selectedModule!.id, item.id)"
               >删除</Button>
             </div>
@@ -300,6 +314,21 @@ function onModulesReordered() {
 
 // ---- Personal Field Management ----
 const availablePresets = computed(() => store.getAvailablePresets())
+
+// ---- 添加模块（离线可用，无需 AI） ----
+const showAddMenu = ref(false)
+const addableModules: { type: ModuleType; label: string }[] = [
+  { type: 'education', label: '教育经历' },
+  { type: 'experience', label: '工作经历' },
+  { type: 'project', label: '项目经历' },
+  { type: 'skill', label: '专业技能' },
+  { type: 'strength', label: '个人优势' },
+  { type: 'custom', label: '自定义模块' },
+]
+function addModuleOfType(type: ModuleType) {
+  store.addModule(type)
+  showAddMenu.value = false
+}
 
 // ---- Item Context Menu (Reka UI) ----
 
@@ -570,5 +599,49 @@ function onAddItem() {
   border-radius: 4px;
   padding: 1px 5px;
   flex-shrink: 0;
+}
+
+/* 添加模块入口 */
+.add-module-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border: 1px dashed var(--border-color, #d0d5dd);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-secondary, #5f6368);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.add-module-btn:hover {
+  border-color: var(--primary-color, #129c84);
+  color: var(--primary-color, #129c84);
+  background: rgba(15, 126, 108, 0.05);
+}
+.add-module-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-top: 6px;
+}
+.add-module-item {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: var(--surface-hover, rgba(0, 0, 0, 0.03));
+  text-align: left;
+  font-size: 13px;
+  color: var(--text-primary, #1f2329);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.add-module-item:hover {
+  background: rgba(15, 126, 108, 0.1);
+  color: var(--primary-color, #129c84);
 }
 </style>

@@ -53,7 +53,7 @@
           <div class="flex items-center justify-between" style="margin-bottom: var(--tight-gap);">
             <span class="text-xs font-medium text-[var(--primary-color)]">条目 {{ idx + 1 }}</span>
             <Button
-              class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-0 group-hover/item:opacity-100 transition-all"
+              class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-50 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all"
               @click="store.removeItem(selectedModule.id, item.id)"
             >删除</Button>
           </div>

@@ -16,6 +16,8 @@
       @toggle-ai-panel="rightView = rightView === 'ai' ? 'edit' : 'ai'"
       @toggle-edit="rightView = rightView === 'edit' ? null : 'edit'"
       @open-settings="showSettings = true"
+      @open-shortcuts="showShortcuts = true"
+      @open-help="store.showOnboarding = true"
     />
 
     <!-- Settings 面板 -->

@@ -1,7 +1,7 @@
 <template>
   <div class="education-module">
     <ItemContextMenu v-for="item in module.items" :key="item.id" :items="menuItemsFor(item.id)">
-        <div class="module-item">
+        <div class="module-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
       <div class="item-header" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
         <span
           class="item-title"
@@ -100,6 +100,7 @@ import { useResumeStore } from '../../stores/resume'
 import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import { handleFieldNav } from '../../utils/fieldNav'
 import { PopoverRoot, PopoverTrigger, PopoverPortal, PopoverContent, PopoverClose } from 'reka-ui'
 import Switch from '../ui/Switch.vue'
 import Tip from '../ui/Tip.vue'

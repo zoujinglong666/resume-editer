@@ -1,7 +1,7 @@
 <template>
   <div>
     <ItemContextMenu v-for="item in module.items" :key="item.id" :items="menuItemsFor(item.id)">
-        <div class="module-item">
+        <div class="module-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
       <div
         class="item-title"
         contenteditable="true"
@@ -28,6 +28,7 @@ import { useResumeStore } from '../../stores/resume'
 import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import { handleFieldNav } from '../../utils/fieldNav'
 import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()

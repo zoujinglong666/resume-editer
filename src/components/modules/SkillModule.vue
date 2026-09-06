@@ -7,13 +7,13 @@
         :key="item.id"
         :items="menuItemsFor(item.id)"
       >
-        <div class="skill-list-item">
+        <div class="skill-list-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
         <span
           class="skill-list-category"
           contenteditable="true"
+          data-nav-enter
           :data-placeholder="'技术类别'"
           @blur="updateField(item.id, 'name', $event)"
-          @keydown="onFieldKeydown($event, item.id, 'name')"
           @paste="onPaste"
         >{{ item.name }}</span>
         <span class="skill-list-sep">：</span>
@@ -22,7 +22,6 @@
           contenteditable="true"
           :data-placeholder="'关键词1、关键词2、关键词3'"
           @blur="updateField(item.id, 'content', $event)"
-          @keydown="onFieldKeydown($event, item.id, 'content')"
           @paste="onPaste"
         >{{ item.content }}</span>
       </div>
@@ -36,13 +35,13 @@
         :key="item.id"
         :items="menuItemsFor(item.id)"
       >
-        <div class="skill-bar-container">
+        <div class="skill-bar-container" :data-field-nav-item="item.id" @keydown="handleFieldNav">
         <span
           class="skill-bar-label font-medium text-[var(--text-primary)]"
           contenteditable="true"
+          data-nav-enter
           :data-placeholder="'技能名称'"
           @blur="updateField(item.id, 'name', $event)"
-          @keydown="onFieldKeydown($event, item.id, 'bar-name')"
           @paste="onPaste"
         >{{ item.name }}</span>
         <div>
@@ -58,7 +57,6 @@
               contenteditable="true"
               :data-placeholder="'熟练度'"
               @blur="updateField(item.id, 'level', $event)"
-              @keydown="onFieldKeydown($event, item.id, 'bar-level')"
               @paste="onPaste"
             >{{ item.level }}</span>
           </div>
@@ -80,6 +78,7 @@ import { useResumeStore } from '../../stores/resume'
 import type { ResumeModule } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import { handleFieldNav } from '../../utils/fieldNav'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()
@@ -153,29 +152,6 @@ function onPaste(e: ClipboardEvent) {
   handlePaste(e)
 }
 
-// ---- Field Navigation ----
-function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string) {
-  if (e.key === 'Tab') {
-    e.preventDefault()
-    if (isListMode.value) {
-      // List mode: name → content
-      if (currentField === 'name' && !e.shiftKey) {
-        const nextEl = document.querySelector(`[data-placeholder="'关键词1、关键词2、关键词3'"]`) as HTMLElement
-        if (nextEl) nextEl.focus()
-      } else if (currentField === 'content' && e.shiftKey) {
-        const prevEl = document.querySelector(`[data-placeholder="'技术类别'"]`) as HTMLElement
-        if (prevEl) prevEl.focus()
-      }
-    }
-  } else if (e.key === 'Enter' && !e.shiftKey) {
-    if (isListMode.value && currentField === 'name') {
-      e.preventDefault()
-      const nextEl = document.querySelector(`[data-placeholder="'关键词1、关键词2、关键词3'"]`) as HTMLElement
-      if (nextEl) nextEl.focus()
-    }
-  }
-}
-
 function skillWidth(level: string | boolean | undefined): string {
   const map: Record<string, string> = {
     '入门': '20%',
@@ -212,11 +188,6 @@ function skillWidth(level: string | boolean | undefined): string {
 .skill-list-item:hover {
   background: var(--surface-hover, rgba(0, 0, 0, 0.02));
 }
-.skill-list-item:focus-within {
-  border-color: var(--primary-200, #5fd0ba);
-  background: var(--surface-active, rgba(15, 126, 108, 0.03));
-  box-shadow: 0 0 0 3px var(--primary-50, rgba(15, 126, 108, 0.1));
-}
 .skill-list-item:last-child {
   margin-bottom: 0;
 }
@@ -233,8 +204,8 @@ function skillWidth(level: string | boolean | undefined): string {
 }
 
 .skill-list-category:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .skill-list-category:empty::before {
@@ -259,8 +230,8 @@ function skillWidth(level: string | boolean | undefined): string {
 }
 
 .skill-list-keywords:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .skill-list-keywords:empty::before {

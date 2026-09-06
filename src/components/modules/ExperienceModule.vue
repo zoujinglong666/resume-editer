@@ -1,7 +1,7 @@
 <template>
   <div>
     <ItemContextMenu v-for="item in module.items" :key="item.id" :items="menuItemsFor(item.id)">
-        <div class="module-item">
+        <div class="module-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
       <div class="item-header" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
         <span
           class="item-title"
@@ -91,6 +91,7 @@ import Switch from '../ui/Switch.vue'
 import Tip from '../ui/Tip.vue'
 import DescWithToolbar from './DescWithToolbar.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import { handleFieldNav } from '../../utils/fieldNav'
 
 const props = defineProps<{ module: ResumeModule }>()
 const store = useResumeStore()

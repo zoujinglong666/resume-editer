@@ -6,13 +6,13 @@
       :key="item.id"
       :items="menuItemsFor(item.id)"
     >
-      <div class="strength-item">
+      <div class="strength-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
       <span
         class="strength-label"
         contenteditable="true"
+        data-nav-enter
         :data-placeholder="'能力标签'"
         @blur="updateField(item.id, 'title', $event)"
-        @keydown="onFieldKeydown($event, item.id, 'title')"
         @paste="onPaste"
       >{{ item.title }}</span>
       <span class="strength-sep">：</span>
@@ -39,6 +39,7 @@ import { useResumeStore } from '../../stores/resume'
 import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
 import { handlePaste } from '../../utils/smartPaste'
+import { handleFieldNav } from '../../utils/fieldNav'
 import DescWithToolbar from './DescWithToolbar.vue'
 
 const props = defineProps<{ module: ResumeModule }>()
@@ -122,26 +123,7 @@ function onPaste(e: ClipboardEvent) {
   handlePaste(e)
 }
 
-// ---- Field Navigation ----
-function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string) {
-  if (e.key === 'Tab') {
-    e.preventDefault()
-    // title → content
-    if (currentField === 'title' && !e.shiftKey) {
-      const nextEl = document.querySelector(`[data-placeholder="'量化事实或证据'"]`) as HTMLElement
-      if (nextEl) nextEl.focus()
-    } else if (currentField === 'content' && e.shiftKey) {
-      const prevEl = document.querySelector(`[data-placeholder="'能力标签'"]`) as HTMLElement
-      if (prevEl) prevEl.focus()
-    }
-  } else if (e.key === 'Enter' && !e.shiftKey) {
-    if (currentField === 'title') {
-      e.preventDefault()
-      const nextEl = document.querySelector(`[data-placeholder="'量化事实或证据'"]`) as HTMLElement
-      if (nextEl) nextEl.focus()
-    }
-  }
-}
+
 </script>
 
 <style scoped>
@@ -166,11 +148,6 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
 .strength-item:hover {
   background: var(--surface-hover, rgba(0, 0, 0, 0.02));
 }
-.strength-item:focus-within {
-  border-color: var(--primary-200, #5fd0ba);
-  background: var(--surface-active, rgba(15, 126, 108, 0.03));
-  box-shadow: 0 0 0 3px var(--primary-50, rgba(15, 126, 108, 0.1));
-}
 .strength-item:last-child {
   margin-bottom: 0;
 }
@@ -187,8 +164,8 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
 }
 
 .strength-label:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .strength-label:empty::before {
@@ -212,8 +189,8 @@ function onFieldKeydown(e: KeyboardEvent, _itemId: string, currentField: string)
 }
 
 .strength-fact:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .strength-fact:empty::before {

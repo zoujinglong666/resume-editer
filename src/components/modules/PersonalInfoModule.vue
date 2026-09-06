@@ -21,6 +21,7 @@
           <BaseIcon
             v-if="getFieldIcon(item, 'position')"
             :name="getFieldIcon(item, 'position')"
+            :size="14"
             class="personal-field-icon"
           />
           <div
@@ -39,6 +40,7 @@
               <BaseIcon
                 v-if="field.icon"
                 :name="field.icon"
+                :size="14"
                 class="personal-field-icon"
               />
               <select
@@ -93,6 +95,7 @@
               <BaseIcon
                 v-if="field.icon"
                 :name="field.icon"
+                :size="14"
                 class="personal-field-icon"
               />
               <select
@@ -347,9 +350,10 @@ function removeAvatar() {
 .personal-field-icon {
   width: 14px;
   height: 14px;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  align-self: center;
+  vertical-align: middle;
   color: var(--primary-500);
-  margin-right: 4px;
 }
 
 .personal-info-row {
@@ -390,6 +394,7 @@ function removeAvatar() {
   outline: none;
   border-radius: 3px;
   padding: 1px 3px;
+  line-height: 1;
   transition: background 0.2s ease;
 }
 
@@ -398,8 +403,8 @@ function removeAvatar() {
 }
 
 .personal-info-value:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 /* 下拉型字段（性别/政治面貌等） */
@@ -417,7 +422,7 @@ function removeAvatar() {
 
 .personal-select:focus {
   border-color: var(--primary-color, #129c84);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 /* 日期（年月）选择器 */
@@ -438,7 +443,7 @@ function removeAvatar() {
 
 .personal-date-input:focus {
   border-color: var(--primary-color, #129c84);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .personal-field-delete-btn {
@@ -491,8 +496,8 @@ function removeAvatar() {
 }
 
 .personal-name:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .personal-position {
@@ -511,8 +516,8 @@ function removeAvatar() {
 }
 
 .personal-position:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 .personal-summary {
@@ -531,8 +536,8 @@ function removeAvatar() {
 }
 
 .personal-summary:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
   border-color: var(--primary-200);
 }
 
@@ -574,6 +579,7 @@ function removeAvatar() {
   outline: none;
   border-radius: 3px;
   padding: 1px 3px;
+  line-height: 1;
   transition: background 0.2s ease;
 }
 
@@ -582,8 +588,8 @@ function removeAvatar() {
 }
 
 .personal-extra-value:focus {
-  background: var(--primary-50, #ecfdf9);
-  box-shadow: 0 0 0 2px var(--primary-200, #5fd0ba);
+  background: rgba(15, 126, 108, 0.1);
+  box-shadow: 0 0 0 2px rgba(15, 126, 108, 0.2);
 }
 
 /* 打印时隐藏未填写的字段，避免留空标签 */

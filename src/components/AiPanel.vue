@@ -246,6 +246,16 @@
         </Button>
       </template>
 
+      <!-- 离线 ATS 兼容性检查（无需 API Key） -->
+      <template v-if="activeFeature === 'ats'">
+        <AtsChecker />
+      </template>
+
+      <!-- 离线简历评分（无需 API Key） -->
+      <template v-if="activeFeature === 'score'">
+        <ScoringPanel />
+      </template>
+
       <!-- Optimize Tab -->
       <template v-if="activeFeature === 'optimize'">
         <div class="ai-section">
@@ -498,6 +508,8 @@
 
 <script setup lang="ts">
 import Button from './ui/Button.vue'
+import AtsChecker from './AtsChecker.vue'
+import ScoringPanel from './ScoringPanel.vue'
 import { ref, computed, reactive, watch } from 'vue'
 import { useResumeStore } from '../stores/resume'
 import {
@@ -518,7 +530,7 @@ const store = useResumeStore()
 
 // ---- 三段式分组 ----
 type GroupKey = 'write' | 'review' | 'improve'
-type FeatureKey = 'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize' | 'jd-optimize'
+type FeatureKey = 'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize' | 'jd-optimize' | 'ats' | 'score'
 
 const groups: { key: GroupKey; label: string }[] = [
   { key: 'write', label: '写' },
@@ -535,6 +547,8 @@ const features: Record<GroupKey, { key: FeatureKey; label: string; icon: string 
   review: [
     { key: 'ai-score', label: 'AI 评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 4 2-7L2 9h7z"/></svg>' },
     { key: 'jd', label: 'JD 匹配度', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+    { key: 'ats', label: 'ATS 检查', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' },
+    { key: 'score', label: '简历评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>' },
   ],
   improve: [
     { key: 'optimize', label: '一键优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>' },
@@ -556,7 +570,7 @@ watch(() => store.requestAiTab, (tab) => {
   if (!tab) return
   const groupFor: Partial<Record<FeatureKey, GroupKey>> = {
     generate: 'write', polish: 'write',
-    'ai-score': 'review', jd: 'review',
+    'ai-score': 'review', jd: 'review', ats: 'review', score: 'review',
     optimize: 'improve', 'jd-optimize': 'improve', summary: 'improve',
   }
   const g = groupFor[tab as FeatureKey]

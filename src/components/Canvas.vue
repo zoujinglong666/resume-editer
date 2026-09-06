@@ -2,7 +2,7 @@
   <div class="app-canvas-area" ref="scrollContainer">
     <!-- 起手式引导浮层：首次空白简历时，3 步砍冷启动 -->
     <div
-      v-if="store.showOnboarding && store.overallCompletion === 0"
+      v-if="store.showOnboarding"
       class="onboarding-overlay no-print"
     >
       <div class="onboarding-card">
@@ -193,6 +193,15 @@
                 <CustomModule v-else-if="mod.type === 'custom'" :module="mod" />
               </div>
 
+              <!-- 空模块提示：避免用户以为「坏了」 -->
+              <div
+                v-if="['experience', 'education', 'project'].includes(mod.type) && (mod.items?.length ?? 0) === 0"
+                class="module-empty-hint no-print"
+              >
+                <div class="module-empty-title">「{{ mod.title }}」还没有内容</div>
+                <div class="module-empty-sub">点击下方「＋ 添加条目」开始填写，或先编辑其它模块</div>
+              </div>
+
               <!-- Add Item Button -->
               <Button
                 v-if="mod.type === 'personal'"
@@ -253,6 +262,7 @@ import Tip from './ui/Tip.vue'
 import { ref, watch, nextTick, computed, onMounted } from 'vue'
 import draggable from 'vuedraggable'
 import { useResumeStore } from '../stores/resume'
+import { showConfirm } from '../utils/confirm'
 import RenderNode from './editor/RenderNode.vue'
 // ResumeModule type not used directly in template
 import PersonalInfoModule from './modules/PersonalInfoModule.vue'
@@ -385,7 +395,15 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
       label: '删除模块',
       icon: '🗑️',
       danger: true,
-      action: () => store.removeModule(moduleId)
+      action: async () => {
+        const ok = await showConfirm({
+          title: '删除模块',
+          description: `确定删除「${mod.title}」吗？该模块下的所有内容都会被移除。`,
+          confirmText: '删除',
+          cancelText: '取消',
+        })
+        if (ok) store.removeModule(moduleId)
+      }
     })
   }
 
@@ -612,6 +630,23 @@ watch(() => store.selectedElementId, (newId) => {
   transition: color 0.15s ease;
 }
 .onboarding-skip:hover { color: var(--text-secondary, #475569); }
+
+/* ===== 空模块提示 ===== */
+.module-empty-hint {
+  padding: 20px 12px 6px;
+  text-align: center;
+  line-height: 1.6;
+}
+.module-empty-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary, #475569);
+}
+.module-empty-sub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--text-muted, #94a3b8);
+}
 @media (max-width: 640px) {
   .onboarding-steps { grid-template-columns: 1fr; }
 }

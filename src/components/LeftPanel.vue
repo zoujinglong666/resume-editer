@@ -137,12 +137,12 @@
           <span class="text-sm flex-1 truncate">{{ ver.name }}</span>
           <span class="text-xs text-[var(--text-muted)] shrink-0">{{ formatDate(ver.updatedAt) }}</span>
           <Button
-            class="text-xs opacity-0 group-hover/ver:opacity-100 transition-all shrink-0"
+            class="text-xs opacity-50 group-hover/ver:opacity-100 focus-visible:opacity-100 transition-all shrink-0"
             style="padding: 2px 4px; color: var(--primary-color); background: rgba(15,126,108,0.08); border-radius: 4px;"
             @click.stop="handleRenameVersion(ver)"
           >改名</Button>
           <Button
-            class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-0 group-hover/ver:opacity-100 transition-all shrink-0"
+            class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-50 group-hover/ver:opacity-100 focus-visible:opacity-100 transition-all shrink-0"
             style="padding: 2px 4px;"
             @click.stop="store.deleteVersion(ver.id)"
           >删除</Button>
@@ -204,12 +204,12 @@
           <span class="text-sm flex-1 truncate">{{ tpl.name }}</span>
           <span class="text-xs text-[var(--text-muted)] shrink-0">{{ formatDate(tpl.updatedAt) }}</span>
           <Button
-            class="text-xs opacity-0 group-hover/tpl:opacity-100 transition-all shrink-0"
+            class="text-xs opacity-50 group-hover/tpl:opacity-100 focus-visible:opacity-100 transition-all shrink-0"
             style="padding: 2px 6px; color: var(--primary-color); background: rgba(15,126,108,0.08); border-radius: 4px;"
             @click.stop="previewTemplate = tpl; previewTemplateOpen = true"
           >查看</Button>
           <Button
-            class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-0 group-hover/tpl:opacity-100 transition-all shrink-0"
+            class="text-xs text-[var(--color-error)] hover:opacity-80 opacity-50 group-hover/tpl:opacity-100 focus-visible:opacity-100 transition-all shrink-0"
             style="padding: 2px 4px;"
             @click.stop="store.deleteTemplate(tpl.id)"
           >删除</Button>
