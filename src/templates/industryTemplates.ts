@@ -1346,9 +1346,53 @@ const customerSuccess = mk(
   { titleStyle: 'pill' },
 )
 
+// ══════════════════════════════════════════════════════════════
+// 全栈开发工程师（Vue 前端 + Node/NestJS/PostgreSQL 服务端 + Flutter 跨端 + AI 工程）
+// ══════════════════════════════════════════════════════════════
+const fullstack = mk(
+  { id: 'tpl_fullstack', name: '全栈开发工程师', industry: '全栈 / Full-stack', icon: '🧩', description: 'Vue + Node/NestJS/PostgreSQL + Flutter 跨端 + AI 工程', category: '互联网技术' },
+  '#0F766E',
+  {
+    name: '【你的姓名】', position: '全栈开发工程师', phone: '【联系电话】', email: '【邮箱】', location: '【所在城市】',
+    summary: 'X 年经验的全栈开发工程师，前端（Vue 3 / TypeScript / Vite）与服务端（Node.js / NestJS / PostgreSQL）双线能力兼备，并持续实践 AI 应用工程（LLM / Structured Output / RAG / Agent）。',
+    education: [
+      { school: '【毕业院校】', degree: '【学历】', major: '【专业】', dateRange: '【入学年月】~【毕业年月】', description: '【主修课程 / 研究方向 / 荣誉奖项 / 校园项目】' },
+    ],
+    strengths: [
+      { title: '综合工程能力', content: '拥有 X 年前端开发经验，技术栈覆盖 Vue 3 / TypeScript / Vite 前端生态，以及 Node.js / NestJS / PostgreSQL 服务端能力，具备从需求分析、架构设计到前后端协同开发与部署的完整工程能力。同时具备 Flutter、小程序跨端开发经验，并持续实践 AI 应用工程技术（LLM API、Structured Output、Tool Calling、RAG、MCP、Agent）。相比单纯页面开发，更擅长解决复杂交互、业务抽象、组件设计、工程化以及前后端协同问题。' },
+      { title: '复杂业务工程能力', content: '拥有 ERP / WMS 高复杂度业务开发经验，能处理大量业务状态、数据联动与复杂交互，不止于普通 CRUD 页面' },
+      { title: '全栈协同能力', content: '以前端为核心，同时具备 Node.js / NestJS / PostgreSQL 服务端能力，以及 Flutter、小程序跨端开发经验，可独立完成前后端协同开发' },
+      { title: '前端工程化能力', content: '具备组件抽象、Hooks 设计、性能优化、异常监控与大型后台架构实践经验' },
+      { title: 'AI Native 开发意识', content: '已将 AI Coding 深度融入日常研发流程，并正在从传统软件研发向 LLM / Agent 应用工程方向扩展' },
+    ],
+    skills: [
+      { name: '前端工程', content: 'Vue 3 + TypeScript + Vite + Element Plus + Pinia + Vue Router；熟悉 Composition API、复杂中后台 / ERP / WMS 系统；具备复杂表格、动态表单、可编辑表格、拖拽、动态路由、多页签等高交互场景开发经验；熟悉前端性能优化、异常监控、权限控制与请求封装' },
+      { name: '服务端开发', content: 'Node.js / TypeScript 服务端开发；熟悉 NestJS 模块化架构与 RESTful API 设计；熟练 PostgreSQL、TypeORM 等数据库技术；具备 JWT / Refresh Token 鉴权体系开发经验；了解 Redis 缓存及常见后端缓存策略；可独立完成中小型应用的前后端开发与部署' },
+      { name: '跨端与移动', content: 'Flutter / Dart 基础开发；具备 Android / iOS 跨端应用经验；熟悉 Riverpod、本地存储、本地通知等常用 Flutter 技术；具备微信小程序开发经验' },
+      { name: 'AI 工程能力', content: '长期使用 AI Coding 辅助需求拆解、技术方案设计、代码生成、Review、重构与 Debug；了解 LLM API 调用与 AI 应用开发模式；正在重点实践 Prompt Engineering、Structured Output、Function / Tool Calling、RAG、Embedding + 向量数据库、Agent Workflow、MCP、Agent Memory、AI 应用可观测性' },
+      { name: '工程化与质量', content: '具备业务组件、Composable Hooks、工具库抽象与二次封装能力；熟悉前端性能优化、异常监控、工程化建设；具备 CI/CD 与部署经验；重视 TypeScript 类型设计与代码可维护性' },
+    ],
+    experience: [
+      { company: '【公司名称】科技有限公司', position: '全栈开发工程师', dateRange: '20XX.XX ~ 2026.XX', description: '• 负责公司 ERP / WMS 企业级管理系统的前端研发，业务覆盖仓储、库存、入库、出库、装箱、商品管理等模块\n• 针对大量复杂业务联动，将页面逻辑拆分为业务 Hooks、领域方法及通用组件，降低页面复杂度并提升可维护性\n• 二次封装 Element Plus Table，建设统一高级表格能力：动态列配置、可编辑单元格、行内编辑、表单校验、列拖拽、密度切换、异步数据源；并隔离编辑状态与业务数据，减少大型可编辑表格的无效响应式更新\n• 沉淀企业级组件体系（PlusTable、EditableTable、DataSelect、ApiTreeSelect、UploadImporter、useTabPage 等）与 Composable Hooks，通过配置化与业务抽象提升复杂后台开发效率\n• 设计动态路由及多页签体系：动态路由注册、跨页面数据传递、TagsView 状态同步、动态组件加载与 HMR 路由恢复，解决大型后台多页签状态管理问题\n• 设计并实现统一前端异常监控模块，采集 JS Runtime / Promise / Vue / Resource / HTTP 异常，实现采样、聚合、去重、批量上报与告警，降低无效告警\n• 将 AI Coding 引入日常研发流程，用于需求拆解、方案设计、类型设计、业务逻辑实现、Bug 定位、代码 Review、重构与文档生成' },
+    ],
+    projects: [
+      { name: 'ERP / WMS 企业管理系统', role: '核心前端研发', dateRange: '', description: '技术栈：Vue 3 / TypeScript / Vite / Element Plus\n• 负责仓储、库存、入库、出库、装箱等核心业务模块开发\n• 针对复杂装箱业务设计单件装 / 混装数据模型及联动逻辑，处理规格、数量、体积、重量等多字段实时计算与数据转换\n• 针对大型表格编辑场景优化响应式更新策略，减少输入过程中的无效数据更新与组件重渲染\n• 建设统一错误监控与告警机制，提升线上问题发现与定位效率', link: '' },
+      { name: '企业级前端组件体系', role: '组件 / 基础设施负责人', dateRange: '', description: '技术栈：Vue 3 / TypeScript / Element Plus\n• PlusTable 提供列配置、编辑、分页、拖拽、动态高度等高级表格能力\n• EditableTable 提供 Excel 式单元格编辑、行级校验、批量校验及编辑生命周期\n• UploadImporter 提供文件拖拽上传、进度、失败重试、并发锁与状态恢复\n• Dialog / QuickDialog 统一管理复杂弹窗生命周期；useTabPage 提供动态注册、跨页面通信与多页签生命周期管理', link: '' },
+      { name: 'XXX 小程序', role: '参与 / 独立开发', dateRange: '', description: '技术栈：XXX\n• 负责页面搭建、组件封装、状态管理、接口联调及业务功能实现\n• 针对移动端场景优化页面交互体验，完成小程序端适配与发布流程\n• 【建议根据真实项目补充项目名称、用户场景、核心功能与实际成果】', link: '' },
+      { name: 'Flutter 跨端应用', role: '独立开发（含服务端）', dateRange: '', description: '技术栈：Flutter / Dart / Riverpod / NestJS / PostgreSQL\n• 使用 Flutter / Dart 覆盖移动端 UI、状态管理（Riverpod）、本地存储、接口通信\n• 服务端采用 NestJS + PostgreSQL，实现用户与业务数据管理、JWT 鉴权、Refresh Token 等基础能力\n• 通过该项目建立从 Web 前端向移动端与全栈应用扩展的工程能力', link: '' },
+      { name: 'AI Agent 智能助手【开发中】', role: '独立设计 / 开发中', dateRange: '', description: '技术方向：LLM / Agent / RAG / Tool Calling / MCP / NestJS / Vue\n• 面向真实业务场景设计 AI Agent，目标是让 Agent 根据目标自主调用工具、获取信息、分析上下文并完成任务（而非单纯聊天）\n• 技术方向：LLM 多轮对话、Structured Output、Function / Tool Calling、Agent Workflow、RAG 知识库、Embedding + 向量数据库、MCP 工具接入、Agent Memory、流式响应\n• 规划能力：Agent Execution Trace、Token / Cost Tracking、Prompt 版本管理、错误处理、前后端完整工程化部署\n• 【开发中】当前未完成的能力请明确标注，面试时勿描述成已上线项目', link: '' },
+    ],
+    custom: [
+      { title: '🎯 求职方向', content: '• 主要方向：全栈开发工程师 / AI 全栈开发工程师 / Agent Engineer\n• 兼容方向：高级前端开发工程师 / 前端工程化开发 / 全栈开发工程师' },
+    ],
+  },
+  { titleStyle: 'underline' },
+)
+
 // 所有模板变量声明完成后统一定义，避免前向引用（used before declaration）
 export const INDUSTY_TEMPLATES: BuiltInTemplate[] = [
   defaultLiyupi,
+  fullstack,
   backend,
   frontend,
   agent,

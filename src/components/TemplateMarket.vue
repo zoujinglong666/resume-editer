@@ -146,6 +146,16 @@ const builtInTemplates: BuiltInTemplate[] = [
     file: 'ai-agent-engineer-v2.json',
   },
   {
+    id: 'ai-agent-engineer-zou',
+    name: 'AI Agent 工程师（真实项目版）',
+    description: '基于本人真实 GitHub：钉钉群 Agent / 企业 RAG / 低代码 Agent / 基金守护 / 高考志愿 Agent',
+    icon: '🧠',
+    category: 'tech',
+    tags: ['AI', 'Agent', 'RAG', '真实项目'],
+    previewColor: 'linear-gradient(135deg, #065F46 0%, #10B981 100%)',
+    file: 'ai-agent-engineer-zou.json',
+  },
+  {
     id: 'frontend-engineer',
     name: '高级前端工程师',
     description: '适合前端方向，突出 React/Vue 生态、性能优化、工程化',
@@ -154,6 +164,16 @@ const builtInTemplates: BuiltInTemplate[] = [
     tags: ['前端', 'React', 'Vue'],
     previewColor: 'linear-gradient(135deg, #0F7E6C 0%, #2BB39A 100%)',
     file: 'frontend-engineer.json',
+  },
+  {
+    id: 'fullstack-developer',
+    name: '全栈开发工程师',
+    description: '适合前后端协同方向，突出 Vue + Node/NestJS/PostgreSQL + Flutter 跨端 + AI 工程',
+    icon: '🧩',
+    category: 'tech',
+    tags: ['全栈', 'Vue', 'NestJS', 'AI'],
+    previewColor: 'linear-gradient(135deg, #0F766E 0%, #2DD4BF 100%)',
+    file: 'fullstack-developer.json',
   },
   {
     id: 'product-manager',

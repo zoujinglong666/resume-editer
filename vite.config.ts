@@ -13,6 +13,13 @@ export default defineConfig({
         changeOrigin: true,
         rewrite: (p) => p.replace(/^\/api\/sensenova/, ''),
       },
+      // Agnes 2.5 Flash：浏览器直连 apihub.agnes-ai.com 同样可能遇 CORS，
+      // dev 下走同源代理 /api/agnes 转发；生产可设 VITE_AGNES_PROXY 指向同源网关。
+      '/api/agnes': {
+        target: 'https://apihub.agnes-ai.com/v1',
+        changeOrigin: true,
+        rewrite: (p) => p.replace(/^\/api\/agnes/, ''),
+      },
     },
   },
   build: {

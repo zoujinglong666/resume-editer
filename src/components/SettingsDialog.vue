@@ -53,6 +53,7 @@
                 <option value="openai">OpenAI</option>
                 <option value="claude">Claude</option>
                 <option value="sensenova"> SenseNova</option>
+                <option value="agnes">Agnes 2.5 Flash</option>
                 <option value="custom">自定义</option>
               </select>
             </div>

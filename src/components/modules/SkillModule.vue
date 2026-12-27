@@ -21,9 +21,10 @@
           class="skill-list-keywords"
           contenteditable="true"
           :data-placeholder="'关键词1、关键词2、关键词3'"
-          @blur="updateField(item.id, 'content', $event)"
+          v-sync-html="item.content"
+          @blur="updateRichField(item.id, 'content', $event)"
           @paste="onPaste"
-        >{{ item.content }}</span>
+        ></span>
       </div>
     </ItemContextMenu>
     </template>
@@ -146,6 +147,12 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 function updateField(itemId: string, field: string, e: FocusEvent) {
   const value = (e.target as HTMLElement).innerText
   store.updateItem(props.module.id, itemId, field, value)
+}
+
+function updateRichField(itemId: string, field: string, e: FocusEvent) {
+  let html = (e.target as HTMLElement).innerHTML
+  if (html === '<br>' || html === '<div><br></div>' || html === '<p><br></p>') html = ''
+  store.updateItem(props.module.id, itemId, field, html)
 }
 
 function onPaste(e: ClipboardEvent) {

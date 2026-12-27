@@ -15,6 +15,7 @@
               <option value="openai">OpenAI (GPT)</option>
               <option value="claude">Anthropic (Claude)</option>
               <option value="sensenova">商汤 SenseNova（免费·推荐）</option>
+              <option value="agnes">Agnes 2.5 Flash（免费）</option>
               <option value="custom">自定义端点</option>
             </select>
           </div>
@@ -67,6 +68,13 @@
               <option value="deepseek-v4-flash">deepseek-v4-flash（免费·走商汤端点）</option>
               <option value="sensenova-u1-fast">sensenova-u1-fast（信息图专用）</option>
             </select>
+            <select
+              v-else-if="configForm.provider === 'agnes'"
+              v-model="configForm.model"
+              class="ai-input"
+            >
+              <option value="agnes-2.5-flash">agnes-2.5-flash（免费·512K 上下文）</option>
+            </select>
             <input
               v-else
               v-model="configForm.model"
@@ -107,7 +115,7 @@
       </Button>
     </div>
 
-    <!-- 三段式分组：写 / 评 / 改 -->
+    <!-- 分组：AI 优化 / 简历体检 -->
     <div class="ai-groups">
       <button
         v-for="g in groups"
@@ -376,7 +384,13 @@
           <div class="ai-result-content">
             <div v-for="mod in jdoResult.modules" :key="mod.id" class="ai-opt-module">
               <strong>{{ moduleTitle(mod.id) }}</strong>
-              <p v-for="(it, i) in mod.items" :key="i">{{ it }}</p>
+              <DiffView
+                v-for="(it, i) in mod.items"
+                :key="i"
+                class="ai-opt-diff"
+                :old-text="currentItemText(mod.id, i)"
+                :new-text="it"
+              />
             </div>
             <div v-if="jdoResult.suggestedModules?.length" class="ai-score-section">
               <strong>建议新增模块：</strong>
@@ -404,6 +418,13 @@
             <Button class="ai-result-btn" @click="copyResult" :disabled="isGenerating" tip="复制">复制</Button>
           </div>
         </div>
+        <!-- 润色条目：展示原文 → 改写后的差异对比 -->
+        <DiffView
+          v-if="activeFeature === 'polish' && polishBefore && resultText"
+          class="ai-result-diff"
+          :old-text="polishBefore"
+          :new-text="resultText"
+        />
         <div class="ai-result-content" v-html="renderResult(resultText)" />
         <span v-if="isGenerating" class="ai-type-cursor" />
       </div>
@@ -488,7 +509,13 @@
         <div class="ai-result-content">
           <div v-for="mod in optimizeResult.modules" :key="mod.id" class="ai-opt-module">
             <strong>{{ moduleTitle(mod.id) }}</strong>
-            <p v-for="(it, i) in mod.items" :key="i">{{ it }}</p>
+            <DiffView
+              v-for="(it, i) in mod.items"
+              :key="i"
+              class="ai-opt-diff"
+              :old-text="currentItemText(mod.id, i)"
+              :new-text="it"
+            />
           </div>
           <div v-if="optimizeResult.actionPlan?.length" class="ai-score-section">
             <strong>改进行动清单：</strong>
@@ -526,35 +553,30 @@ import {
 } from '../utils/jdOptimizer'
 import { showToast } from '../utils/toast'
 import { sanitizeRichHtml } from '../utils/sanitizeHtml'
+import DiffView from './DiffView.vue'
 
 const store = useResumeStore()
 
 // ---- 三段式分组 ----
-type GroupKey = 'write' | 'review' | 'improve'
+type GroupKey = 'improve' | 'check'
 type FeatureKey = 'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize' | 'jd-optimize' | 'ats' | 'score'
 
 const groups: { key: GroupKey; label: string }[] = [
-  { key: 'write', label: '写' },
-  { key: 'review', label: '评' },
-  { key: 'improve', label: '改' },
+  { key: 'improve', label: 'AI 优化' },
+  { key: 'check', label: '简历体检' },
 ]
 
 // 每组下的功能按钮（icon 用内联 svg）
+// 注：生成 / 润色等单条写作能力已下沉到每个描述框的「就地 AI（写/润/扩/缩）」，
+// 此处面板只保留两件“重活” + 离线体检，避免功能过载。
 const features: Record<GroupKey, { key: FeatureKey; label: string; icon: string }[]> = {
-  write: [
-    { key: 'generate', label: 'AI 生成', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>' },
-    { key: 'polish', label: '润色条目', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' },
-  ],
-  review: [
-    { key: 'ai-score', label: 'AI 评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7h7l-5.5 4 2 7L12 17l-6.5 4 2-7L2 9h7z"/></svg>' },
-    { key: 'jd', label: 'JD 匹配度', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
-    { key: 'ats', label: 'ATS 检查', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' },
-    { key: 'score', label: '简历评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>' },
-  ],
   improve: [
-    { key: 'optimize', label: '一键优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>' },
+    { key: 'optimize', label: '整份优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>' },
     { key: 'jd-optimize', label: 'JD 优化', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z" transform="translate(-2 -1)"/></svg>' },
-    { key: 'summary', label: '摘要亮点', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>' },
+  ],
+  check: [
+    { key: 'ats', label: 'ATS 检查', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>' },
+    { key: 'score', label: '离线评分', icon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" y1="20" x2="6" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="18" y1="20" x2="18" y2="14"/><line x1="3" y1="20" x2="21" y2="20"/></svg>' },
   ],
 }
 
@@ -562,17 +584,16 @@ function featuresOf(g: GroupKey) {
   return features[g]
 }
 
-// 当前选中的分组 + 功能
-const activeGroup = ref<GroupKey>('write')
-const activeFeature = ref<FeatureKey>('generate')
+// 当前选中的分组 + 功能（默认进入整份优化）
+const activeGroup = ref<GroupKey>('improve')
+const activeFeature = ref<FeatureKey>('optimize')
 
 // 外部请求跳转（如 PhaseBar 的「AI 优化」→ jd-optimize）
 watch(() => store.requestAiTab, (tab) => {
   if (!tab) return
   const groupFor: Partial<Record<FeatureKey, GroupKey>> = {
-    generate: 'write', polish: 'write',
-    'ai-score': 'review', jd: 'review', ats: 'review', score: 'review',
-    optimize: 'improve', 'jd-optimize': 'improve', summary: 'improve',
+    optimize: 'improve', 'jd-optimize': 'improve',
+    ats: 'check', score: 'check',
   }
   const g = groupFor[tab as FeatureKey]
   if (g) {
@@ -586,6 +607,8 @@ watch(() => store.requestAiTab, (tab) => {
 const showConfig = ref(false)
 const isGenerating = ref(false)
 const isPolishing = ref(false)
+// 润色前的原文快照，供结果区做差异对比
+const polishBefore = ref('')
 const isAiScoring = ref(false)
 const resultText = ref('')
 const aiScoreResult = ref<{ score: number; feedback: string; suggestions?: string[]; strengths?: string[]; weaknesses?: string[] } | null>(null)
@@ -742,6 +765,7 @@ async function handlePolish() {
 
     const content = (item.description || item.content || '') as string
     if (!content) throw new Error('该条目没有可润色的内容')
+    polishBefore.value = content
 
     resultText.value = await aiPolishContent(
       aiConfig.value,
@@ -928,8 +952,18 @@ function itemTextField(type: string): string {
   return 'content'
 }
 
+/** 取模块某条目的当前文本内容（用于 AI 改写前后的差异对比） */
+function currentItemText(modId: string, idx: number): string {
+  const mod = store.modules.find((m) => m.id === modId)
+  const item = mod?.items[idx] as Record<string, unknown> | undefined
+  if (!item) return ''
+  const field = itemTextField(mod?.type || '')
+  const v = item[field]
+  return typeof v === 'string' ? v : ''
+}
+
 function moduleTitle(id: string): string {
-  return store.modules.find(m => m.id === id)?.title || id
+  return store.modules.find((m) => m.id === id)?.title || id
 }
 
 function applyOptimize() {

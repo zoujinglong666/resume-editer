@@ -68,11 +68,18 @@
 
       <div class="desc-mini-sep"></div>
 
-      <!-- AI 帮我写 -->
-      <Tip text="AI 帮我写这段">
-        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" @click="openAi">
-          <BaseIcon name="Wand2" :size="13" :stroke-width="2.2" />
-        </Button>
+      <!-- AI 就地动作：写 / 润 / 扩 / 缩 -->
+      <Tip text="AI 生成（从零写）">
+        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" @click="openAi('generate')">写</Button>
+      </Tip>
+      <Tip text="AI 润色（基于当前内容）">
+        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" :disabled="!canAiEdit" @click="openAi('polish')">润</Button>
+      </Tip>
+      <Tip text="AI 扩写（基于当前内容）">
+        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" :disabled="!canAiEdit" @click="openAi('expand')">扩</Button>
+      </Tip>
+      <Tip text="AI 缩写（基于当前内容）">
+        <Button type="button" class="desc-mini-btn desc-mini-btn-ai" :disabled="!canAiEdit" @click="openAi('shorten')">缩</Button>
       </Tip>
     </div>
 
@@ -81,34 +88,60 @@
       <div v-if="aiOpen" class="ai-write-mask" @click.self="closeAi">
         <div class="ai-write-pop">
           <div class="ai-write-head">
-            <span class="ai-write-title">✨ AI 帮我写{{ aiLabel ? '：' + aiLabel : '' }}</span>
+            <span class="ai-write-title">✨ AI{{ aiModeLabel }}{{ aiLabel ? '：' + aiLabel : '' }}</span>
             <button class="ai-write-x" @click="closeAi">×</button>
           </div>
 
-          <label class="ai-write-field">
-            <span class="ai-write-label">这段要写什么（可选）</span>
-            <input
-              v-model="aiInstruction"
-              class="ai-write-input"
-              placeholder="例如：突出数据增长与团队协作，3 条要点"
-              @keydown.enter="runAi"
-            />
-          </label>
+          <!-- 生成模式：自由描述 + 目标岗位 -->
+          <template v-if="mode === 'generate'">
+            <label class="ai-write-field">
+              <span class="ai-write-label">这段要写什么（可选）</span>
+              <input
+                v-model="aiInstruction"
+                class="ai-write-input"
+                placeholder="例如：突出数据增长与团队协作，3 条要点"
+                @keydown.enter="runAi"
+              />
+            </label>
 
-          <label class="ai-write-field">
-            <span class="ai-write-label">目标岗位（可选，用于对齐 JD）</span>
-            <input
-              v-model="aiTargetJob"
-              class="ai-write-input"
-              placeholder="例如：高级前端工程师"
-              @keydown.enter="runAi"
-            />
-          </label>
+            <label class="ai-write-field">
+              <span class="ai-write-label">目标岗位（可选，用于对齐 JD）</span>
+              <input
+                v-model="aiTargetJob"
+                class="ai-write-input"
+                placeholder="例如：高级前端工程师"
+                @keydown.enter="runAi"
+              />
+            </label>
+          </template>
+
+          <!-- 润色 / 扩写 / 缩写：基于当前内容，仅补充要求 -->
+          <template v-else>
+            <div class="ai-write-base">
+              <span class="ai-write-base-label">基于当前内容</span>
+              <p class="ai-write-base-text">{{ currentFieldText || '（空）' }}</p>
+            </div>
+            <label class="ai-write-field">
+              <span class="ai-write-label">补充要求（可选）</span>
+              <input
+                v-model="aiInstruction"
+                class="ai-write-input"
+                :placeholder="mode === 'polish' ? '例如：更突出量化成果' : mode === 'expand' ? '例如：补充技术细节与影响' : '例如：更简练，去掉套话'"
+                @keydown.enter="runAi"
+              />
+            </label>
+          </template>
 
           <div class="ai-write-result" :class="{ streaming: aiStreaming }">
             <div v-if="aiError" class="ai-write-error">{{ aiError }}</div>
             <template v-else-if="aiResult || aiStreaming">
-              <div class="ai-write-result-text" v-html="renderResult()"></div>
+              <DiffView
+                v-if="aiResult && !aiStreaming"
+                :old-text="currentFieldText"
+                :new-text="aiResult"
+                class="ai-write-diff"
+              />
+              <div v-if="aiStreaming" class="ai-write-result-text" v-html="renderResult()"></div>
               <div v-if="aiStreaming" class="ai-write-cursor">▍</div>
             </template>
             <div v-else class="ai-write-placeholder">
@@ -150,7 +183,6 @@
 <script setup lang="ts">
 import Button from '../ui/Button.vue'
 import Tip from '../ui/Tip.vue'
-import BaseIcon from '../BaseIcon.vue'
 import { ref, reactive, nextTick, computed } from 'vue'
 import { handleListEnter, isCursorInListItem, handlePaste } from '../../utils/smartPaste'
 import { useResumeStore } from '../../stores/resume'
@@ -176,8 +208,17 @@ const editorEl = ref<HTMLElement | null>(null)
 const focused = ref(false)
 
 // ---- AI 帮我写 ----
-import { loadAiConfig, aiGenerateContent, hasEffectiveKey } from '../../utils/ai'
+import { loadAiConfig, aiGenerateContent, aiPolishContent, aiExpandContent, aiShortenContent, hasEffectiveKey } from '../../utils/ai'
+import DiffView from '../DiffView.vue'
+type AiMode = 'generate' | 'polish' | 'expand' | 'shorten'
+const aiModeMeta: Record<AiMode, string> = {
+  generate: '生成',
+  polish: '润色',
+  expand: '扩写',
+  shorten: '缩写',
+}
 const aiOpen = ref(false)
+const mode = ref<AiMode>('generate')
 const aiInstruction = ref('')
 // 目标岗位直接代理全局 store（与 AiPanel 共享、持久化，免重复手填）
 const aiTargetJob = computed<string>({
@@ -188,7 +229,20 @@ const aiResult = ref('')
 const aiStreaming = ref(false)
 const aiError = ref('')
 
-function openAi() {
+/** 当前字段纯文本（用于 AI 写内容前后的差异对比） */
+function stripHtml(html: string): string {
+  const d = document.createElement('div')
+  d.innerHTML = html
+  return d.textContent || ''
+}
+const currentFieldText = computed(() => stripHtml(props.modelValue || ''))
+
+const aiModeLabel = computed(() => aiModeMeta[mode.value])
+/** 润色/扩写/缩写 依赖当前内容，空内容时禁用对应按钮 */
+const canAiEdit = computed(() => currentFieldText.value.trim().length > 0)
+
+function openAi(m: AiMode) {
+  mode.value = m
   aiOpen.value = true
   aiResult.value = ''
   aiError.value = ''
@@ -206,11 +260,12 @@ function renderResult(): string {
     .replace(/>/g, '&gt;')
     .replace(/\n/g, '<br>')
 }
+
 async function runAi() {
   if (aiStreaming.value) return
   const cfg = loadAiConfig()
   if (!hasEffectiveKey(cfg)) {
-    aiError.value = '请先在右侧 AI 助手面板配置 API Key'
+    aiError.value = '请先在 AI 设置里配置 API Key（或确保 .env.local 已写入 Agnes Key）'
     return
   }
   aiError.value = ''
@@ -226,12 +281,21 @@ async function runAi() {
   if (jd) ctxParts.push(`目标职位描述（JD）：\n${jd}`)
   const context = ctxParts.join('\n')
   const prompt = aiInstruction.value.trim()
-    ? `请为简历的「${props.aiLabel || '这段内容'}」撰写内容。要求：${aiInstruction.value.trim()}`
-    : `请为简历的「${props.aiLabel || '这段内容'}」写一段专业、突出量化成果的内容。`
+  const onChunk = (delta: string) => { aiResult.value += delta }
   try {
-    const text = await aiGenerateContent(cfg!, prompt, context || undefined, undefined, (delta) => {
-      aiResult.value += delta
-    })
+    let text = ''
+    if (mode.value === 'generate') {
+      const p = prompt
+        ? `请为简历的「${props.aiLabel || '这段内容'}」撰写内容。要求：${prompt}`
+        : `请为简历的「${props.aiLabel || '这段内容'}」写一段专业、突出量化成果的内容。`
+      text = await aiGenerateContent(cfg!, p, context || undefined, undefined, onChunk)
+    } else if (mode.value === 'polish') {
+      text = await aiPolishContent(cfg!, currentFieldText.value, prompt || undefined, undefined, onChunk)
+    } else if (mode.value === 'expand') {
+      text = await aiExpandContent(cfg!, currentFieldText.value, prompt || undefined, undefined, onChunk)
+    } else if (mode.value === 'shorten') {
+      text = await aiShortenContent(cfg!, currentFieldText.value, prompt || undefined, undefined, onChunk)
+    }
     if (!aiResult.value && text) aiResult.value = text
   } catch (e: any) {
     aiError.value = e?.message || 'AI 生成失败，请重试'
@@ -597,5 +661,42 @@ function onKeydown(e: KeyboardEvent) {
 }
 .ai-write-btn-primary:not(:disabled):hover {
   background: var(--primary-700, #4338ca);
+}
+/* 就地 AI 迷你按钮（写/润/扩/缩）：窄、字为主 */
+.desc-mini-btn-ai {
+  font-size: 11px;
+  font-weight: 700;
+  min-width: 22px;
+  padding: 0 5px;
+  letter-spacing: 0;
+}
+.desc-mini-btn-ai:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+/* 润色/扩写/缩写 模式的「基于当前内容」预览 */
+.ai-write-base {
+  border: 1px dashed var(--hairline, rgba(0,0,0,0.14));
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: var(--surface-sunken, #f6f8f9);
+  margin-bottom: 12px;
+}
+.ai-write-base-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ai-write-base-text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--text-secondary, #575a6b);
+  max-height: 96px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 </style>

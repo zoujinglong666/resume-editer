@@ -127,69 +127,92 @@ function getCircularReplacer() {
 // Organized following the "codefather" resume structure:
 // 个人信息 → 教育经历 → 专业技能 → 工作经历 → 项目经历 → 个人优势
 const DEFAULT_RESUME_CONTENT = {
-  name: '金庸',
-  position: 'Java 后端 + AI 应用开发｜3 年工作经验',
-  phone: '138xxxx8888',
-  email: 'yupi@codefather.cn',
-  location: '',
-  portfolio: 'dogyupi.com',
-  github: 'github.com/liyupi',
-  summary: '男｜24岁｜微信：xxxxxx｜个人博客（作品集）：dogyupi.com｜GitHub：github.com/liyupi',
+  name: '邹京龙',
+  position: 'AI Agent 应用开发工程师 / 全栈开发工程师',
+  phone: '【联系电话】',
+  email: '【邮箱】',
+  location: '【所在城市】',
+  portfolio: 'github.com/zoujinglong666',
+  github: 'github.com/zoujinglong666',
+  summary: '全栈开发背景，近一年聚焦 Agent 工程：**Function Calling 工具编排**、**Router→LLM→Reflection**、**三层记忆**、**混合检索 RAG**、**SSE 流式对话**与**多 provider 容灾**。其中 **ding-bot 群聊助手**、**WenYuan 企业知识库**为公司项目，其余为个人开源项目；核心链路均有源码可核验。',
 
   education: [
     {
-      school: 'XX大学', degree: '本科', major: '软件工程',
-      dateRange: '2019-09 ~ 2023-06',
-      description: '• 排名：前5%，通过 CET-6\n• 上海市挑战杯特等奖\n• 上海市优秀毕业生\n• 国家级创新创业项目负责人\n• 蓝桥杯 Java 组省一等奖\n• 软件设计师认证'
+      school: '【毕业院校】', degree: '【学历】', major: '【专业】',
+      dateRange: '【入学年月】~【毕业年月】',
+      description: '【主修课程 / 研究方向 / 荣誉奖项 / 校园项目】'
     },
   ],
 
-  // 专业技能：「类别 + 分点列表」格式
+  // 专业技能：「类别 + 关键词」格式
   skills: [
-    { name: '开发技术', content: '1. Java8~26 新特性、集合框架、反射、动态代理\n2. Spring Boot3 + MyBatis-Plus、Spring Cloud 微服务\n3. MySQL 数据库设计 / SQL 调优 / 分库分表 / 索引优化 / Druid 监控\n4. Redis 缓存中间件、Caffeine 多级缓存、分布式锁、缓存雪崩/穿透解决方案\n5. Docker 容器化 + Nginx 反向代理部署、Dockerfile 打包、Serverless 上线\n6. Prometheus + Grafana + 阿里云 ARMS 监控告警、JVM 诊断大盘\n7. SEO / 搜索引擎优化 / GEO 生成式引擎优化 / TDK 优化 / AI 推荐排名' },
-    { name: 'AI 应用开发', content: '1. Spring AI、LangChain4j、RAG、MCP、多 Agent 协作\n2. Prompt 工程、PGvector 向量数据库、ETL、文档检索增强\n3. Cursor / Claude Code / GitHub Copilot / MCP Server / Agent Skills\n4. Vibe Coding / SDD / Harness Engineering / Spec-Kit / OpenSpec' },
-    { name: '前端工程化', content: '1. React 18+：Hooks、Context、Suspense、Error Boundaries、并发特性\n2. Next.js：SSR/SSG/ISR，API Routes，中间件，国际化，Image 优化\n3. 构建工具：Webpack 配置优化、Vite 插件开发、ESBuild 接入\n4. 性能优化：首屏加载时间优化、LCP/FID/CLS 指标监控与治理、虚拟滚动\n5. 跨端与兼容：Taro 小程序开发，响应式设计，多浏览器兼容' },
+    { name: 'AI 应用开发', content: '**Agent 编排**（Function Calling / JSON Schema 工具定义、多轮工具调用循环、意图决策与槽位抽取、Plan-and-Solve、Router Agent→LLM→Reflection、上下文压缩与最大迭代控制）；**Prompt Engineering**（结构化 Prompt、稳定前缀设计、system-prompt 分层）；**MCP 插件接入**；**LangGraph 节点化编排**' },
+    { name: '记忆系统', content: '**语义记忆 / 情景记忆 / 程序性记忆**三层长期记忆、离线巩固与衰减、provisional 规则管理员验证、记忆注入上限 **20 条 / 25KB**' },
+    { name: 'RAG', content: '结构感知**父子块**（子块 **300–500 token**）、**BM25 + 向量双引擎**、**RRF 1/(60+rank)** 融合、**Cross-Encoder 精排**、**Multi-Query / HyDE** 改写、**ACL 前置过滤**、带引用生成、增量索引' },
+    { name: 'LLM 工程', content: '**OpenAI / Claude / GLM / DeepSeek / Agnes / OpenRouter** 多 provider 适配、**SSE 流式响应**（jijin-agent / agent-low-code）、**thinking / reasoning 事件**、**429 容灾降级**、前缀缓存优化' },
+    { name: '全栈', content: '**Vue 3 + TS + Vite + Element Plus + Pinia**、**NestJS + TypeORM / Prisma + PostgreSQL / MySQL / MongoDB / Redis**、**Python FastAPI**、uni-app、Flutter' },
+    { name: '工程与质量', content: '**Monorepo**、**Docker Compose**、**Swagger**、**Jest / E2E**、证据化评测与 CI 门禁（自建 **50 条**任务集、**precision ≥ 0.9**）、错误码体系、限流与输入校验' },
   ],
 
   experience: [
     {
-      company: '老鱼公司', position: 'Java 后端 + AI 应用开发',
-      dateRange: '2023-04 ~ 至今',
-      description: '负责产品：编程导航 codefather.cn（日活 20K 的程序员学习社区）、面试鸭 mianshiya.com（日活 15K 的面试刷题平台）\n\n主要工作：\n1. 独立完成从需求分析、技术选型、后端开发到部署上线的全流程，支撑共计日均 PV 35K+ 产品的稳定运行\n2. 基于 Spring Cloud 微服务架构搭建统一支付中心，封装支付宝、微信支付、Apple Pay 等多渠道接口，2 小时内完成接入四端支付\n3. 主导统一搜索服务，基于 ElasticSearch + IK 分词 + 热度权重 + 时间衰减因子，搜索结果点击率提升 35%\n4. 构建知识库体系，支持文字 + 视频教程结构化阅读、学习进度追踪、AI 互动式学习；集成 RAG 知识库问答功能\n5. 搭建三层内容风控审核系统（AI 模型 + 规则引擎 + 人工复审），违规内容拦截率提升至 98%\n6. 搭建 Prometheus + Grafana + 阿里云 ARMS 监控体系，实现分布式链路追踪（TraceID），系统故障发现时间从小时级缩短至分钟级\n7. 使用 ElasticSearch + IK 分词 + 热度权重 + 时间衰减因子构建搜索服务；基于 Redis + Caffeine 多级缓存提升接口响应速度\n8. 主导 AI 方向技术选型和落地，基于 Spring AI + LangChain4j 实现 RAG 知识库问答、AI 互动式学习等功能'
+      company: '【公司名称】科技有限公司', position: 'AI Agent 应用开发工程师 / 全栈开发工程师',
+      dateRange: '20XX.XX ~ 2026.XX',
+      description: '• 负责公司 AI Agent 应用核心链路研发：**ding-bot 群聊助手**与 **WenYuan 企业知识库检索服务**，覆盖需求分析、方案设计、开发验证到部署上线全流程\n• **ding-bot**：设计意图决策与三层长期记忆（语义 atoms / 情景 episodes / 程序性 procedures），顶层 Prompt 注入上限 **20 条 / 25KB**；Agnes 主模型 + **429** 自动切 OpenRouter 容灾；自建 **50 条**脱敏任务集，CI 检索 **precision ≥ 0.9**，FAIL / ERROR 退出码为 1\n• **WenYuan**：从 0→1 打通解析→结构感知切块→BM25+向量双引擎索引→RRF 融合→Cross-Encoder 精排→ACL 前置过滤→带引用生成；子块 **300–500 token**，评测覆盖 Recall@K / MRR / nDCG@K / RAGAS，压测 **1/2/4/8/16** 并发与 p50/p95/p99\n• 沉淀 Agent 工程化能力：多 provider 适配、SSE 流式、证据化评测门禁与错误码 / 限流体系；将 AI Coding 融入需求拆解、Review 与 Debug，形成「**人主导架构与约束、AI 辅助执行验证**」的协作模式'
     },
   ],
 
-  // 项目经历：编号列表分点展示，清晰有重点
+  // 项目经历：仅 AI 项目（真实 GitHub 仓库）
   projects: [
     {
-      name: 'AI 超级智能体（AI Agent 项目）',
-      role: '技术负责人 / 核心开发者',
-      dateRange: '',
-      description: '线上访问：codefather.cn｜GitHub 开源：github.com/liyupi/yu-ai-agent\n\n基于 Spring Boot3 + Spring AI + RAG + MCP 的企业级 AI 智能体，支持多轮对话、记忆持久化、RAG 知识库检索、ReAct 模式自主推理与工具调用，能完成联网搜索、资源下载、PDF 生成、自定义规划等任务。\n\n主要工作：\n1. 基于 Spring AI 框架集成通义、Ollama 等 5 种大模型，统一 API 接口实现灵活切换；Ollama 本地部署处理简单对话，API 调用成本降低 60%\n2. 实现多轮对话记忆功能，基于 Spring AI 的 ChatMemory + Advisor 机制，采用 MySQL + Redis + Kryo 高性能序列化存储，重启后对话恢复率 >99%\n3. 基于 Spring AI 构建完整 RAG 知识库，支持 ETL 处理、PGvector 向量存储、元数据自动打标、多路查询扩展和查询重写，问答准确率比纯模型提升 45%\n4. 通过 @Tool 注解实现联网搜索、页面爬取、PDF 生成、资源下载等 6 种工具，单模型部署即可完成复杂任务；ToolContext 参数校验防止工具链无效执行\n5. 开发基于 Stdio + SSE 传输的图搜 MCP 服务，无服务器部署，支持被其他 AI 项目灵活集成\n6. 参考 OpenManus 设计 Human-in-the-Loop 分层架构，包含步数限制、状态管理和死锁检测机制，保障系统稳定运行\n7. 使用 SseEmitter + CompletableFuture 实现异步 SSE 流式接口，实时输出智能思考和执行过程，用户等待时间缩短 80%；自定义 SSE 数据格式避免编码和字符丢失问题',
-      link: 'github.com/liyupi/yu-ai-agent'
+      name: '钉钉群 AI 助手 · ding-bot',
+      role: '公司项目 · 后端研发（Python）',
+      dateRange: '2026.12 持续更新',
+      description: '仓库：github.com/zoujinglong666/ding-bot\n• **群聊 Agent 端到端链路**：群消息 → 意图决策（槽位抽取 / 工具规划 / Plan-and-Solve）→ memory_router 三层记忆 → Prompt 注入（**20 条 / 25KB**）→ Agnes 主模型 + **429** 切 OpenRouter → 审计日志与评测；覆盖输入、规划、工具、状态、容灾、评测六层\n• 从「意图即路由」升级为「**意图决策**」：意图识别 + 结构化槽位抽取 + 工具规划，支持多任务 Plan-and-Solve，处理机器人自身回复误判与 tool_call 内部标记泄漏\n• 参考 Anthropic《The Components of Agent Memory》设计**三层长期记忆**：语义记忆 atoms / 情景记忆 episodes / 程序性记忆 procedures，由 memory_router 统一收口；**03:30** 离线巩固、**30 天**衰减、provisional 规则管理员验证\n• **双模型容灾**：主模型 Agnes，**429** 时同请求内自动切 OpenRouter 重试，冷却后回切，双不可用降级规则话术\n• DevOps 联动：GitLab 代码检索、提交审查、创建 MR（重复命令复用已打开 MR）、Jenkins 构建播报；**30 秒**回看 **120 秒**群历史补偿漏投消息\n• **证据化测试**：自建 **50 条**脱敏任务集，CI 检索 **precision ≥ 0.9**，FAIL / ERROR 退出码为 1，副作用用例登记 NOT_RUN 不计通过',
+      link: 'github.com/zoujinglong666/ding-bot'
     },
     {
-      name: 'AI 热点监控工具（AI 应用开发项目）',
-      role: '全栈开发 / 独立项目',
-      dateRange: '',
-      description: '线上访问：codefather.cn｜GitHub 开源：github.com/liyupi/yupi-hot-monitor\n\n基于 Express5 + React19 + OpenRouter + Socket.io 的 AI 热点监控工具，支持多源数据聚合、AI 内容审核、WebSocket 实时推送，可复用于 Cursor / GitHub Copilot 等 AI 编程工具。\n\n主要工作：\n1. 使用 GitHub Copilot + MCP + Agent Skills 进行 AI 辅助开发，遵循企业级 AI 工程化开发流程；90%+ 代码由 AI 生成，显著提升开发效率\n2. 实现 Bing、HackerNews、百度等多源爬虫，基于 Axios + Cheerio；接入第三方 API 实现 Twitter 高级搜索；人工标注样本，数据覆盖度提升 5 倍\n3. 集成 OpenRouter 接入 AI 模型，设计结构化分析 Prompt，进行时效性验证、相关性评分、重要性分类和智能摘要；人工标注测试数据，过滤准确率 >90%\n4. 利用 AI 模型扩展关键词（5~15 个语义变体），召回率提升 300%+；本地缓存避免冗余调用，节省 AI API 费用\n5. 基于 Socket.io 实现事件驱动的关键词订阅，新热点采集后毫秒级推送到订阅客户端\n6. 使用 Skill Creator 将热点监控能力封装为标准化 Agent Skills，集成 10+ 主流 AI 工具，无需后端服务即可开放使用',
-      link: 'github.com/liyupi/yupi-hot-monitor'
+      name: '企业知识库检索服务 · WenYuan',
+      role: '公司项目 · 后端研发（Python / FastAPI）',
+      dateRange: '2026.11',
+      description: '仓库：github.com/zoujinglong666/WenYuan\n• **私有化 RAG 检索链路 Owner**：从 0→1 打通 解析 → 结构感知切块 → BM25+向量双引擎索引 → RRF 融合 → Cross-Encoder 精排 → ACL 前置过滤 → 带引用生成，覆盖 Data / Retrieval / Filter / Citation 四层\n• 私有化内网部署的完整 RAG 链路：解析 → 切块 → 双引擎索引 → 混合召回 → 精排 → 带引用生成\n• 混合检索：MinerU 3.x + DOCX/PPTX/XLSX 原生解析降级链；结构感知父子块（子块 **300–500 token** 检索、父块章节级喂 LLM）；ES BM25（cjk）+ Qdrant / BGE-M3 向量；**RRF 1/(60+rank)** 融合；bge-reranker-v2-m3 精排\n• 权限感知：**ACL 前置过滤、默认拒绝**，避免无权内容进入 prompt；响应含 citations（文件名 / 标题路径 / 页码）\n• LangGraph 将改写、召回、精排、生成拆成可独立观测节点；支持 Multi-Query / HyDE / 历史改写\n• 增量索引：稳定 doc_id + content_hash，内容不变跳过解析与向量化；MinIO + PostgreSQL 存储；多 provider LLM 路由与前缀缓存：采用稳定前缀设计（DeepSeek 标称输入成本可降 **98%**，为平台能力说明、非本项目实测）\n• 评估覆盖 **Recall@K / MRR / nDCG@K / RAGAS**，压测 p50/p95/p99 与 **1/2/4/8/16** 并发梯度',
+      link: 'github.com/zoujinglong666/WenYuan'
+    },
+    {
+      name: 'AI Agent × 低代码大屏系统 2.0 · agent-low-code',
+      role: '独立开发（TypeScript）',
+      dateRange: '2026.07',
+      description: '仓库：github.com/zoujinglong666/agent-low-code\n• **Agent 大屏生成链路**：用户意图 → Router Agent → LLM Adapter（OpenAI / Claude / GLM）→ Schema CRUD + 环检测 → 组件 / 数据 / 事件绑定 → Reflection 修正 → 快照 Diff；Monorepo 拆四包并统一 **46 个错误码**契约\n• 设计 **Router Agent → LLM → Reflection** 的 AI 编排链路，LLM 适配器支持 OpenAI / Claude / GLM（GPT-4o）\n• 低代码画布：Schema CRUD 与循环检测、组件节点 / 数据绑定 / 事件绑定、拖拽边界处理；版本快照与差异对比；**MCP 插件模块**\n• Monorepo 拆分 design-system / shared / frontend / backend，共享类型包统一组件节点、意图、事件、动作、快照枚举与 **46 个错误码**\n• 技术栈：Vue 3 + Vite + Element Plus + Tailwind + ECharts + Pinia；NestJS + Prisma + MySQL 8 + MongoDB 7 + Redis 7.2；Docker Compose、Swagger、SSE',
+      link: 'github.com/zoujinglong666/agent-low-code'
+    },
+    {
+      name: 'Fund Guardian 基金持仓守护 · jijin-agent',
+      role: '独立开发（TypeScript）',
+      dateRange: '2026.05',
+      description: '仓库：github.com/zoujinglong666/jijin-agent\n• **定时风控链路**：@nestjs/schedule **5 分钟**触发 → 持仓 / 行为 / 新闻数据采集 → 风险综合评分（集中度 **40%** + 波动 **30%** + 行为 **20%** + 事件 **10%**）→ 人格画像 + 后悔模拟 → DeepSeek SSE 流式输出；E2E 覆盖全模块\n• NestJS 10 + PostgreSQL 16 + TypeORM；JWT + bcrypt（**salt rounds 12**）、**3 层限流**、Winston 日志；@nestjs/schedule 驱动 Agent 每 **5 分钟**定时风险扫描\n• DeepSeek API 流式 SSE 对话（deepseek-v4-pro）；模块化拆分持仓、行为、风险、后悔模拟、成长指标、新闻事件、LLM、Chat、Agent\n• 风险综合评分 = 集中度 **40%** + 波动性 **30%** + 行为 **20%** + 事件 **10%**，三级阈值（safe 低于 40 / warning 40–70 / danger ≥70）；**6 类**投资人格画像；**3 种**反事实后悔模拟；新闻事件抓取与板块匹配\n• Jest + supertest E2E 测试覆盖持仓 / 行为 / 风险 / 后悔 / 成长 / 新闻各模块',
+      link: 'github.com/zoujinglong666/jijin-agent'
+    },
+    {
+      name: '高考志愿 Agent · gaokao-agent',
+      role: '独立开发（Next.js）',
+      dateRange: '2026.06｜已上线',
+      description: '仓库：github.com/zoujinglong666/gaokao-agent｜在线地址：gaokao-agent-orcin.vercel.app\n• **志愿 Agent 推理链路**：Query → **23 个** Function Calling 工具 → 最多 **10 轮** Tool Use 循环 → 工具结果回写驱动下一轮 → 上下文 Compaction（超过 **16 条**保留 system + 近 **8 条** + **50 字**摘要）→ 志愿表生成；reasoning 事件可视化\n• 定义 **23 个** Function Calling 工具（ChatCompletionTool[]，JSON Schema 参数）：院校搜索、历年分数线、分数位次换算、选科兼容性校验、专业组调剂风险分析、冲/稳/保志愿推荐、志愿表生成、联网搜索等\n• 最多 **10 轮**工具调用循环；流式路径下 tool_calls 按 index 聚合避免分片丢失；非流式工具失败自动重试 **1 次**；工具结果写回消息历史驱动下一轮推理\n• 上下文压缩：超过 **16 条**消息时保留 system + 最近 **8 条** + 早期摘要（每条取前 **50 字**）；默认 deepseek-v4-pro，thinking/reasoner 模型开启 thinking 与 reasoning_effort: high\n• reasoning 事件包含 thinking / tool_call / tool_result / final 四类并可视化；输入校验 + 限流 + 401/429/500/503 错误分类',
+      link: 'github.com/zoujinglong666/gaokao-agent'
     }
   ],
 
   // 其他作品（紧凑列表）
   otherWorks: [
-    { name: 'AI 万能视频下载总结器', content: 'Next.js + Stripe + DeepSeek，实现支付 → 下载 → 总结全流程，月活 3000+ 独立用户，支付转化率 5.2%' },
-    { name: 'AI 零代码应用生成平台', content: 'React Flow + LangGraph.js，可视化编排多 Agent 工作流，自动生成前后端代码，已生成 200+ 应用' },
-    { name: '手写 RPC 框架可视化面板', content: '展示调用链、负载均衡状态、SPI 加载过程，作为技术教程 Demo 被多个高校课程引用' },
+    { name: '作品集与开源主页', content: 'github.com/zoujinglong666｜代码、项目源码与技术细节' },
+    { name: '其他开源作品（技术栈 + 亮点）', content: '**resume-editer**（Vue / Vercel，resume-editer-p8g3.vercel.app）｜**wxpusher**（Vue / Vercel，wxpusher.vercel.app）｜**print-template-generator**（Vue）｜**silent-print-by-Godex**（TypeScript）｜**Flutter 系列**：HeartDays / ranqi_flutter / auto_pdf_flutter 等' },
   ],
 
   // 个人优势：「能力标签：量化事实」格式
   strengths: [
-    { title: '大厂匹配度', content: '具备高日活产品（20K+ DAU）的前端架构和性能优化经验，熟悉监控、工程化、跨端、CI/CD 等大厂必备能力' },
-    { title: 'AI 应用落地', content: '不只是 demo，而是将 AI 对话、RAG、工具调用、Agent Skills 真正融入业务，产生可量化的业务价值（拦截率 98%、效率提升 50% 等）' },
-    { title: '开源影响力', content: 'GitHub 2 万+ Followers，ai-guide 仓库 1 万+ Star，多次上榜 GitHub Trending，具备技术社区认可' },
-    { title: '快速学习与输出', content: '持续跟进 Vercel AI SDK、LangChain.js、Copilot Kit 等前沿技术，撰写过 15+ 篇 AI 前端技术文章，累计阅读 30w+' },
+    { title: '自主交付 + Agent 工程闭环', content: '**2 个公司 AI 项目 + 3 个个人开源项目**，负责核心链路设计与开发，其中 **1 个已部署上线**并提供在线访问地址；从工具定义、循环编排、记忆分层到流式输出与容灾降级均有源码可核验' },
+    { title: 'RAG 深度', content: '混合召回 + **RRF 1/(60+rank)** + Cross-Encoder 精排 + **ACL 前置过滤** + 引用溯源，明确「先召回后过滤会造成无权内容进入 prompt」的工程边界' },
+    { title: '全栈落地', content: '前端 Vue 生态、服务端 NestJS / FastAPI、关系型与向量数据库、Docker 部署均可独立完成' },
+    { title: '质量意识', content: '证据化评测（自建 **50 条**脱敏任务集、**CI precision ≥ 0.9**）、E2E 覆盖、错误码与限流体系，强调可验证而非「跑通即可」' },
   ]
 }
 

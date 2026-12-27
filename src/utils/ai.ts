@@ -6,7 +6,7 @@
 import type { ResumeModule } from '../types'
 
 export interface AiConfig {
-  provider: 'deepseek' | 'openai' | 'claude' | 'sensenova' | 'custom'
+  provider: 'deepseek' | 'openai' | 'claude' | 'sensenova' | 'agnes' | 'custom'
   apiKey: string
   baseUrl: string
   model: string
@@ -60,6 +60,14 @@ const PROVIDER_DEFAULTS: Record<string, Partial<AiConfig>> = {
     temperature: 0.7,
     maxTokens: 4096,
   },
+  agnes: {
+    // Agnes 2.5 Flash：OpenAI 兼容 Chat Completions，当前免费（输入/输出 $0/1M）。
+    // 文档：https://wiki.agnes-ai.com/llms.txt
+    baseUrl: 'https://apihub.agnes-ai.com/v1',
+    model: 'agnes-2.5-flash',
+    temperature: 0.7,
+    maxTokens: 4096,
+  },
   custom: {
     baseUrl: '',
     model: '',
@@ -77,9 +85,15 @@ const SENSENOVA_PROXY = import.meta.env.DEV
   ? (import.meta.env.VITE_SENSENOVA_PROXY || '/api/sensenova')
   : (import.meta.env.VITE_SENSENOVA_PROXY || '')
 
+// Agnes 同源代理前缀（绕过浏览器 CORS preflight，与 SenseNova 同模式）。
+// 默认 dev 下走 Vite 代理 /api/agnes；生产可设 VITE_AGNES_PROXY 指向同源网关。
+const AGNES_PROXY = import.meta.env.DEV
+  ? (import.meta.env.VITE_AGNES_PROXY || '/api/agnes')
+  : (import.meta.env.VITE_AGNES_PROXY || '')
+
 /**
  * 解析实际请求的 base URL：
- * - SenseNova 且配置了代理前缀、且使用默认官方端点时，改写为同源代理路径（避开 CORS）；
+ * - SenseNova / Agnes 且配置了代理前缀、且使用默认官方端点时，改写为同源代理路径（避开 CORS）；
  * - 其余 provider / 用户自定义了 baseUrl / 未配置代理时，使用用户配置的 baseUrl。
  */
 function resolveRequestBase(provider: AiConfig['provider'], baseUrl: string): string {
@@ -87,17 +101,27 @@ function resolveRequestBase(provider: AiConfig['provider'], baseUrl: string): st
   if (isDefaultSensenova && SENSENOVA_PROXY) {
     return SENSENOVA_PROXY.replace(/\/+$/, '')
   }
+  const isDefaultAgnes = provider === 'agnes' && baseUrl === PROVIDER_DEFAULTS.agnes.baseUrl
+  if (isDefaultAgnes && AGNES_PROXY) {
+    return AGNES_PROXY.replace(/\/+$/, '')
+  }
   return baseUrl.replace(/\/+$/, '')
 }
 
 export function loadAiConfig(): AiConfig | null {
   try {
     const raw = localStorage.getItem(AI_CONFIG_KEY)
-    if (!raw) return null
-    return JSON.parse(raw)
+    if (raw) return JSON.parse(raw)
   } catch {
-    return null
+    // 解析失败则回退到下方自动载入逻辑
   }
+  // 未配置时：若本地 .env.local 提供了 VITE_AGNES_KEY，自动载入 Agnes 免费默认配置。
+  // 注意：仅作为内存默认返回，不写入 localStorage，避免在用户主动保存前泄露 Key。
+  const envKey = import.meta.env.VITE_AGNES_KEY
+  if (envKey) {
+    return { ...getDefaultAiConfig('agnes'), apiKey: String(envKey) }
+  }
+  return null
 }
 
 export function saveAiConfig(config: AiConfig): void {
@@ -355,7 +379,58 @@ ${instruction ? `\n用户特别要求：${instruction}` : ''}`,
   return response.content
 }
 
-/** AI 根据职位描述生成工作经历 */
+/** AI 扩写已有内容（在保留原意基础上补充细节、量化与动作） */
+export async function aiExpandContent(
+  config: AiConfig,
+  content: string,
+  instruction?: string,
+  signal?: AbortSignal,
+  onChunk?: (delta: string) => void,
+): Promise<string> {
+  const messages: AiMessage[] = [
+    {
+      role: 'system',
+      content: `你是简历写作专家。请在保留原文核心信息的前提下，扩写并丰富以下内容：
+规则：
+- 保留原文已有的事实与数据，不得虚构或夸大
+- 补充更具体的动作、方法与影响（可合理推断职责范围内的细节）
+- 强化量化成果表达（如能补全维度则补全，无法补全则保持原数据）
+- 使用更有力的动词开头，适合中文简历与 ATS
+- 输出为连贯的段落或要点，不要重复原文原句
+${instruction ? `\n用户特别要求：${instruction}` : ''}`,
+    },
+    { role: 'user', content: `请扩写以下内容：\n\n${content}` },
+  ]
+
+  const response = await chatCompletion(config, messages, signal, onChunk)
+  return response.content
+}
+
+/** AI 缩写/精简已有内容（去冗余、保重点与数据） */
+export async function aiShortenContent(
+  config: AiConfig,
+  content: string,
+  instruction?: string,
+  signal?: AbortSignal,
+  onChunk?: (delta: string) => void,
+): Promise<string> {
+  const messages: AiMessage[] = [
+    {
+      role: 'system',
+      content: `你是简历精简专家。请压缩以下内容，使其更精炼有力：
+规则：
+- 删除冗余修饰与套话，保留核心动作、量化成果与关键技能
+- 不丢失任何真实数据与事实
+- 每条尽量控制在 1-2 句，动词开头
+- 适合中文简历与 ATS 扫描
+${instruction ? `\n用户特别要求：${instruction}` : ''}`,
+    },
+    { role: 'user', content: `请缩写以下内容：\n\n${content}` },
+  ]
+
+  const response = await chatCompletion(config, messages, signal, onChunk)
+  return response.content
+}
 export async function aiGenerateFromJD(
   config: AiConfig,
   jobTitle: string,

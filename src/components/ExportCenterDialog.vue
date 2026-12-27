@@ -4,11 +4,12 @@ import { useResumeStore } from '../stores/resume'
 import Button from './ui/Button.vue'
 import {
   exportResumeHtml, exportResumeWord, exportResumeMarkdown,
-  type ExportConfig,
+  buildMarkdown, type ExportConfig,
 } from '../utils/exportResume'
 import { exportToDocx } from '../utils/exportFormats'
 import { exportResumeImage } from '../utils/previewPdf'
 import { showAlert } from '../utils/confirm'
+import { toast } from '../utils/toast'
 
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits(['close', 'export-pdf'])
@@ -39,9 +40,10 @@ const formats: { key: FmtKey; label: string; desc: string; accent?: boolean }[] 
   { key: 'word', label: 'Word (.doc)', desc: '兼容旧版 · 双击即开' },
   { key: 'html', label: 'HTML 网页', desc: '自包含单文件 · 链接分享' },
   { key: 'md', label: 'Markdown', desc: '纯文本 · 二次编辑' },
+  { key: 'copy-md', label: '复制 Markdown', desc: '复制到剪贴板 · 直贴文档', accent: true },
 ]
 
-type FmtKey = 'pdf' | 'png' | 'docx' | 'word' | 'html' | 'md'
+type FmtKey = 'pdf' | 'png' | 'docx' | 'word' | 'html' | 'md' | 'copy-md'
 
 // 导出时可直接调整页面边距（上/右/下/左，单位 mm），写入 store.config 后
 // 所有导出格式（PDF/PNG/Word/HTML）均统一生效，让导出流程自闭环。
@@ -58,6 +60,35 @@ function applyUniformMargin() {
   store.config.marginLeft = v
 }
 const marginPresets = [4, 8, 12, 16]
+
+async function copyResumeMarkdown(): Promise<boolean> {
+  const md = buildMarkdown(store.modules)
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(md)
+      return true
+    }
+  } catch {
+    /* 落到 execCommand 兜底 */
+  }
+  // 非安全上下文 / clipboard 不可用时降级
+  const ta = document.createElement('textarea')
+  ta.value = md
+  ta.style.position = 'fixed'
+  ta.style.top = '-9999px'
+  ta.style.opacity = '0'
+  document.body.appendChild(ta)
+  ta.focus()
+  ta.select()
+  let ok = false
+  try {
+    ok = document.execCommand('copy')
+  } catch {
+    ok = false
+  }
+  document.body.removeChild(ta)
+  return ok
+}
 
 async function run(key: FmtKey) {
   if (busy.value) return
@@ -97,6 +128,12 @@ async function run(key: FmtKey) {
       case 'md':
         exportResumeMarkdown(modules)
         break
+      case 'copy-md': {
+        const ok = await copyResumeMarkdown()
+        if (ok) toast.success('已复制 Markdown', '可直接粘贴到任意支持 MD 的平台')
+        else toast.error('复制失败', '请改用「Markdown」卡片导出 .md 文件后手动复制')
+        break
+      }
     }
   } catch (err) {
     console.error('导出失败', err)

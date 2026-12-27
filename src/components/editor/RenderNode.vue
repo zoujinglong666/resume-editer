@@ -83,7 +83,7 @@
                   <span v-if="item.location" class="meta-sep">|</span>
                   <span v-if="item.location">{{ item.location }}</span>
                 </div>
-                <div v-if="item.summary" class="personal-summary">{{ item.summary }}</div>
+                <div v-if="item.summary" class="personal-summary" v-html="formatDesc(item.summary)"></div>
               </div>
             </template>
 
@@ -133,7 +133,7 @@
             <!-- Strength -->
             <template v-else-if="element.moduleType === 'strength'">
               <div class="strength-row">
-                <strong>{{ item.title }}</strong>：{{ item.content }}
+                <strong>{{ item.title }}</strong>：<span v-html="formatDesc(item.content || '')"></span>
               </div>
             </template>
 
