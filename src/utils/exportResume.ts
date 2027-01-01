@@ -102,7 +102,8 @@ function buildCss(cfg: ExportConfig): string {
   const p400 = shade(pc, 0.16)
   const p300 = shade(pc, 0.32)
   const p200 = shade(pc, 0.52)
-  const vars = `--pc:${pc};--pc600:${p600};--pc500:${p500};--pc400:${p400};--pc300:${p300};--pc200:${p200};`
+  const [pcR, pcG, pcB] = hexToRgb(pc)
+  const vars = `--pc:${pc};--pc600:${p600};--pc500:${p500};--pc400:${p400};--pc300:${p300};--pc200:${p200};--pc-rgb:${pcR}, ${pcG}, ${pcB};`
   // 四边距，缺省回退到单边 pageMargin（mm）
   const mt = cfg.marginTop ?? cfg.pageMargin
   const mr = cfg.marginRight ?? cfg.pageMargin
@@ -119,14 +120,14 @@ body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamil
   font-size:${cfg.fontSize}px; line-height:${cfg.lineHeight};
   box-shadow:0 4px 24px rgba(15,23,42,0.12);
 }
-.module { margin-bottom:20px; }
+.module { margin-bottom:10px; }
 .module:last-child { margin-bottom:0; }
 .preview-module-title {
   font-size:16px; font-weight:700; color:var(--pc);
-  margin:0 0 12px; padding-bottom:0;
+  margin:0 0 6px; padding-bottom:0;
 }
 /* 标题样式修饰 */
-.title-style-underline .preview-module-title { border-bottom:2px solid var(--pc500); padding-bottom:6px; }
+.title-style-underline .preview-module-title { border-bottom:2px solid var(--pc500); padding-bottom:4px; }
 .title-style-leftbar .preview-module-title { border-left:3px solid var(--pc500); padding-left:10px; }
 .title-style-pill .preview-module-title { display:inline-block; padding:0; }
 .title-style-pill .preview-module-title span { background:var(--pc600); color:#fff; padding:2px 10px; border-radius:5px; display:inline-block; }
@@ -147,6 +148,7 @@ body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamil
 .title-style-grad-shadow .preview-module-title { position:relative; padding-bottom:8px; border-bottom:2px solid var(--pc300); }
 .title-style-grad-shadow .preview-module-title::after { content:''; position:absolute; left:0; bottom:-3px; width:100%; height:4px; border-radius:2px; background:linear-gradient(90deg,var(--pc200),transparent); opacity:0.8; }
 .title-style-grad-fade .preview-module-title span { background:linear-gradient(90deg,var(--pc500),var(--pc300)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; color:transparent; }
+.title-style-grad-band .preview-module-title { padding:4px 12px; border-bottom:none; border-left:4px solid var(--pc600); border-radius:0 4px 4px 0; background:linear-gradient(90deg, rgba(var(--pc-rgb), 0.20) 0%, rgba(var(--pc-rgb), 0.09) 58%, rgba(var(--pc-rgb), 0) 100%); color:var(--pc600); letter-spacing:1px; font-family:"Songti SC","STSong","Noto Serif SC","SimSun",serif; font-weight:700; }
 .title-style-thin-underline .preview-module-title { border-bottom:1px solid var(--pc400); padding-bottom:4px; }
 .title-style-thin-double .preview-module-title { border-bottom:1px double var(--pc400); padding-bottom:4px; }
 .title-style-thin-leftbar .preview-module-title { border-left:2px solid var(--pc400); padding-left:10px; }
@@ -169,31 +171,51 @@ body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamil
 .preview-name-row { display:flex; justify-content:space-between; align-items:center; margin-bottom:4px; }
 .preview-personal-avatar { flex-shrink:0; }
 .preview-personal-avatar img { display:block; }
-.preview-name { font-size:22px; font-weight:700; color:#1e293b; margin-bottom:2px; }
-.preview-position { font-size:14px; color:#64748b; margin-bottom:6px; }
-.preview-contacts { font-size:13px; color:#64748b; margin-bottom:8px; }
+.preview-name { font-size:26px; font-weight:800; color:var(--pc600); margin-bottom:2px; letter-spacing:1px; }
+.preview-position { font-size:14px; font-weight:600; color:var(--pc); margin-bottom:6px; }
+.preview-contacts { display:flex; flex-wrap:wrap; align-items:center; gap:4px 14px; font-size:12px; color:#475569; margin-bottom:8px; line-height:1.6; }
+.preview-contact-item { display:inline-flex; align-items:center; gap:4px; white-space:nowrap; line-height:1.4; }
+.preview-contact-icon { display:block; width:12px; height:12px; flex:0 0 auto; }
+.preview-contact-item > span { line-height:1.4; }
 .preview-summary { font-size:13px; color:#64748b; line-height:1.6; }
 
 /* 条目 */
-.preview-item { margin-bottom:10px; }
+.preview-item { margin-bottom:5px; }
+.preview-item:last-child { margin-bottom:0; }
 .preview-item-header { width:100%; border-collapse:collapse; }
 .preview-item-title { font-size:14px; font-weight:600; color:#1e293b; }
 .preview-item-header .preview-item-title { text-align:left; vertical-align:baseline; }
 .preview-item-date { font-size:12px; color:#8a9099; }
 .preview-item-header .preview-item-date { text-align:right; white-space:nowrap; vertical-align:baseline; }
-.preview-item-sub { font-size:13px; color:#64748b; margin-top:2px; }
+.preview-item-sub { font-size:13px; color:#64748b; margin-top:1px; }
 .preview-item-sub.edu-meta { white-space:normal; line-height:1.6; word-break:break-word; overflow-wrap:break-word; }
-.preview-item-desc { font-size:13px; color:#64748b; margin-top:4px; line-height:1.6; }
-.preview-item-desc ul, .preview-item-desc ol { margin:4px 0; padding-left:1.4em; }
+.preview-item-desc { font-size:13px; color:#64748b; margin-top:2px; line-height:1.6; }
+.preview-item-desc ul { margin:4px 0; padding-left:1.4em; list-style:disc outside; }
+.preview-item-desc ol { margin:4px 0; padding-left:1.4em; list-style:decimal outside; }
 .preview-item-desc li { margin-bottom:3px; line-height:1.6; }
 .preview-item-desc li:last-child { margin-bottom:0; }
 .preview-item-desc ul > li::marker { color:var(--pc); }
 .preview-item-desc ol > li::marker { color:var(--pc); font-weight:600; }
-.preview-item-desc p { margin:4px 0 8px; line-height:1.6; }
+.preview-item-desc p { margin:0 0 2px; line-height:1.6; }
+.preview-item-desc p:last-child { margin-bottom:0; }
+.preview-project-item .preview-item-header { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:4px 9px; border-left:3px solid var(--pc); border-radius:0 4px 4px 0; background:rgba(var(--pc-rgb), 0.08); }
+.preview-project-item .preview-item-header .preview-item-title { flex:1 1 auto; width:auto; min-width:0; line-height:1.45; }
+.preview-project-item .preview-item-header .preview-item-date { flex:0 0 auto; width:auto; line-height:1.45; }
+.preview-item-desc p.tech-keywords { margin-top:6px; padding:4px 9px; border-left:2px solid var(--pc); border-radius:0 4px 4px 0; background:rgba(var(--pc-rgb), 0.06); font-size:0.95em; line-height:1.55; }
+.preview-item-desc p.tech-keywords strong { color:var(--pc600); }
 .preview-item-link { font-size:12px; color:var(--pc); margin-top:4px; }
 .preview-skill-name { font-size:13px; font-weight:500; color:#1e293b; }
 .preview-skill-sep { font-size:13px; color:#1e293b; }
-.preview-skill-content { font-size:13px; color:#64748b; }
+.preview-skill-group { margin-bottom:7px; }
+.preview-skill-group:last-child { margin-bottom:0; }
+.preview-skill-group-title { font-size:14px; font-weight:700; color:#1e293b; margin-bottom:1px; }
+.preview-skill-content { font-size:13px; color:#475569; line-height:1.6; }
+.preview-skill-content ul, .preview-skill-content ol { margin:2px 0 4px; padding-left:1.4em; list-style:disc outside; }
+.preview-skill-content ol { list-style:decimal outside; }
+.preview-skill-content li { margin-bottom:2px; line-height:1.6; }
+.preview-skill-content li:last-child { margin-bottom:0; }
+.preview-skill-content ul > li::marker { color:var(--pc); }
+.preview-skill-content ol > li::marker { color:var(--pc); font-weight:600; }
 .preview-skill-level { font-size:13px; color:#64748b; }
 `
 }
@@ -201,6 +223,8 @@ body { margin:0; background:#eef2f7; padding:24px 0; font-family:${cfg.fontFamil
 // ——— Word 专用兼容样式表（不使用 CSS 变量/渐变/flex/伪元素，标题统一实色下划线） ———
 function buildWordCss(cfg: ExportConfig): string {
   const pc = cfg.primaryColor || '#2D5F7C'
+  const pc600 = shade(pc, -0.12)
+  const pc200 = shade(pc, 0.52)
   // 四边距，缺省回退到单边 pageMargin（mm）
   const mt = cfg.marginTop ?? cfg.pageMargin
   const mr = cfg.marginRight ?? cfg.pageMargin
@@ -210,37 +234,55 @@ function buildWordCss(cfg: ExportConfig): string {
 * { box-sizing: border-box; }
 body { margin:0; font-family:${cfg.fontFamily}; }
 .resume-doc { width:100%; background:#fff; padding:${mt}mm ${mr}mm ${mb}mm ${ml}mm; color:#1e293b; font-size:${cfg.fontSize}px; line-height:${cfg.lineHeight}; }
-.module { margin-bottom:20px; }
+.module { margin-bottom:10px; }
 .module:last-child { margin-bottom:0; }
-.preview-module-title { font-size:16px; font-weight:700; color:${pc}; margin:0 0 12px; padding-bottom:6px; border-bottom:1.5px solid ${pc}; }
+.preview-module-title { font-size:16px; font-weight:700; color:${pc}; margin:0 0 6px; padding-bottom:4px; border-bottom:1.5px solid ${pc}; }
+.title-style-grad-band .preview-module-title { padding:4px 10px; border-bottom:none; border-left:4px solid ${pc600}; background:${pc200}; font-family:"Songti SC","STSong","SimSun",serif; font-weight:700; }
 .preview-name-row { margin-bottom:6px; }
 .preview-personal-avatar { margin-bottom:8px; }
 .preview-personal-avatar img { display:block; }
-.preview-name { font-size:22px; font-weight:700; color:#1e293b; margin-bottom:2px; }
-.preview-position { font-size:14px; color:#64748b; margin-bottom:6px; }
-.preview-contacts { font-size:13px; color:#64748b; margin-bottom:8px; }
+.preview-name { font-size:26px; font-weight:800; color:${pc600}; margin-bottom:2px; letter-spacing:1px; }
+.preview-position { font-size:14px; font-weight:600; color:${pc}; margin-bottom:6px; }
+.preview-contacts { font-size:12px; color:#475569; margin-bottom:8px; line-height:1.6; }
+.preview-contact-item { display:inline-block; margin-right:14px; vertical-align:middle; }
+.preview-contact-icon { width:12px; height:12px; vertical-align:middle; margin-right:4px; color:${pc}; }
+.preview-contact-item > span { vertical-align:middle; }
 .preview-summary { font-size:13px; color:#64748b; line-height:1.6; }
-.preview-item { margin-bottom:10px; }
+.preview-item { margin-bottom:5px; }
+.preview-item:last-child { margin-bottom:0; }
 .preview-item-header { width:100%; border-collapse:collapse; }
 .preview-item-title { font-size:14px; font-weight:600; color:#1e293b; }
 .preview-item-header .preview-item-title { text-align:left; vertical-align:baseline; }
 .preview-item-date { font-size:12px; color:#8a9099; }
 .preview-item-header .preview-item-date { text-align:right; white-space:nowrap; vertical-align:baseline; }
-.preview-item-sub { font-size:13px; color:#64748b; margin-top:2px; }
+.preview-item-sub { font-size:13px; color:#64748b; margin-top:1px; }
 .preview-item-sub.edu-meta { white-space:normal; line-height:1.6; word-break:break-word; overflow-wrap:break-word; }
-.preview-item-desc { font-size:13px; color:#64748b; margin-top:4px; line-height:1.6; }
-.preview-item-desc ul, .preview-item-desc ol { margin:4px 0; padding-left:1.4em; }
+.preview-item-desc { font-size:13px; color:#64748b; margin-top:2px; line-height:1.6; }
+.preview-item-desc ul { margin:4px 0; padding-left:1.4em; list-style:disc outside; }
+.preview-item-desc ol { margin:4px 0; padding-left:1.4em; list-style:decimal outside; }
 .preview-item-desc li { margin-bottom:3px; line-height:1.6; }
-.preview-item-desc p { margin:4px 0 8px; line-height:1.6; }
+.preview-item-desc p { margin:0 0 2px; line-height:1.6; }
+.preview-item-desc p:last-child { margin-bottom:0; }
+.preview-project-item .preview-item-header { padding:4px 9px; border-left:3px solid ${pc}; background:${shade(pc, 0.90)}; }
+.preview-project-item .preview-item-header .preview-item-title { line-height:1.45; }
+.preview-project-item .preview-item-header .preview-item-date { line-height:1.45; }
+.preview-item-desc p.tech-keywords { margin-top:6px; padding:4px 9px; border-left:2px solid ${pc}; background:${shade(pc, 0.92)}; font-size:0.95em; line-height:1.55; }
+.preview-item-desc p.tech-keywords strong { color:${pc600}; }
 .preview-item-link { font-size:12px; color:${pc}; margin-top:4px; }
 .preview-skill-name { font-size:13px; font-weight:500; color:#1e293b; }
 .preview-skill-sep { font-size:13px; color:#1e293b; }
-.preview-skill-content { font-size:13px; color:#64748b; }
+.preview-skill-group { margin-bottom:7px; }
+.preview-skill-group:last-child { margin-bottom:0; }
+.preview-skill-group-title { font-size:14px; font-weight:700; color:#1e293b; margin-bottom:1px; }
+.preview-skill-content { font-size:13px; color:#475569; line-height:1.6; }
+.preview-skill-content ul, .preview-skill-content ol { margin:2px 0 4px; padding-left:1.4em; list-style:disc outside; }
+.preview-skill-content ol { list-style:decimal outside; }
+.preview-skill-content li { margin-bottom:2px; line-height:1.6; }
 .preview-skill-level { font-size:13px; color:#64748b; }
 `
 }
 
-function buildStandaloneHtml(modules: ResumeModule[], avatar: AvatarConfig, cfg: ExportConfig): string {
+export function buildStandaloneHtml(modules: ResumeModule[], avatar: AvatarConfig, cfg: ExportConfig): string {
   const body = buildBodyHtml(modules, avatar, cfg)
   const css = buildCss(cfg)
   return `<!DOCTYPE html>
@@ -258,8 +300,48 @@ function buildStandaloneHtml(modules: ResumeModule[], avatar: AvatarConfig, cfg:
 }
 
 // ——— Markdown ———
+function richHtmlToMd(html: string): string {
+  const stripTags = (s: string) => s.replace(/<[^>]+>/g, '')
+  const decode = (s: string) => s
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+  let out = html
+  // lists first so li content stays bounded
+  out = out.replace(/<ol[^>]*>([\s\S]*?)<\/ol>/gi, (_m, inner) => {
+    let idx = 0
+    const lines = Array.from(String(inner).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi))
+      .map(m => `${++idx}. ${decode(stripTags(m[1])).trim()}`)
+      .filter(Boolean)
+    return `\n${lines.join('\n')}\n`
+  })
+  out = out.replace(/<ul[^>]*>([\s\S]*?)<\/ul>/gi, (_m, inner) => {
+    const lines = Array.from(String(inner).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi))
+      .map(m => `- ${decode(stripTags(m[1])).trim()}`)
+      .filter(Boolean)
+    return `\n${lines.join('\n')}\n`
+  })
+  out = out
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/(p|div|h[1-6])>/gi, '\n\n')
+    .replace(/<(strong|b)>(.*?)<\/\1>/gi, '**$2**')
+    .replace(/<(em|i)>(.*?)<\/\1>/gi, '*$2*')
+    .replace(/<[^>]+>/g, '')
+  out = decode(out)
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+  return out
+}
+
 function descToMd(text: string): string {
   if (!text) return ''
+  if (/<(?:p|div|ol|ul|li|strong|b|br)\b/i.test(text)) {
+    return richHtmlToMd(text)
+  }
   const lines = text.split('\n').map((l) => l.trim()).filter(Boolean)
   const out: string[] = []
   for (const raw of lines) {
@@ -306,6 +388,14 @@ function itemToMd(type: string, item: any): string {
       return s + '\n'
     }
     case 'skill': {
+      if (/<(?:ul|ol)\b/i.test(item.content || '')) {
+        const items = Array.from(String(item.content).matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi))
+          .map((m) => m[1].replace(/<[^>]+>/g, '').trim())
+          .filter(Boolean)
+        let s = `- **${item.name || ''}**\n`
+        for (const t of items) s += `  - ${t}\n`
+        return s + '\n'
+      }
       let s = `- **${item.name || ''}**`
       if (item.content) s += `：${item.content}`
       else if (item.level) s += `　${item.level}`

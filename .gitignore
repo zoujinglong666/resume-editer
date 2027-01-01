@@ -13,6 +13,9 @@ dist-ssr
 *.local
 .worktrees/
 
+# Local SQLite database (resume state)
+data/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

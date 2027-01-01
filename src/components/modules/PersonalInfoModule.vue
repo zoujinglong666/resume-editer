@@ -154,12 +154,12 @@
     </div>
 
     <!-- Avatar Upload -->
-    <div class="shrink-0 no-print">
-      <input ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" @change="onAvatarChange" />
+    <div class="shrink-0 personal-avatar-col">
+      <input ref="avatarInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden no-print" @change="onAvatarChange" />
       <Tip :text="store.avatar.url ? '点击更换头像' : '点击上传头像'">
         <div
           class="personal-avatar-wrapper cursor-pointer"
-          :class="store.avatar.shape === 'circle' ? 'avatar-circle' : 'avatar-rounded'"
+          :class="[store.avatar.shape === 'circle' ? 'avatar-circle' : 'avatar-rounded', { 'avatar-empty': !store.avatar.url }]"
           :style="{ width: (store.avatar.width ?? 72) + 'px', height: (store.avatar.height ?? 72) + 'px' }"
           @click="avatarInput?.click()"
         >
@@ -169,7 +169,7 @@
         </div>
       </div>
       </Tip>
-      <div v-if="store.avatar.url" class="flex items-center justify-center" style="gap: 4px; margin-top: 4px;">
+      <div v-if="store.avatar.url" class="flex items-center justify-center no-print" style="gap: 4px; margin-top: 4px;">
         <Button class="avatar-shape-btn text-xs" :class="{ active: store.avatar.shape === 'circle' }" @click="setShape('circle')">圆</Button>
         <Button class="avatar-shape-btn text-xs" :class="{ active: store.avatar.shape === 'rounded' }" @click="setShape('rounded')">方</Button>
         <Button class="avatar-shape-btn text-xs text-[var(--color-error)]" @click="removeAvatar">删</Button>
@@ -602,8 +602,8 @@ function removeAvatar() {
 .personal-avatar-wrapper {
   width: 72px;
   height: 72px;
-  border: 2px dashed var(--border-color);
-  background: var(--bg-color);
+  border: 1.5px solid var(--primary-200, var(--border-color));
+  background: var(--primary-50, var(--bg-color));
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -617,7 +617,7 @@ function removeAvatar() {
   border-radius: 50%;
 }
 .personal-avatar-wrapper.avatar-rounded {
-  border-radius: 8px;
+  border-radius: 6px;
 }
 .personal-avatar-img {
   width: 100%;
@@ -625,7 +625,7 @@ function removeAvatar() {
   object-fit: cover;
 }
 .personal-avatar-placeholder {
-  color: var(--text-secondary);
+  color: var(--primary-300, var(--text-secondary));
   display: flex;
   align-items: center;
   justify-content: center;

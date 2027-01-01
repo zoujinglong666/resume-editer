@@ -84,7 +84,7 @@ function removePanelAt(i: number) {
   if (panels.value.length > 2) panels.value.splice(i, 1)
 }
 
-const previewHtml = computed(() => generatePreviewHtml(store.modules, store.avatar))
+const previewHtml = computed(() => generatePreviewHtml(store.modules, store.avatar, store.config.titleStyle))
 
 /** 为每个面板计算独立的 CSS 变量（主题 + 页面配置 + 该列字体）。 */
 function paneVars(font: string): Record<string, string> {

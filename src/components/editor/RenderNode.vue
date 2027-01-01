@@ -3,6 +3,7 @@
     class="render-node"
     :class="[
       `element-type-${element.type}`,
+      `title-style-${store.config.titleStyle || 'underline'}`,
       { 'is-selected': isSelected }
     ]"
     :style="nodeStyle"
@@ -123,9 +124,15 @@
 
             <!-- Skill -->
             <template v-else-if="element.moduleType === 'skill'">
-              <div v-if="item.content" class="skill-list-row">
-                <strong>{{ item.name }}</strong>：
-                <span v-html="formatDesc(item.content)"></span>
+              <div v-if="item.content" class="skill-list-row" :class="{ 'skill-list-row--group': hasRichSkill(item.content) }">
+                <template v-if="hasRichSkill(item.content)">
+                  <div class="skill-list-group-title">{{ item.name }}</div>
+                  <div v-html="formatDesc(item.content)"></div>
+                </template>
+                <template v-else>
+                  <strong>{{ item.name }}</strong>：
+                  <span v-html="formatDesc(item.content)"></span>
+                </template>
               </div>
               <div v-else class="skill-compact">{{ item.name }}</div>
             </template>
@@ -406,6 +413,10 @@ const itemStyle = computed(() => {
 
 // ---- Helpers ----
 
+function hasRichSkill(content?: string): boolean {
+  return /<(?:ul|ol)\b/i.test(content || '')
+}
+
 function formatDesc(text: string): string {
   if (!text) return ''
   // If already contains HTML list tags, render as-is (from smart paste)
@@ -636,8 +647,9 @@ function onItemInput(_e: InputEvent) {
 }
 
 .render-node.is-selected {
-  outline: 2px solid var(--accent-color, #129c84);
+  outline: 1.5px solid var(--accent-color, #129c84);
   outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .node-text-content {
@@ -689,6 +701,20 @@ function onItemInput(_e: InputEvent) {
   padding-bottom: 4px;
   border-bottom: 2px solid var(--primary-600);
   min-height: 1em;
+}
+.render-node.title-style-grad-band .module-title {
+  padding: 4px 12px;
+  border-bottom: none;
+  border-left: 4px solid var(--primary-600);
+  border-radius: 0 4px 4px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--primary-rgb, 30, 79, 163), 0.20) 0%,
+    rgba(var(--primary-rgb, 30, 79, 163), 0.09) 58%,
+    rgba(var(--primary-rgb, 30, 79, 163), 0) 100%
+  );
+  color: var(--primary-700);
+  letter-spacing: 1px;
 }
 
 /* Module items container - consistent gap */
@@ -862,6 +888,21 @@ function onItemInput(_e: InputEvent) {
   color: var(--primary-500);
   font-weight: 600;
 }
+.skill-list-row :deep(ul > li)::marker {
+  color: var(--primary-500);
+}
+.skill-list-row--group {
+  margin-bottom: 8px;
+}
+.skill-list-row--group:last-child {
+  margin-bottom: 0;
+}
+.skill-list-group-title {
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1px;
+}
 .skill-list-row :deep(p) {
   margin: 2px 0;
 }
@@ -927,7 +968,7 @@ function onItemInput(_e: InputEvent) {
 
 .node-item .item-html-content.editing,
 .node-item .item-text-content.editing {
-  outline: 2px solid var(--accent-color, #129c84);
+  outline: 1.5px solid var(--accent-color, #129c84);
   outline-offset: 1px;
   border-radius: 2px;
   cursor: text;
@@ -966,7 +1007,7 @@ function onItemInput(_e: InputEvent) {
 }
 
 .node-skill-bar .skill-bar-name.editing {
-  outline: 2px solid var(--accent-color, #129c84);
+  outline: 1.5px solid var(--accent-color, #129c84);
   outline-offset: 1px;
   border-radius: 2px;
   cursor: text;

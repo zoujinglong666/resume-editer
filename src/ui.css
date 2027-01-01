@@ -4,9 +4,9 @@
    Tabs / Collapse …）共享这一套视觉令牌，确保全仓交互控件风格一致。
    ════════════════════════════════════════════════════════════════ */
 :root {
-  --ui-accent: #0f7e6c;         /* graphite-teal 主色（与编辑器 chrome 一致，非 AI 紫） */
-  --ui-accent-weak: #99e6d4;
-  --ui-accent-soft: #ecfdf9;
+  --ui-accent: var(--primary-500);      /* 跟随当前简历主题主色 */
+  --ui-accent-weak: var(--primary-300);
+  --ui-accent-soft: var(--primary-50);
   --ui-border: #e2e6e8;
   --ui-track: #e6e9e9;
   --ui-tip-bg: #1a1f27;
@@ -93,24 +93,26 @@
   position: relative;
   flex: 1;
   height: 4px;
-  background: var(--ui-track);
+  background: rgba(255, 255, 255, 0.14);
   border-radius: 999px;
 }
 .ui-slider-range {
   position: absolute;
   height: 100%;
-  background: var(--ui-accent);
+  background: var(--primary-400);
   border-radius: 999px;
 }
 .ui-slider-thumb {
   display: block;
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   background: #fff;
-  border: 2px solid var(--ui-accent);
+  border: 2px solid var(--primary-400);
   border-radius: 999px;
-  box-shadow: 0 1px 3px rgba(15, 18, 40, 0.2);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
   cursor: grab;
+  transition: transform 140ms ease, box-shadow 140ms ease;
 }
+.ui-slider-thumb:hover { transform: scale(1.06); }
 .ui-slider-thumb:active { cursor: grabbing; }
-.ui-slider-thumb:focus-visible { outline: 2px solid var(--ui-accent-weak); outline-offset: 2px; }
+.ui-slider-thumb:focus-visible { outline: 2px solid var(--primary-300); outline-offset: 2px; }

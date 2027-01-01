@@ -7,7 +7,7 @@
         :key="item.id"
         :items="menuItemsFor(item.id)"
       >
-        <div class="skill-list-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
+        <div class="skill-list-item" :class="{ 'skill-list-item--rich': hasRichContent(item.content) }" :data-field-nav-item="item.id" @keydown="handleFieldNav">
         <span
           class="skill-list-category"
           contenteditable="true"
@@ -16,15 +16,26 @@
           @blur="updateField(item.id, 'name', $event)"
           @paste="onPaste"
         >{{ item.name }}</span>
-        <span class="skill-list-sep">：</span>
-        <span
-          class="skill-list-keywords"
-          contenteditable="true"
-          :data-placeholder="'关键词1、关键词2、关键词3'"
-          v-sync-html="item.content"
-          @blur="updateRichField(item.id, 'content', $event)"
-          @paste="onPaste"
-        ></span>
+        <DescWithToolbar
+          v-if="hasRichContent(item.content)"
+          :model-value="item.content || ''"
+          placeholder="每行一条技能要点，或用工具栏切换列表"
+          ai-label="专业技能描述"
+          :ai-context="buildItemContext(item)"
+          @blur="updateField(item.id, 'content', $event)"
+          @ai-apply="(t: string) => applyAiContent(item.id, 'content', t)"
+        />
+        <template v-else>
+          <span class="skill-list-sep">：</span>
+          <span
+            class="skill-list-keywords"
+            contenteditable="true"
+            :data-placeholder="'关键词1、关键词2、关键词3'"
+            v-sync-html="item.content"
+            @blur="updateRichField(item.id, 'content', $event)"
+            @paste="onPaste"
+          ></span>
+        </template>
       </div>
     </ItemContextMenu>
     </template>
@@ -76,8 +87,9 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useResumeStore } from '../../stores/resume'
-import type { ResumeModule } from '../../types'
+import type { ResumeModule, ModuleItem } from '../../types'
 import ItemContextMenu, { type ContextMenuItem } from '../ItemContextMenu.vue'
+import DescWithToolbar from './DescWithToolbar.vue'
 import { handlePaste } from '../../utils/smartPaste'
 import { handleFieldNav } from '../../utils/fieldNav'
 
@@ -144,8 +156,18 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 }
 
 // ---- Field Update ----
+function hasRichContent(content?: string): boolean {
+  return /<(?:ul|ol)\b/i.test(content || '')
+}
+
+function normalizeHtml(html: string): string {
+  if (!html || html === '<br>' || html === '<div><br></div>' || html === '<p><br></p>') return ''
+  return html
+}
+
 function updateField(itemId: string, field: string, e: FocusEvent) {
-  const value = (e.target as HTMLElement).innerText
+  const target = e.target as HTMLElement
+  const value = field === 'content' ? normalizeHtml(target.innerHTML) : target.innerText
   store.updateItem(props.module.id, itemId, field, value)
 }
 
@@ -153,6 +175,17 @@ function updateRichField(itemId: string, field: string, e: FocusEvent) {
   let html = (e.target as HTMLElement).innerHTML
   if (html === '<br>' || html === '<div><br></div>' || html === '<p><br></p>') html = ''
   store.updateItem(props.module.id, itemId, field, html)
+}
+
+function buildItemContext(item: ModuleItem): string {
+  const parts: string[] = []
+  if (item.name) parts.push(`技能类别：${item.name}`)
+  if (item.content) parts.push(`已有内容：${item.content.replace(/<[^>]+>/g, ' ')}`)
+  return parts.join('\n')
+}
+
+function applyAiContent(itemId: string, field: string, text: string) {
+  store.updateItem(props.module.id, itemId, field, normalizeHtml(text))
 }
 
 function onPaste(e: ClipboardEvent) {
@@ -197,6 +230,30 @@ function skillWidth(level: string | boolean | undefined): string {
 }
 .skill-list-item:last-child {
   margin-bottom: 0;
+}
+
+/* 分组列表样式：分组标题独占一行 + 下方要点列表 */
+.skill-list-item--rich {
+  display: block;
+  margin-bottom: 10px;
+  padding-bottom: 0;
+}
+.skill-list-item--rich:last-child {
+  margin-bottom: 0;
+}
+.skill-list-item--rich .skill-list-category {
+  display: block;
+  font-size: var(--font-size-base);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+  padding: 0;
+}
+.skill-list-item--rich .desc-toolbar-wrap {
+  width: 100%;
+}
+.skill-list-item--rich :deep(.item-desc) {
+  margin-top: 2px;
 }
 
 .skill-list-category {

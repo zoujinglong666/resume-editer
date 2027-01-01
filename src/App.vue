@@ -4,6 +4,8 @@
     <!-- Header -->
     <PhaseBar
       :ai-panel-open="rightView === 'ai'"
+      :editor-panel-open="rightView === 'edit'"
+      @open-versions="showVersionManager = true"
       @export-pdf="showExportCenter = true"
       @import-json="handleImport"
       @export-json="handleExport"
@@ -24,13 +26,22 @@
     <SettingsDialog v-model:open="showSettings" />
 
     <!-- Main Content -->
-    <div class="app-main">
+    <div class="app-main" :style="{ '--right-panel-width': `${rightPanelWidth}px` }">
       <GuidePanel
-        @export-pdf="exportVectorPdf"
+        @open-versions="showVersionManager = true"
+        @open-export-center="showExportCenter = true"
         @export-json="handleExport"
         @import-json="handleImport"
       />
       <Canvas />
+      <div
+        v-if="rightView"
+        class="panel-resize-handle no-print"
+        role="separator"
+        aria-orientation="vertical"
+        title="拖动调整右侧面板宽度"
+        @mousedown="startRightPanelResize"
+      />
       <EditorPanel v-show="rightView === 'edit'" />
       <AiPanel v-show="rightView === 'ai'" class="app-ai-dock" />
     </div>
@@ -39,7 +50,7 @@
     <StatusBar :char-count="store.charCount" @home="goHome" />
 
     <!-- Resume Preview Dialog -->
-    <ResumePreviewDialog v-model:open="showPreview" />
+    <ResumePreviewDialog v-model:open="showPreview" @export-pdf="exportVectorPdf" @export-image="handleExportImage" />
 
     <!-- Export Center (unified free multi-format export) -->
     <ExportCenterDialog
@@ -47,6 +58,10 @@
       @close="showExportCenter = false"
       @export-pdf="exportVectorPdf"
     />
+
+    <!-- 岗位版本管理器 + 切换时未保存修改确认 -->
+    <VersionManagerDialog v-model:open="showVersionManager" />
+    <DirtySwitchDialog />
 
     <!-- AI 解析：粘贴文本简历 → 结构化填充 -->
     <AiParseDialog v-model:open="showAiParse" />
@@ -89,6 +104,8 @@ import AiPanel from './components/AiPanel.vue'
 import StatusBar from './components/StatusBar.vue'
 import ResumePreviewDialog from './components/ResumePreviewDialog.vue'
 import ExportCenterDialog from './components/ExportCenterDialog.vue'
+import VersionManagerDialog from './components/VersionManagerDialog.vue'
+import DirtySwitchDialog from './components/DirtySwitchDialog.vue'
 import FloatingToolbar from './components/FloatingToolbar.vue'
 import AiParseDialog from './components/AiParseDialog.vue'
 import ShortcutHelpDialog from './components/ShortcutHelpDialog.vue'
@@ -97,7 +114,7 @@ import SettingsDialog from './components/SettingsDialog.vue'
 import ToastContainer from './components/ToastContainer.vue'
 import { useRouter } from 'vue-router'
 import { useSnapshots } from './composables/useSnapshots'
-import { generatePreviewHtml, exportResumeImage, cloneCanvasElement } from './utils/previewPdf'
+import { generatePreviewHtml, exportResumeImage } from './utils/previewPdf'
 import { showAlert, showConfirm } from './utils/confirm'
 
 const { installGlobalGuard } = useSnapshots()
@@ -106,6 +123,7 @@ const store = useResumeStore()
 const router = useRouter()
 const showPreview = ref(false)
 const showExportCenter = ref(false)
+const showVersionManager = ref(false)
 const showAiParse = ref(false)
 const showSettings = ref(false)
 // 初始值直接按视口宽度决定：移动端默认全屏画布（右侧面板改为抽屉由按钮唤起），
@@ -113,6 +131,39 @@ const showSettings = ref(false)
 const isNarrowInitial =
   typeof window !== 'undefined' && window.innerWidth <= 720
 const rightView = ref<'edit' | 'ai' | null>(isNarrowInitial ? null : 'edit')
+const rightPanelWidth = ref(330)
+const MIN_RIGHT_PANEL_WIDTH = 280
+const MAX_RIGHT_PANEL_WIDTH = 560
+let resizingRightPanel = false
+let resizeStartX = 0
+let resizeStartWidth = 330
+
+function onRightPanelResizeMove(e: MouseEvent) {
+  if (!resizingRightPanel) return
+  const delta = resizeStartX - e.clientX
+  rightPanelWidth.value = Math.min(
+    MAX_RIGHT_PANEL_WIDTH,
+    Math.max(MIN_RIGHT_PANEL_WIDTH, resizeStartWidth + delta),
+  )
+}
+function stopRightPanelResize() {
+  if (!resizingRightPanel) return
+  resizingRightPanel = false
+  document.body.style.cursor = ''
+  document.body.style.userSelect = ''
+  window.removeEventListener('mousemove', onRightPanelResizeMove)
+  window.removeEventListener('mouseup', stopRightPanelResize)
+}
+function startRightPanelResize(e: MouseEvent) {
+  e.preventDefault()
+  resizingRightPanel = true
+  resizeStartX = e.clientX
+  resizeStartWidth = rightPanelWidth.value
+  document.body.style.cursor = 'col-resize'
+  document.body.style.userSelect = 'none'
+  window.addEventListener('mousemove', onRightPanelResizeMove)
+  window.addEventListener('mouseup', stopRightPanelResize)
+}
 const showShortcuts = ref(false)
 
 // ---- 首屏开始方式（示例 / 空白 / 模板）----
@@ -193,6 +244,7 @@ onMounted(() => {
 })
 onUnmounted(() => {
   if (resizeHandler) window.removeEventListener('resize', resizeHandler)
+  stopRightPanelResize()
 })
 
 
@@ -219,20 +271,17 @@ function exportVectorPdf() {
   rs.setProperty('--pdf-mr', `${mr}mm`)
   rs.setProperty('--pdf-mb', `${mb}mm`)
   rs.setProperty('--pdf-ml', `${ml}mm`)
-  // 清空旧内容，注入画布克隆
+  // 清空旧内容，使用与「导出预览」完全一致的预览版式生成 PDF
   root.innerHTML = ''
-  const clone = cloneCanvasElement()
-  if (clone) {
-    clone.classList.add('export-clean')
-    // 主路径：外边距由打印 CSS 的 .resume-print-root padding 统一控制，
-    // 克隆画布不再设 width/padding（避免与根节点 padding 叠加导致四边距不一致），
-    // 打印 CSS 里 .export-clean 已强制 width:100%/padding:0，这里只保证盒模型。
-    clone.style.boxSizing = 'border-box'
-    root.appendChild(clone)
-  } else {
-    // 兜底：画布不可用时退回独立预览 HTML
-    root.innerHTML = generatePreviewHtml(store.modules, store.avatar)
-  }
+  const wrap = document.createElement('div')
+  wrap.className = 'resume-canvas-preview'
+  wrap.style.fontFamily = store.config.fontFamily
+  wrap.style.fontSize = `${store.config.fontSize}px`
+  wrap.style.lineHeight = String(store.config.lineHeight)
+  wrap.style.padding = '0'
+  wrap.style.color = 'var(--text-primary)'
+  wrap.innerHTML = generatePreviewHtml(store.modules, store.avatar, store.config.titleStyle)
+  root.appendChild(wrap)
   // 等待 DOM 与样式应用后再打印
   nextTick(() => window.print())
 }
@@ -333,8 +382,10 @@ function handleExport() {
   const a = document.createElement('a')
   a.href = url
   a.download = `resume-${new Date().toISOString().slice(0,10)}.json`
+  document.body.appendChild(a)
   a.click()
-  URL.revokeObjectURL(url)
+  document.body.removeChild(a)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 async function handleReset() {
@@ -371,7 +422,7 @@ async function handleExportImage() {
       marginRight: store.config.marginRight,
       marginBottom: store.config.marginBottom,
       marginLeft: store.config.marginLeft,
-    })
+    }, { usePreviewHtml: true })
   } catch (err) {
     console.error('导出图片失败', err)
     await showAlert({ title: '导出失败', description: '导出图片失败，请重试。' })

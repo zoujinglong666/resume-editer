@@ -115,7 +115,7 @@ function configToCssVars(config: ResumeConfig): Record<string, string> {
 }
 
 // ---- Left pane: current resume ----
-const leftHtml = computed(() => generatePreviewHtml(store.modules, store.avatar))
+const leftHtml = computed(() => generatePreviewHtml(store.modules, store.avatar, store.config.titleStyle))
 const leftVars = computed(() => configToCssVars(store.config))
 
 // ---- Right pane: selected target ----
@@ -130,9 +130,9 @@ const rightTitle = computed(() => {
 const rightHtml = computed(() => {
   if (targetMode.value === 'template') {
     const tpl = store.templates.find(t => t.id === targetTemplateId.value)
-    if (tpl) return generatePreviewHtml(tpl.data.modules, tpl.data.avatar)
+    if (tpl) return generatePreviewHtml(tpl.data.modules, tpl.data.avatar, tpl.data.config.titleStyle)
   }
-  return generatePreviewHtml(store.modules, store.avatar)
+  return generatePreviewHtml(store.modules, store.avatar, store.config.titleStyle)
 })
 
 const rightVars = computed(() => {

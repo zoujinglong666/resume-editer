@@ -17,7 +17,7 @@
         <!-- 隐私说明：明确数据归属与出网边界 -->
         <div class="st-privacy">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>我们看不到你的数据。简历内容只保存在你本机浏览器中，不会上传到我们的服务器。仅当你主动使用 AI 优化时，内容才会发往你自填的模型服务商。</span>
+          <span>我们看不到你的数据。简历内容保存在你本机的 SQLite 数据库（并同步一份浏览器缓存），不会上传到我们的服务器。仅当你主动使用 AI 优化时，内容才会发往你自填的模型服务商。</span>
         </div>
 
         <div class="st-body">
@@ -39,6 +39,17 @@
                 <div class="st-row-hint">内容变更后自动生成版本快照，关闭页面也可恢复。</div>
               </div>
               <Switch :model-value="snapshots.autoSnapshot ? true : false" @update:model-value="(v: boolean) => snapshots.setAuto(v)" />
+            </div>
+
+            <div class="st-row">
+              <div class="st-row-text">
+                <div class="st-row-label">兼容旧版编辑模型</div>
+                <div class="st-row-hint">仅在排查旧数据或兼容问题时开启；日常编辑请保持关闭。</div>
+              </div>
+              <Switch
+                :model-value="!store.useNewModel"
+                @update:model-value="(v: boolean) => { if (v === store.useNewModel) store.toggleModel() }"
+              />
             </div>
           </section>
 

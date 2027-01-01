@@ -6,6 +6,7 @@ import router from './router'
 import './style.css'
 import './ui.css'
 import { sanitizeRichHtml } from './utils/sanitizeHtml'
+import { initLocalDb } from './utils/localDb'
 
 const pinia = createPinia()
 pinia.use(piniaPluginPersistedstate)
@@ -113,4 +114,7 @@ function normalizeSyncHtmlBinding(v: unknown): { value: string; list?: 'ul' | 'o
   return { value: obj.value ?? '', list: obj.list }
 }
 
-app.mount('#app')
+// 先从 SQLite 本地数据库恢复（若本地缓存丢失），再挂载应用
+initLocalDb().finally(() => {
+  app.mount('#app')
+})

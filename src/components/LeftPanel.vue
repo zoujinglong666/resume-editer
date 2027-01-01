@@ -325,7 +325,7 @@ function download(content: string, name: string, mime: string) {
   document.body.appendChild(a)
   a.click()
   document.body.removeChild(a)
-  URL.revokeObjectURL(url)
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 function fileName(prefix: string): string {
@@ -335,7 +335,7 @@ function fileName(prefix: string): string {
 }
 
 function onExportHtml() {
-  const html = exportToHtml(store.modules, store.config)
+  const html = exportToHtml(store.modules, store.config, store.avatar)
   download(html, `${fileName('简历')}.html`, 'text/html')
 }
 
@@ -348,7 +348,7 @@ function onExportWord() {
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
   })
 }
 

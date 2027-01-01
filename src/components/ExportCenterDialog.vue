@@ -107,7 +107,7 @@ async function run(key: FmtKey) {
           marginRight: store.config.marginRight,
           marginBottom: store.config.marginBottom,
           marginLeft: store.config.marginLeft,
-        })
+        }, { usePreviewHtml: true })
         break
       case 'docx': {
         const blob = await exportToDocx(modules, store.config)
@@ -115,7 +115,9 @@ async function run(key: FmtKey) {
         const a = document.createElement('a')
         a.href = url
         a.download = `简历-${new Date().toISOString().slice(0, 10)}.docx`
+        document.body.appendChild(a)
         a.click()
+        document.body.removeChild(a)
         setTimeout(() => URL.revokeObjectURL(url), 1000)
         break
       }
@@ -150,7 +152,7 @@ async function run(key: FmtKey) {
       <header class="ec-head">
         <div>
           <h2 class="ec-title">导出简历</h2>
-          <p class="ec-sub">所有格式<strong>永久免费 · 零水印 · 无限次</strong></p>
+          <p class="ec-sub">PDF / PNG / Word / HTML / Markdown / JSON · 文件在本机生成</p>
         </div>
         <Button class="ec-close" tip="关闭" @click="emit('close')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
@@ -202,10 +204,7 @@ async function run(key: FmtKey) {
       </div>
 
       <footer class="ec-foot">
-        <span class="ec-badge">永久免费</span>
-        <span class="ec-badge">无水印</span>
-        <span class="ec-badge">无限次导出</span>
-        <span class="ec-badge">本地生成</span>
+        <p class="ec-foot-note">导出过程全部在本机完成，简历内容不会上传到服务器。</p>
       </footer>
     </div>
   </div>

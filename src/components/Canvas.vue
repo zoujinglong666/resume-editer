@@ -132,7 +132,8 @@
                   class="module-section relative group"
                   :class="[
                     store.selectedModuleId === mod.id ? 'is-selected' : '',
-                    `title-style-${store.config.titleStyle || 'underline'}`
+                    `title-style-${store.config.titleStyle || 'underline'}`,
+                    `module-type-${mod.type}`
                   ]"
                   :data-module-id="mod.id"
                   @click.stop="onModuleClick(mod.id)"
@@ -140,8 +141,8 @@
               <!-- Selection outline indicator -->
               <div
                 v-if="store.selectedModuleId === mod.id"
-                class="absolute -inset-1 rounded pointer-events-none"
-                style="border: 2px solid var(--accent-color); border-radius: 6px;"
+                class="absolute -inset-1 rounded pointer-events-none no-print"
+                style="border: 1.5px solid var(--primary-500); border-radius: 6px; box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary-500) 8%, transparent);"
               />
 
               <!-- Module Header -->
@@ -612,7 +613,7 @@ watch(() => store.selectedElementId, (newId) => {
 .onboarding-step:hover {
   transform: translateY(-3px);
   border-color: var(--primary-500, #0F7E6C);
-  box-shadow: 0 12px 28px -12px rgba(15, 126, 108, 0.4);
+  box-shadow: 0 12px 28px -12px color-mix(in srgb, var(--primary-500) 40%, transparent);
 }
 .onboarding-step-icon { font-size: 22px; line-height: 1; }
 .onboarding-step-title { font-size: 15px; font-weight: 700; color: var(--text-primary, #10161c); }
@@ -663,7 +664,7 @@ watch(() => store.selectedElementId, (newId) => {
 }
 
 .element-wrapper:hover {
-  background-color: rgba(15, 126, 108, 0.04);
+  background-color: color-mix(in srgb, var(--primary-500) 4%, transparent);
 }
 
 .element-wrapper.is-selected {
