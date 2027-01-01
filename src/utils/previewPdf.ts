@@ -130,7 +130,7 @@ export function renderItemHtml(type: string, item: any): string {
       h += `</div>`
       if (item.role) h += `<div class="preview-item-sub">${item.role}</div>`
       if (item.description) h += `<div class="preview-item-desc">${formatDesc(item.description)}</div>`
-      if (item.link) h += `<div class="preview-item-link">🔗 ${item.link}</div>`
+      if (item.link) h += `<div class="preview-item-link">链接：${item.link}</div>`
       return h + '</div>'
     }
     case 'skill': {

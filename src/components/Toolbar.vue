@@ -2,7 +2,7 @@ b<template>
   <div class="h-12 flex items-center justify-between px-4 bg-white border-b border-[var(--border-color)] no-print shrink-0">
     <!-- Left: Logo + Undo/Redo -->
     <div class="flex items-center" style="gap: var(--normal-gap);">
-      <span class="text-lg font-bold" style="color: var(--primary-color)">📄 简历编辑器</span>
+      <span class="text-lg font-bold" style="color: var(--primary-color)">简历编辑器</span>
       <div class="flex items-center border-l border-[var(--border-color)]" style="gap: var(--space-1); padding-left: var(--normal-gap);">
         <Button
           @click="store.undo()"

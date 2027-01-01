@@ -264,7 +264,7 @@
     <!-- No selection -->
     <div v-else class="panel-section flex-1 flex items-center justify-center" style="color: var(--text-muted);">
       <div class="text-center">
-        <div style="font-size: var(--font-size-4xl); margin-bottom: var(--tight-gap); opacity: 0.4;">👆</div>
+        <div style="display:flex;justify-content:center;margin-bottom:8px;opacity:.35;"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 11V9a2 2 0 1 1 4 0v2"/><path d="M17 11v-1a2 2 0 1 1 4 0v6a6 6 0 0 1-6 6h-2a6 6 0 0 1-5-2.7L5 15a2 2 0 0 1 3.2-2.4L9 13"/></svg></div>
         <div class="text-sm font-medium">选择一个模块进行编辑</div>
         <div class="text-xs" style="margin-top: var(--space-1); opacity: 0.6;">或在画布中直接点击模块</div>
       </div>
@@ -412,14 +412,14 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 
   items.push({
     label: '复制条目',
-    icon: '📋',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     shortcut: 'Ctrl+D',
     action: () => store.duplicateItem(mod.id, itemId)
   })
 
   items.push({
     label: '删除条目',
-    icon: '🗑️',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
     danger: true,
     action: () => store.removeItem(mod.id, itemId)
   })
@@ -429,14 +429,14 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
   if (!isFirst) {
     items.push({
       label: '上移条目',
-      icon: '⬆️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>',
       action: () => store.moveItem(mod.id, itemId, 'up')
     })
   }
   if (!isLast) {
     items.push({
       label: '下移条目',
-      icon: '⬇️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>',
       action: () => store.moveItem(mod.id, itemId, 'down')
     })
   }
@@ -445,7 +445,7 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 
   items.push({
     label: '清空内容',
-    icon: '🧹',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>',
     action: () => {
       const item = mod.items.find(i => i.id === itemId)
       if (item) {

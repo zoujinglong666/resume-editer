@@ -11,17 +11,17 @@
         <p class="onboarding-sub">选一个行业模板起步，改几个字就能导出。无需从空白开始。</p>
         <div class="onboarding-steps">
           <button class="onboarding-step" @click="store.requestOpenTemplateGallery = true">
-            <span class="onboarding-step-icon">📄</span>
+            <span class="onboarding-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></span>
             <span class="onboarding-step-title">从模板开始</span>
             <span class="onboarding-step-desc">各行业专业简历，套用即带示例内容</span>
           </button>
           <button class="onboarding-step" @click="store.requestOpenAiOptimize = true">
-            <span class="onboarding-step-icon">🎯</span>
+            <span class="onboarding-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
             <span class="onboarding-step-title">粘贴 JD 优化</span>
             <span class="onboarding-step-desc">按目标岗位对齐你的经历</span>
           </button>
           <button class="onboarding-step" @click="store.requestOpenAiPanel = true">
-            <span class="onboarding-step-icon">✨</span>
+            <span class="onboarding-step-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L19 9.2l-4.3 2.4L13.8 16 12 20l-1.8-4-4.3-2.4L13 9.2z"/><path d="M19 14l.9 2.1L22 17l-2.1.9L19 20l-.9-2.1L16 17l2.1-.9z"/></svg></span>
             <span class="onboarding-step-title">AI 生成初稿</span>
             <span class="onboarding-step-desc">描述背景，自动写出一段简历</span>
           </button>
@@ -341,7 +341,7 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
 
   items.push({
     label: mod.visible ? '隐藏模块' : '显示模块',
-    icon: '👁️',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
     action: () => store.toggleModuleVisibility(moduleId)
   })
 
@@ -349,7 +349,7 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
 
   items.push({
     label: '重命名模块',
-    icon: '📝',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
     action: () => {
       nextTick(() => {
         const el = canvasEl.value?.querySelector(`[data-module-id="${moduleId}"] .module-title`) as HTMLElement | null
@@ -363,14 +363,14 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
   if (!isFirst) {
     items.push({
       label: '上移模块',
-      icon: '⬆️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>',
       action: () => swapModuleOrder(moduleId, 'up')
     })
   }
   if (!isLast) {
     items.push({
       label: '下移模块',
-      icon: '⬇️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>',
       action: () => swapModuleOrder(moduleId, 'down')
     })
   }
@@ -385,7 +385,7 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
     }
     items.push({
       label: `添加${typeNames[mod.type] || '条目'}`,
-      icon: '➕',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
       action: () => store.addItem(moduleId)
     })
   }
@@ -394,7 +394,7 @@ function moduleMenuItemsFor(moduleId: string): MenuItem[] {
     items.push({ label: '', divider: true })
     items.push({
       label: '删除模块',
-      icon: '🗑️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
       danger: true,
       action: async () => {
         const ok = await showConfirm({
@@ -464,7 +464,7 @@ function elementMenuItemsFor(elementId: string): MenuItem[] {
 
   items.push({
     label: `元素类型: ${typeNames[element.type] || element.type}`,
-    icon: '📄',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>',
     disabled: true
   })
 
@@ -473,7 +473,7 @@ function elementMenuItemsFor(elementId: string): MenuItem[] {
   if (['text', 'heading', 'paragraph', 'rich-text'].includes(element.type)) {
     items.push({
       label: '编辑内容',
-      icon: '✏️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
       action: () => {
         // Focus will be handled by RenderNode's dblclick
       }
@@ -483,7 +483,7 @@ function elementMenuItemsFor(elementId: string): MenuItem[] {
 
   items.push({
     label: '删除元素',
-    icon: '🗑️',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
     danger: true,
     action: () => store.removeElement(elementId)
   })

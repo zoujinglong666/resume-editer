@@ -14,7 +14,7 @@
         class="ai-feedback-item"
         :class="item.type"
       >
-        <span class="ai-feedback-icon">{{ item.icon }}</span>
+        <span class="ai-feedback-icon" v-html="item.icon"></span>
         <span class="ai-feedback-text">{{ item.text }}</span>
       </div>
     </div>
@@ -77,26 +77,26 @@ function analyzeText(text: string) {
   const hasActionVerb = actionVerbs.some(verb => text.includes(verb))
   if (hasActionVerb) {
     score += 20
-    feedback.push({ type: 'good', icon: '✅', text: '使用了行动动词' })
+    feedback.push({ type: 'good', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', text: '使用了行动动词' })
   } else {
-    feedback.push({ type: 'warning', icon: '⚠️', text: '建议使用行动动词（如：负责、主导、优化）' })
+    feedback.push({ type: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '建议使用行动动词（如：负责、主导、优化）' })
   }
 
   // Check for quantification
   const hasQuantification = quantificationPatterns.some(pattern => pattern.test(text))
   if (hasQuantification) {
     score += 25
-    feedback.push({ type: 'good', icon: '✅', text: '包含量化数据' })
+    feedback.push({ type: 'good', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', text: '包含量化数据' })
   } else {
-    feedback.push({ type: 'warning', icon: '⚠️', text: '建议添加量化数据（如：提升30%、服务1000+用户）' })
+    feedback.push({ type: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '建议添加量化数据（如：提升30%、服务1000+用户）' })
   }
 
   // Check for length
   if (text.length > 200) {
     score += 10
-    feedback.push({ type: 'good', icon: '✅', text: '内容充实' })
+    feedback.push({ type: 'good', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', text: '内容充实' })
   } else if (text.length < 50) {
-    feedback.push({ type: 'warning', icon: '⚠️', text: '内容较简短，建议补充更多细节' })
+    feedback.push({ type: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '内容较简短，建议补充更多细节' })
   }
 
   // Check for specific technologies/tools
@@ -104,7 +104,7 @@ function analyzeText(text: string) {
   const hasTech = techKeywords.some(tech => text.includes(tech))
   if (hasTech) {
     score += 15
-    feedback.push({ type: 'good', icon: '✅', text: '提及了技术栈' })
+    feedback.push({ type: 'good', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', text: '提及了技术栈' })
   }
 
   // Check for results/outcomes
@@ -112,7 +112,7 @@ function analyzeText(text: string) {
   const hasResult = resultKeywords.some(keyword => text.includes(keyword))
   if (hasResult) {
     score += 20
-    feedback.push({ type: 'good', icon: '✅', text: '描述了成果' })
+    feedback.push({ type: 'good', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>', text: '描述了成果' })
   }
 
   // Check for vague language
@@ -120,7 +120,7 @@ function analyzeText(text: string) {
   const hasVague = vagueWords.some(word => text.includes(word))
   if (hasVague) {
     score -= 10
-    feedback.push({ type: 'warning', icon: '⚠️', text: '避免模糊词汇，使用具体数据' })
+    feedback.push({ type: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '避免模糊词汇，使用具体数据' })
   }
 
   // Normalize score

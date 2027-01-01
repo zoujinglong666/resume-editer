@@ -114,10 +114,10 @@ const warmWord = todayWarmWord()
           <a class="landing-ghost" href="#features">看看能做什么</a>
         </div>
         <ul class="landing-pills">
-          <li>✓ 永久免费</li>
-          <li>✓ 零水印</li>
-          <li>✓ 无限导出</li>
-          <li>✓ 本地优先</li>
+          <li>永久免费</li>
+          <li>零水印</li>
+          <li>无限导出</li>
+          <li>本地优先</li>
         </ul>
 
         <p class="landing-warm" aria-live="polite">

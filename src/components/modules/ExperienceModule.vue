@@ -130,14 +130,14 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 
   items.push({
     label: '复制条目',
-    icon: '📋',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
     shortcut: 'Ctrl+D',
     action: () => store.duplicateItem(props.module.id, itemId)
   })
 
   items.push({
     label: '删除条目',
-    icon: '🗑️',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
     danger: true,
     action: () => store.removeItem(props.module.id, itemId)
   })
@@ -147,14 +147,14 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
   if (!isFirst) {
     items.push({
       label: '上移条目',
-      icon: '⬆️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><polyline points="5 12 12 5 19 12"/></svg>',
       action: () => store.moveItem(props.module.id, itemId, 'up')
     })
   }
   if (!isLast) {
     items.push({
       label: '下移条目',
-      icon: '⬇️',
+      icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><polyline points="19 12 12 19 5 12"/></svg>',
       action: () => store.moveItem(props.module.id, itemId, 'down')
     })
   }
@@ -163,7 +163,7 @@ function menuItemsFor(itemId: string): ContextMenuItem[] {
 
   items.push({
     label: '清空内容',
-    icon: '🧹',
+    icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>',
     action: () => {
       const item = props.module.items.find(i => i.id === itemId)
       if (item) {

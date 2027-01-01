@@ -407,7 +407,7 @@ function createDefaultDocument(): ResumeDocument {
 
     // ── Contact Info ──
     el('text', {
-      content: `📱 ${d.phone}  |  ✉️ ${d.email}  |  📍 ${d.location}  |  🔗 ${d.portfolio}`,
+      content: `电话：${d.phone}  |  邮箱：${d.email}  |  城市：${d.location}  |  GitHub：${d.portfolio}`,
       style: { fontSize: 12, color: '#666', marginBottom: 16 },
     }),
 
@@ -456,7 +456,7 @@ function createDefaultDocument(): ResumeDocument {
         </div>
         <div style="font-size:var(--font-size-sm);color:#1E4FA3;margin:2px 0">${prj.role}</div>
         <div style="font-size:var(--font-size-sm);color:#444;line-height:1.7;margin-top:6px">${prj.description}</div>
-        ${prj.link ? `<div style="font-size:var(--font-size-sm);color:#1E4FA3">🔗 ${prj.link}</div>` : ''}
+        ${prj.link ? `<div style="font-size:var(--font-size-sm);color:#1E4FA3">链接：${prj.link}</div>` : ''}
       </div>`
     ))),
 
@@ -791,7 +791,7 @@ export const useResumeStore = defineStore('resume', () => {
       pushHistory()
       lastSaved.value = new Date().toISOString()
       saveStatus.value = 'saved'
-      // 自动保存后给出提示（状态栏「已保存到本地 ✓」）
+      // 自动保存后给出提示（状态栏「草稿已保存」）
       saveFlashAt.value = Date.now()
     }, 500)
   }, { deep: true })

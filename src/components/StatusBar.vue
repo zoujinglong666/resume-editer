@@ -7,7 +7,7 @@
       </span>
       <span class="save-status-dot" :class="store.saveStatus" style="display: inline-block;" />
       <Transition name="flash">
-        <span v-if="showSavedFlash" class="save-flash">草稿已保存 ✓</span>
+        <span v-if="showSavedFlash" class="save-flash">草稿已保存</span>
       </Transition>
     </div>
 

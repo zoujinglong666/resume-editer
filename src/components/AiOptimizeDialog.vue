@@ -27,10 +27,10 @@
 
         <div class="ai-opt-actions">
           <Button class="ai-opt-btn ai-opt-btn--primary" @click="copyFull">
-            {{ copiedFull ? '已复制 ✓' : '复制「简历 + 优化指令」' }}
+            {{ copiedFull ? '已复制' : '复制「简历 + 优化指令」' }}
           </Button>
           <Button class="ai-opt-btn" @click="copyResume">
-            {{ copiedResume ? '已复制 ✓' : '仅复制简历（Markdown）' }}
+            {{ copiedResume ? '已复制' : '仅复制简历（Markdown）' }}
           </Button>
         </div>
       </div>

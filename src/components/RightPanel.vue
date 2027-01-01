@@ -2,7 +2,7 @@
   <div class="w-70 bg-white border-l border-[var(--border-color)] overflow-y-auto no-print shrink-0 flex flex-col" style="width: 280px;">
     <!-- Module List -->
     <div class="panel-section">
-      <div class="panel-section-title">📋 模块列表</div>
+      <div class="panel-section-title">模块列表</div>
       <div style="display: flex; flex-direction: column; gap: var(--space-1);">
         <div
           v-for="mod in store.modules"
@@ -28,7 +28,7 @@
 
     <!-- Selected Module Detail -->
     <div v-if="selectedModule" class="panel-section flex-1">
-      <div class="panel-section-title">✏️ 编辑: {{ selectedModule.title }}</div>
+      <div class="panel-section-title">编辑： {{ selectedModule.title }}</div>
 
       <!-- Module Title Edit -->
       <label class="block" style="margin-bottom: var(--normal-gap);">

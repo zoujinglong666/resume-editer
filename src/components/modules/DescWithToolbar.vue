@@ -88,7 +88,7 @@
       <div v-if="aiOpen" class="ai-write-mask" @click.self="closeAi">
         <div class="ai-write-pop">
           <div class="ai-write-head">
-            <span class="ai-write-title">✨ AI{{ aiModeLabel }}{{ aiLabel ? '：' + aiLabel : '' }}</span>
+            <span class="ai-write-title">AI{{ aiModeLabel }}{{ aiLabel ? '：' + aiLabel : '' }}</span>
             <button class="ai-write-x" @click="closeAi">×</button>
           </div>
 

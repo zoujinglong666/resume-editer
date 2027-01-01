@@ -132,7 +132,7 @@ function mk(
 // 1. 后端开发
 // ══════════════════════════════════════════════════════════════
 const backend = mk(
-  { id: 'tpl_backend', name: '后端开发工程师', industry: '后端 / Backend', icon: '💻', description: '高并发、分布式、微服务架构', category: '互联网技术' },
+  { id: 'tpl_backend', name: '后端开发工程师', industry: '后端 / Backend', icon: 'BE', description: '高并发、分布式、微服务架构', category: '互联网技术' },
   '#2563eb',
   {
     name: '令狐冲', position: 'Java 后端工程师', phone: '138-0000-8866', email: 'linghu.chong@example.com', location: '杭州市余杭区',
@@ -161,8 +161,8 @@ const backend = mk(
       { name: '统一鉴权网关', role: '核心开发者', dateRange: '2022.10 ~ 2023.02', description: '技术栈：Spring Cloud Gateway + JWT + OAuth2 + Sentinel\n• 使用 Gateway 集成 JWT + OAuth2，支撑 30+ 微服务统一鉴权，接入成本下降 80%\n• 基于 Sentinel 实现热点参数限流，恶意请求拦截率 99%\n• 沉淀网关 SDK，新服务鉴权接入从 2 天缩短至 2 小时', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 字节跳动 2023 年度技术之星\n• 美团 优秀新人奖' },
-      { title: '🌐 其他', content: '• 英语 CET-6，可流畅阅读英文技术文档\n• 技术博客累计阅读 10w+' },
+      { title: ' 荣誉奖项', content: '• 字节跳动 2023 年度技术之星\n• 美团 优秀新人奖' },
+      { title: ' 其他', content: '• 英语 CET-6，可流畅阅读英文技术文档\n• 技术博客累计阅读 10w+' },
     ],
   },
   { titleStyle: 'underline' },
@@ -172,7 +172,7 @@ const backend = mk(
 // 2. 前端开发
 // ══════════════════════════════════════════════════════════════
 const frontend = mk(
-  { id: 'tpl_frontend', name: '前端开发工程师', industry: '前端 / Frontend', icon: '🎨', description: '工程化、性能优化、可视化', category: '互联网技术' },
+  { id: 'tpl_frontend', name: '前端开发工程师', industry: '前端 / Frontend', icon: 'FE', description: '工程化、性能优化、可视化', category: '互联网技术' },
   '#0891b2',
   {
     name: '任盈盈', position: '高级前端工程师', phone: '138-0000-5521', email: 'ren.yingying@example.com', location: '上海市徐汇区',
@@ -201,8 +201,8 @@ const frontend = mk(
       { name: '低代码搭建平台', role: '核心开发者', dateRange: '2022.03 ~ 2022.10', description: '技术栈：Vue 3 + Schema 驱动 + Vite\n• 使用 Schema 驱动渲染引擎，沉淀 80+ 业务组件\n• 活动页开发从 3 天缩短至 2 小时，年省 200+ 人天\n• 设计物料市场与权限体系，支撑 20+ 团队自助搭建', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 阿里 2023 前端技术大奖\n• 开源 UI 库 Star 5k+' },
-      { title: '🌐 其他', content: '• 英语可胜任英文技术文档与跨团队沟通' },
+      { title: ' 荣誉奖项', content: '• 阿里 2023 前端技术大奖\n• 开源 UI 库 Star 5k+' },
+      { title: ' 其他', content: '• 英语可胜任英文技术文档与跨团队沟通' },
     ],
   },
   { titleStyle: 'leftbar', fontFamily: "'PingFang SC', sans-serif" },
@@ -212,7 +212,7 @@ const frontend = mk(
 // 3. AI / Agent
 // ══════════════════════════════════════════════════════════════
 const agent = mk(
-  { id: 'tpl_agent', name: 'AI Agent 工程师', industry: 'AI / Agent', icon: '🤖', description: '大模型应用、RAG、多 Agent 编排', category: '互联网技术' },
+  { id: 'tpl_agent', name: 'AI Agent 工程师', industry: 'AI / Agent', icon: 'AI', description: '大模型应用、RAG、多 Agent 编排', category: '互联网技术' },
   '#0f7e6c',
   {
     name: '【你的姓名】', position: 'AI Agent 应用开发工程师（Node.js + 前端全栈）', phone: '【手机号】', email: '【邮箱】', location: '',
@@ -255,7 +255,7 @@ const agent = mk(
 // 4. 采购
 // ══════════════════════════════════════════════════════════════
 const procurement = mk(
-  { id: 'tpl_procurement', name: '采购经理', industry: '采购 / Procurement', icon: '🛒', description: '战略寻源、供应商管理、降本增效', category: '职能支持' },
+  { id: 'tpl_procurement', name: '采购经理', industry: '采购 / Procurement', icon: 'PR', description: '战略寻源、供应商管理、降本增效', category: '职能支持' },
   '#059669',
   {
     name: '宁中则', position: '采购经理', phone: '138-0000-7742', email: 'ning.zhongze@example.com', location: '北京市海淀区',
@@ -284,8 +284,8 @@ const procurement = mk(
       { name: '国产化替代专项', role: '核心成员', dateRange: '2021.01 ~ 2021.12', description: '技术栈：替代选型矩阵 + 小批量验证 + 可靠性测试\n• 引入 6 家合格备选供应商，覆盖 80% 关键芯片\n• 通过阶梯验证规避断供风险，保障交付达成率 100%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 华为 2023 金牌采购\n• 美的 优秀员工' },
-      { title: '📜 证书', content: '• CPSM 认证\n• 供应链管理师（高级）' },
+      { title: ' 荣誉奖项', content: '• 华为 2023 金牌采购\n• 美的 优秀员工' },
+      { title: ' 证书', content: '• CPSM 认证\n• 供应链管理师（高级）' },
     ],
   },
   { titleStyle: 'pill', fontFamily: "'Microsoft YaHei', sans-serif" },
@@ -295,7 +295,7 @@ const procurement = mk(
 // 5. 销售
 // ══════════════════════════════════════════════════════════════
 const sales = mk(
-  { id: 'tpl_sales', name: '大客户销售经理', industry: '销售 / Sales', icon: '📈', description: '大客户经营、解决方案式销售', category: '产品运营' },
+  { id: 'tpl_sales', name: '大客户销售经理', industry: '销售 / Sales', icon: 'BD', description: '大客户经营、解决方案式销售', category: '产品运营' },
   '#ea580c',
   {
     name: '向问天', position: '大客户销售经理', phone: '138-0000-9938', email: 'xiang.wentian@example.com', location: '广州市天河区',
@@ -324,8 +324,8 @@ const sales = mk(
       { name: '渠道伙伴共建计划', role: '发起人', dateRange: '2022.01 ~ 2022.12', description: '技术栈：渠道分级 + 联合打单 + 激励政策\n• 发展区域代理 15 家，渠道贡献业绩占比从 10% 提升至 35%\n• 建立伙伴赋能体系，伙伴自主签单率提升至 60%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 字节 2023 Top Sales\n• 用友 新人王' },
-      { title: '🌐 其他', content: '• 英语 CET-6，可商务沟通' },
+      { title: ' 荣誉奖项', content: '• 字节 2023 Top Sales\n• 用友 新人王' },
+      { title: ' 其他', content: '• 英语 CET-6，可商务沟通' },
     ],
   },
   { titleStyle: 'centerline' },
@@ -335,7 +335,7 @@ const sales = mk(
 // 6. 业务 / 产品
 // ══════════════════════════════════════════════════════════════
 const business = mk(
-  { id: 'tpl_business', name: '业务负责人 / 产品经理', industry: '业务 / Business', icon: '🧭', description: '业务操盘、增长策略、数据驱动', category: '产品运营' },
+  { id: 'tpl_business', name: '业务负责人 / 产品经理', industry: '业务 / Business', icon: 'GM', description: '业务操盘、增长策略、数据驱动', category: '产品运营' },
   '#0d9488',
   {
     name: '任我行', position: '业务负责人 / 产品经理', phone: '138-0000-6614', email: 'ren.woxing@example.com', location: '成都市高新区',
@@ -364,8 +364,8 @@ const business = mk(
       { name: '新城市拓展模型', role: '主操盘', dateRange: '2021.01 ~ 2021.09', description: '技术栈：开城 SOP + 供给侧招商 + 补贴模型\n• 沉淀标准化开城 SOP，单城盈亏平衡周期缩短 30 天\n• 复制至 12 个城市，新城市首月 GMV 提升 45%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 美团 2023 业务突破奖\n• 滴滴 最佳产品经理' },
-      { title: '🌐 其他', content: '• 英语 CET-6，可全英文汇报' },
+      { title: ' 荣誉奖项', content: '• 美团 2023 业务突破奖\n• 滴滴 最佳产品经理' },
+      { title: ' 其他', content: '• 英语 CET-6，可全英文汇报' },
     ],
   },
   { titleStyle: 'dots' },
@@ -375,7 +375,7 @@ const business = mk(
 // 7. UI 设计
 // ══════════════════════════════════════════════════════════════
 const ui = mk(
-  { id: 'tpl_ui', name: 'UI / 交互设计师', industry: 'UI / 设计', icon: '✨', description: '设计系统、交互体验、B/C 端', category: '设计创意' },
+  { id: 'tpl_ui', name: 'UI / 交互设计师', industry: 'UI / 设计', icon: 'UI', description: '设计系统、交互体验、B/C 端', category: '设计创意' },
   '#db2777',
   {
     name: '蓝凤凰', position: 'UI / 交互设计师', phone: '138-0000-2257', email: 'lan.fenghuang@example.com', location: '杭州市西湖区',
@@ -404,8 +404,8 @@ const ui = mk(
       { name: '智能投顾 App 体验设计', role: '主设计师', dateRange: '2022.02 ~ 2022.09', description: '技术栈：Figma + ProtoPie 动效 + 可用性测试\n• 使用用户旅程重构关键流程，转化提升 30%\n• 通过 5 轮可用性测试迭代，任务完成率提升至 92%\n• 获内部体验设计奖，沉淀为 C 端设计范例', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 蚂蚁 2023 设计之星\n• 全国设计大赛一等奖' },
-      { title: '🛠 其他', content: '• 熟练 Figma 插件开发（自动化产出）' },
+      { title: ' 荣誉奖项', content: '• 蚂蚁 2023 设计之星\n• 全国设计大赛一等奖' },
+      { title: ' 其他', content: '• 熟练 Figma 插件开发（自动化产出）' },
     ],
   },
   { titleStyle: 'grad-pill', fontFamily: "'PingFang SC', sans-serif" },
@@ -415,7 +415,7 @@ const ui = mk(
 // 8. 视觉 / 品牌设计
 // ══════════════════════════════════════════════════════════════
 const design = mk(
-  { id: 'tpl_design', name: '视觉 / 品牌设计师', industry: '设计 / Design', icon: '🎭', description: '品牌识别、视觉语言、全链路落地', category: '设计创意' },
+  { id: 'tpl_design', name: '视觉 / 品牌设计师', industry: '设计 / Design', icon: 'VD', description: '品牌识别、视觉语言、全链路落地', category: '设计创意' },
   '#9333ea',
   {
     name: '秃笔翁', position: '视觉 / 品牌设计师', phone: '138-0000-4083', email: 'tubi.weng@example.com', location: '上海市静安区',
@@ -444,8 +444,8 @@ const design = mk(
       { name: '新消费品牌升级', role: '品牌设计师', dateRange: '2022.01 ~ 2022.07', description: '技术栈：VI 系统 + 包装结构 + 3D 渲染\n• 从 0 搭建 VI 与包装，新包装上架复购率提升 25%\n• 进入 3 家头部渠道，首季度动销超预期 30%' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 靳埭強设计奖入围\n• 泡泡玛特 年度创意奖' },
-      { title: '🛠 其他', content: '• 3D（C4D / Blender）全流程产出' },
+      { title: ' 荣誉奖项', content: '• 靳埭強设计奖入围\n• 泡泡玛特 年度创意奖' },
+      { title: ' 其他', content: '• 3D（C4D / Blender）全流程产出' },
     ],
   },
   { titleStyle: 'thin-underline' },
@@ -455,7 +455,7 @@ const design = mk(
 // 9. 应届生（校招）
 // ══════════════════════════════════════════════════════════════
 const freshGrad = mk(
-  { id: 'tpl_freshgrad', name: '应届生（校招）', industry: '应届 / 校招', icon: '🌱', description: '项目与实习突出、可塑性强的校招模板', category: '通用' },
+  { id: 'tpl_freshgrad', name: '应届生（校招）', industry: '应届 / 校招', icon: 'GR', description: '项目与实习突出、可塑性强的校招模板', category: '通用' },
   '#0ea5e9',
   {
     name: '林平之', position: '应届毕业生（计算机科学与技术）', phone: '138-0000-1024', email: 'lin.pingzhi@example.com', location: '南京市栖霞区',
@@ -484,8 +484,8 @@ const freshGrad = mk(
       { name: '基于 LSTM 的销量预测', role: '算法实现', dateRange: '2024.02 ~ 2024.05', description: '技术栈：Python + PyTorch + Pandas\n• 使用 LSTM 构建时序预测模型，MAE 较基线下降 18%\n• 完成特征工程与调参，预测准确率满足业务阈值\n• 撰写完整实验报告并可视化结果', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 蓝桥杯省一等奖\n• 校级一等奖学金 ×2' },
-      { title: '📜 证书', content: '• 软件设计师（中级）\n• 英语 CET-6' },
+      { title: ' 荣誉奖项', content: '• 蓝桥杯省一等奖\n• 校级一等奖学金 ×2' },
+      { title: ' 证书', content: '• 软件设计师（中级）\n• 英语 CET-6' },
     ],
   },
   { titleStyle: 'thin-underline' },
@@ -495,7 +495,7 @@ const freshGrad = mk(
 // 10. 实习生
 // ══════════════════════════════════════════════════════════════
 const intern = mk(
-  { id: 'tpl_intern', name: '实习生', industry: '实习 / 在校', icon: '🐣', description: '在校经历为主、强调学习潜力的实习模板', category: '通用' },
+  { id: 'tpl_intern', name: '实习生', industry: '实习 / 在校', icon: 'IN', description: '在校经历为主、强调学习潜力的实习模板', category: '通用' },
   '#14b8a6',
   {
     name: '仪琳', position: '在读本科生（市场营销）', phone: '138-0000-3366', email: 'yi.lin@example.com', location: '武汉市洪山区',
@@ -523,8 +523,8 @@ const intern = mk(
       { name: '品牌 campaign 分析', role: '小组作业', dateRange: '2024.03 ~ 2024.05', description: '技术栈：Excel 数据透视 + PPT 汇报\n• 对某快消品牌做营销案例分析，独立完成数据部分\n• 使用漏斗拆解转化路径，提出 3 条优化建议\n• 小组汇报获课程最高分', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 优秀学生干部\n• 校园新媒体大赛二等奖' },
-      { title: '🤝 社团', content: '• 学生会宣传部部长\n• 摄影协会成员' },
+      { title: ' 荣誉奖项', content: '• 优秀学生干部\n• 校园新媒体大赛二等奖' },
+      { title: ' 社团', content: '• 学生会宣传部部长\n• 摄影协会成员' },
     ],
   },
   { titleStyle: 'grad-underline' },
@@ -534,7 +534,7 @@ const intern = mk(
 // 11. 产品经理（互联网）
 // ══════════════════════════════════════════════════════════════
 const pm = mk(
-  { id: 'tpl_pm', name: '产品经理（互联网）', industry: '产品 / PM', icon: '📱', description: '需求拆解、数据驱动、0→1 产品', category: '产品运营' },
+  { id: 'tpl_pm', name: '产品经理（互联网）', industry: '产品 / PM', icon: 'PM', description: '需求拆解、数据驱动、0→1 产品', category: '产品运营' },
   '#f59e0b',
   {
     name: '东方不败', position: '高级产品经理', phone: '138-0000-7788', email: 'dongfang.bubai@example.com', location: '北京市朝阳区',
@@ -563,8 +563,8 @@ const pm = mk(
       { name: '商家端 SaaS 工具', role: '从 0 到 1', dateRange: '2021.02 ~ 2021.09', description: '技术栈：自助经营后台 + 模板化配置 + 数据看板\n• 面向中小商家从 0 打造自助经营工具，内测商家 2000+\n• 通过模板化降低使用门槛，NPS 达 52，成为标配能力\n• 沉淀需求优先级模型，资源利用率提升 30%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 美团 2023 最佳产品奖\n• 滴滴 优秀新人' },
-      { title: '🌐 其他', content: '• 英语可作为工作语言\n• 人人都是产品经理专栏作者' },
+      { title: ' 荣誉奖项', content: '• 美团 2023 最佳产品奖\n• 滴滴 优秀新人' },
+      { title: ' 其他', content: '• 英语可作为工作语言\n• 人人都是产品经理专栏作者' },
     ],
   },
   { titleStyle: 'leftbar' },
@@ -574,7 +574,7 @@ const pm = mk(
 // 12. 数据分析师
 // ══════════════════════════════════════════════════════════════
 const dataAnalyst = mk(
-  { id: 'tpl_data', name: '数据分析师', industry: '数据 / Data', icon: '📊', description: '指标体系、BI 看板、业务洞察', category: '互联网技术' },
+  { id: 'tpl_data', name: '数据分析师', industry: '数据 / Data', icon: 'DA', description: '指标体系、BI 看板、业务洞察', category: '互联网技术' },
   '#0f7e6c',
   {
     name: '曲洋', position: '数据分析师', phone: '138-0000-2255', email: 'qu.yang@example.com', location: '成都市武侯区',
@@ -603,8 +603,8 @@ const dataAnalyst = mk(
       { name: '经营分析自助平台', role: '核心建设', dateRange: '2022.10 ~ 2023.03', description: '技术栈：Superset + 指标字典 + 权限体系\n• 使用拖拽式 BI 看板，业务自助分析覆盖 80%\n• 通过指标口径统一，取数需求积压清零\n• 沉淀指标字典，跨部门口径争议下降 70%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 拼多多 2023 数据之星\n• 统计建模国二' },
-      { title: '📜 证书', content: '• CDMP 数据管理认证\n• Tableau 官方认证' },
+      { title: ' 荣誉奖项', content: '• 拼多多 2023 数据之星\n• 统计建模国二' },
+      { title: ' 证书', content: '• CDMP 数据管理认证\n• Tableau 官方认证' },
     ],
   },
   { titleStyle: 'grad-leftbar' },
@@ -614,7 +614,7 @@ const dataAnalyst = mk(
 // 13. 测试工程师（QA）
 // ══════════════════════════════════════════════════════════════
 const qa = mk(
-  { id: 'tpl_qa', name: '测试开发工程师', industry: '测试 / QA', icon: '🧪', description: '自动化、性能压测、质量保障', category: '互联网技术' },
+  { id: 'tpl_qa', name: '测试开发工程师', industry: '测试 / QA', icon: 'QA', description: '自动化、性能压测、质量保障', category: '互联网技术' },
   '#8b5cf6',
   {
     name: '刘正风', position: '测试开发工程师', phone: '138-0000-6699', email: 'liu.zhengfeng@example.com', location: '苏州市工业园区',
@@ -643,8 +643,8 @@ const qa = mk(
       { name: '大促稳定性保障', role: '压测负责人', dateRange: '2023.10 ~ 2023.11', description: '技术栈：JMeter + 全链路压测 + 容量评估\n• 使用梯度压测识别瓶颈并扩容，大促零重大故障\n• 建立容量基线与告警阈值，预案覆盖率 100%\n• 输出压测报告，推动 8 个服务扩容', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 携程 2023 质量之星\n• 同程 优秀员工' },
-      { title: '🛠 其他', content: '• 内部测试工具开源，Star 800+' },
+      { title: ' 荣誉奖项', content: '• 携程 2023 质量之星\n• 同程 优秀员工' },
+      { title: ' 其他', content: '• 内部测试工具开源，Star 800+' },
     ],
   },
   { titleStyle: 'minimal' },
@@ -654,7 +654,7 @@ const qa = mk(
 // 14. 运营 / 新媒体
 // ══════════════════════════════════════════════════════════════
 const operations = mk(
-  { id: 'tpl_operations', name: '运营 / 新媒体', industry: '运营 / Operations', icon: '📣', description: '内容运营、用户增长、活动策划', category: '产品运营' },
+  { id: 'tpl_operations', name: '运营 / 新媒体', industry: '运营 / Operations', icon: 'MKT', description: '内容运营、用户增长、活动策划', category: '产品运营' },
   '#ec4899',
   {
     name: '莫大', position: '内容运营专家', phone: '138-0000-8820', email: 'mo.da@example.com', location: '长沙市岳麓区',
@@ -683,8 +683,8 @@ const operations = mk(
       { name: '私域增长体系', role: '核心运营', dateRange: '2022.08 ~ 2023.01', description: '技术栈：社群 + 企微 + 小程序闭环\n• 使用分层社群 + 企微 SOP，私域用户 30 万+\n• 通过精准触达，复购率提升 28%\n• 搭建私域数据看板，运营动作可量化', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 小红书 2023 年度内容奖\n• 大广赛二等奖' },
-      { title: '🌐 其他', content: '• 英语 CET-6，可对接海外内容' },
+      { title: ' 荣誉奖项', content: '• 小红书 2023 年度内容奖\n• 大广赛二等奖' },
+      { title: ' 其他', content: '• 英语 CET-6，可对接海外内容' },
     ],
   },
   { titleStyle: 'grad-pill' },
@@ -694,7 +694,7 @@ const operations = mk(
 // 15. 财务 / 会计
 // ══════════════════════════════════════════════════════════════
 const finance = mk(
-  { id: 'tpl_finance', name: '财务 / 会计', industry: '财务 / Finance', icon: '🧮', description: '核算、税务、预算与风控', category: '职能支持' },
+  { id: 'tpl_finance', name: '财务 / 会计', industry: '财务 / Finance', icon: 'FIN', description: '核算、税务、预算与风控', category: '职能支持' },
   '#1e40af',
   {
     name: '余沧海', position: '财务主管', phone: '138-0000-4411', email: 'yu.canghai@example.com', location: '天津市和平区',
@@ -723,8 +723,8 @@ const finance = mk(
       { name: '成本精细化项目', role: '负责人', dateRange: '2022.05 ~ 2022.10', description: '技术栈：产品级成本核算 + 动因分析 + 看板\n• 使用作业成本法识别浪费环节，降本 8%\n• 输出成本看板支撑定价决策\n• 推动 3 个高成本低效 SKU 优化', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 集团 2023 优秀管理者\n• 年度先进员工' },
-      { title: '📜 证书', content: '• 中级会计师\n• CPA（通过 4 科）' },
+      { title: ' 荣誉奖项', content: '• 集团 2023 优秀管理者\n• 年度先进员工' },
+      { title: ' 证书', content: '• 中级会计师\n• CPA（通过 4 科）' },
     ],
   },
   { titleStyle: 'centerline' },
@@ -734,7 +734,7 @@ const finance = mk(
 // 16. 人力资源（HR）
 // ══════════════════════════════════════════════════════════════
 const hr = mk(
-  { id: 'tpl_hr', name: '人力资源（HR）', industry: 'HR / 人力', icon: '🤝', description: '招聘、员工关系、组织发展', category: '职能支持' },
+  { id: 'tpl_hr', name: '人力资源（HR）', industry: 'HR / 人力', icon: 'HR', description: '招聘、员工关系、组织发展', category: '职能支持' },
   '#c026d3',
   {
     name: '定逸', position: 'HRBP / 人力资源经理', phone: '138-0000-5577', email: 'ding.yi@example.com', location: '重庆市渝中区',
@@ -763,8 +763,8 @@ const hr = mk(
       { name: '新员工融入计划', role: '主操盘', dateRange: '2021.04 ~ 2021.08', description: '技术栈：90 天融入地图 + 导师制 + 反馈机制\n• 使用 90 天融入体系，试用期通过率 95%+\n• 通过导师配对，转正留存提升 15%\n• 输出融入手册，覆盖全部新入职', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 最佳 BP\n• 优秀团队管理者' },
-      { title: '📜 证书', content: '• 人力资源管理师（一级）\n• SHL 测评认证' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 最佳 BP\n• 优秀团队管理者' },
+      { title: ' 证书', content: '• 人力资源管理师（一级）\n• SHL 测评认证' },
     ],
   },
   { titleStyle: 'pill' },
@@ -774,7 +774,7 @@ const hr = mk(
 // 17. 管理岗 / 总监
 // ══════════════════════════════════════════════════════════════
 const director = mk(
-  { id: 'tpl_director', name: '管理岗 / 总监', industry: '管理 / Management', icon: '👑', description: '团队管理、战略规划、经营结果', category: '通用' },
+  { id: 'tpl_director', name: '管理岗 / 总监', industry: '管理 / Management', icon: 'MG', description: '团队管理、战略规划、经营结果', category: '通用' },
   '#4338ca',
   {
     name: '风清扬', position: '技术总监 / 研发负责人', phone: '138-0000-1199', email: 'feng.qingyang@example.com', location: '深圳市福田区',
@@ -803,8 +803,8 @@ const director = mk(
       { name: '出海技术体系建设', role: '总负责', dateRange: '2022.06 ~ 2023.06', description: '技术栈：多区域部署 + 合规框架 + 监控告警\n• 使用多区域合规架构，支撑 5 国上线\n• 通过合规前置设计，合规零事故\n• 建立全球容灾方案，可用性达 99.95%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 卓越管理者\n• 技术品牌贡献奖' },
-      { title: '🌐 其他', content: '• 多次行业技术大会演讲嘉宾\n• 内部技术大学讲师' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 卓越管理者\n• 技术品牌贡献奖' },
+      { title: ' 其他', content: '• 多次行业技术大会演讲嘉宾\n• 内部技术大学讲师' },
     ],
   },
   { titleStyle: 'grad-shadow' },
@@ -814,7 +814,7 @@ const director = mk(
 // 18. 教师 / 教育
 // ══════════════════════════════════════════════════════════════
 const teacher = mk(
-  { id: 'tpl_teacher', name: '教师 / 教育', industry: '教育 / Education', icon: '📚', description: '教学、教研、学生管理与成果', category: '通用' },
+  { id: 'tpl_teacher', name: '教师 / 教育', industry: '教育 / Education', icon: 'EDU', description: '教学、教研、学生管理与成果', category: '通用' },
   '#15803d',
   {
     name: '方证', position: '高中数学教师', phone: '138-0000-3344', email: 'fang.zheng@example.com', location: '西安市雁塔区',
@@ -843,8 +843,8 @@ const teacher = mk(
       { name: '数学兴趣小组', role: '指导老师', dateRange: '2019.03 ~ 至今', description: '技术栈：竞赛辅导 + 项目式学习 + 校内外赛事\n• 组织竞赛辅导与活动，学生获省级奖项 8 人次\n• 打造学校品牌社团，成员规模增长 3 倍\n• 联动高校资源，开设数学文化讲座', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 市级教学能手\n• 校级优秀班主任 ×3' },
-      { title: '📜 证书', content: '• 高级中学教师资格证\n• 普通话一级乙等' },
+      { title: ' 荣誉奖项', content: '• 市级教学能手\n• 校级优秀班主任 ×3' },
+      { title: ' 证书', content: '• 高级中学教师资格证\n• 普通话一级乙等' },
     ],
   },
   { titleStyle: 'underline' },
@@ -857,7 +857,7 @@ const tplOl = (items: string[]) => `<ol>${items.map(i => `<li>${i}</li>`).join('
 const tplUl = (items: string[]) => `<ul>${items.map(i => `<li>${i}</li>`).join('')}</ul>`
 
 const defaultResume = mk(
-  { id: 'tpl_default_resume', name: '默认模板', industry: '默认 / Default', icon: '📄', description: 'AI Agent / AI 应用开发方向 · 真实项目整理', category: '通用' },
+  { id: 'tpl_default_resume', name: '默认模板', industry: '默认 / Default', icon: 'CV', description: 'AI Agent / AI 应用开发方向 · 真实项目整理', category: '通用' },
   '#1E4FA3',
   {
     name: '【姓名】', position: '求职意向：AI 应用开发工程师 / AI Agent 开发工程师', phone: '【手机号】', email: '【邮箱】', location: '【所在城市】',
@@ -974,18 +974,18 @@ export interface TemplateGroup {
   icon: string
 }
 export const TEMPLATE_GROUPS: TemplateGroup[] = [
-  { key: '互联网技术', label: '技术研发', icon: '💻' },
-  { key: '产品运营', label: '产品 · 运营 · 市场', icon: '📱' },
-  { key: '设计创意', label: '设计创意', icon: '🎨' },
-  { key: '职能支持', label: '职能支持', icon: '🧩' },
-  { key: '通用', label: '通用 · 管理 · 教育', icon: '🧭' },
+  { key: '互联网技术', label: '技术研发', icon: 'BE' },
+  { key: '产品运营', label: '产品 · 运营 · 市场', icon: 'PM' },
+  { key: '设计创意', label: '设计创意', icon: 'FE' },
+  { key: '职能支持', label: '职能支持', icon: 'FS' },
+  { key: '通用', label: '通用 · 管理 · 教育', icon: 'GM' },
 ]
 
 // ══════════════════════════════════════════════════════════════
 // 19. 算法工程师（AI / 机器学习）
 // ══════════════════════════════════════════════════════════════
 const algorithm = mk(
-  { id: 'tpl_algorithm', name: '算法工程师', industry: '算法 / Algorithm', icon: '🧠', description: '机器学习、NLP、推荐与搜索', category: '互联网技术' },
+  { id: 'tpl_algorithm', name: '算法工程师', industry: '算法 / Algorithm', icon: 'ALG', description: '机器学习、NLP、推荐与搜索', category: '互联网技术' },
   '#4f46e5',
   {
     name: '冲虚', position: '算法工程师', phone: '138-0000-2026', email: 'chong.xu@example.com', location: '北京市海淀区',
@@ -1014,8 +1014,8 @@ const algorithm = mk(
       { name: '向量召回平台', role: '核心开发', dateRange: '2022.04 ~ 2022.11', description: '技术栈：Faiss + ANN + 实时特征\n• 使用双塔模型 + 向量检索，召回候选从千级扩至百万级\n• 通过流式特征更新，新内容冷启动曝光提升 40%\n• 平台化后 5 个业务线复用', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 算法突破奖\n• CCF 推荐系统赛道 Top 3' },
-      { title: '📜 论文 / 证书', content: '• ICASSP 一作论文 1 篇\n• Kaggle 大师（Master）' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 算法突破奖\n• CCF 推荐系统赛道 Top 3' },
+      { title: ' 论文 / 证书', content: '• ICASSP 一作论文 1 篇\n• Kaggle 大师（Master）' },
     ],
   },
   { titleStyle: 'leftbar' },
@@ -1025,7 +1025,7 @@ const algorithm = mk(
 // 20. 运维 / DevOps 工程师
 // ══════════════════════════════════════════════════════════════
 const devops = mk(
-  { id: 'tpl_devops', name: '运维 / DevOps 工程师', industry: '运维 / DevOps', icon: '⚙️', description: '云原生、CI/CD、稳定性建设', category: '互联网技术' },
+  { id: 'tpl_devops', name: '运维 / DevOps 工程师', industry: '运维 / DevOps', icon: 'OPS', description: '云原生、CI/CD、稳定性建设', category: '互联网技术' },
   '#0e7490',
   {
     name: '左冷禅', position: '高级 DevOps 工程师', phone: '138-0000-3070', email: 'zuo.lengchan@example.com', location: '深圳市南山区',
@@ -1054,8 +1054,8 @@ const devops = mk(
       { name: '智能告警治理', role: '核心开发', dateRange: '2021.05 ~ 2021.11', description: '技术栈：Prometheus + AlertManager + 降噪算法\n• 使用动态阈值与告警收敛，无效告警下降 70%\n• 建立 OnCall 轮值与 SLO 体系，MTTR 下降 40%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 腾讯 2023 运维之星\n• 内部技术分享 8 次' },
-      { title: '📜 证书', content: '• CKA（Kubernetes 管理员认证）\n• AWS Solutions Architect' },
+      { title: ' 荣誉奖项', content: '• 腾讯 2023 运维之星\n• 内部技术分享 8 次' },
+      { title: ' 证书', content: '• CKA（Kubernetes 管理员认证）\n• AWS Solutions Architect' },
     ],
   },
   { titleStyle: 'minimal' },
@@ -1065,7 +1065,7 @@ const devops = mk(
 // 21. 游戏客户端开发
 // ══════════════════════════════════════════════════════════════
 const gameDev = mk(
-  { id: 'tpl_gamedev', name: '游戏客户端开发', industry: '游戏 / Game', icon: '🎮', description: 'Unity / Cocos、性能优化、玩法实现', category: '互联网技术' },
+  { id: 'tpl_gamedev', name: '游戏客户端开发', industry: '游戏 / Game', icon: 'GAME', description: 'Unity / Cocos、性能优化、玩法实现', category: '互联网技术' },
   '#7c3aed',
   {
     name: '田伯光', position: '游戏客户端开发工程师', phone: '138-0000-4090', email: 'tian.boguang@example.com', location: '上海市徐汇区',
@@ -1094,8 +1094,8 @@ const gameDev = mk(
       { name: '热更新框架', role: '核心开发', dateRange: '2022.02 ~ 2022.08', description: '技术栈：HybridCLR + 资源差分\n• 使用差分热更，补丁体积下降 70%，更新成功率 99%\n• 支撑运营活动周更，无需发版', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 客户端技术奖\n• Global Game Jam 最佳创意' },
-      { title: '🌐 其他', content: '• 独立游戏上线 TapTap，下载 10w+' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 客户端技术奖\n• Global Game Jam 最佳创意' },
+      { title: ' 其他', content: '• 独立游戏上线 TapTap，下载 10w+' },
     ],
   },
   { titleStyle: 'grad-pill' },
@@ -1105,7 +1105,7 @@ const gameDev = mk(
 // 22. 嵌入式 / 硬件开发工程师
 // ══════════════════════════════════════════════════════════════
 const embedded = mk(
-  { id: 'tpl_embedded', name: '嵌入式 / 硬件开发', industry: '嵌入式 / Embedded', icon: '🔌', description: 'MCU、RTOS、驱动与物联网', category: '互联网技术' },
+  { id: 'tpl_embedded', name: '嵌入式 / 硬件开发', industry: '嵌入式 / Embedded', icon: 'HW', description: 'MCU、RTOS、驱动与物联网', category: '互联网技术' },
   '#334155',
   {
     name: '丹青生', position: '嵌入式软件工程师', phone: '138-0000-5080', email: 'danqing.sheng@example.com', location: '苏州市工业园区',
@@ -1134,8 +1134,8 @@ const embedded = mk(
       { name: '电机控制算法', role: '核心开发', dateRange: '2021.04 ~ 2021.11', description: '技术栈：STM32 + FOC 算法\n• 使用无感 FOC 实现静音调速，噪声下降 12dB\n• 通过自整定 PID，启动成功率提升至 99.9%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 全国电子设计竞赛一等奖\n• 公司 2023 硬件协同奖' },
-      { title: '🌐 其他', content: '• 开源硬件项目 Star 600+' },
+      { title: ' 荣誉奖项', content: '• 全国电子设计竞赛一等奖\n• 公司 2023 硬件协同奖' },
+      { title: ' 其他', content: '• 开源硬件项目 Star 600+' },
     ],
   },
   { titleStyle: 'thin-underline' },
@@ -1145,7 +1145,7 @@ const embedded = mk(
 // 23. 市场营销 / 品牌经理
 // ══════════════════════════════════════════════════════════════
 const marketing = mk(
-  { id: 'tpl_marketing', name: '市场营销 / 品牌经理', industry: '市场 / Marketing', icon: '📣', description: '品牌策略、整合营销、增长', category: '产品运营' },
+  { id: 'tpl_marketing', name: '市场营销 / 品牌经理', industry: '市场 / Marketing', icon: 'MKT', description: '品牌策略、整合营销、增长', category: '产品运营' },
   '#db2777',
   {
     name: '绿竹翁', position: '市场营销 / 品牌经理', phone: '138-0000-6070', email: 'lvzhu.weng@example.com', location: '上海市静安区',
@@ -1174,8 +1174,8 @@ const marketing = mk(
       { name: '品牌年轻化项目', role: '主操盘', dateRange: '2022.05 ~ 2022.11', description: '技术栈：联名 IP + 内容共创 + 线下快闪\n• 使用跨界联名触达 Z 世代，新客占比提升至 55%\n• 社交媒体话题量 8000 万+，品牌好感度提升 18 分', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 年度市场奖\n• 金投赏优秀奖' },
-      { title: '🌐 其他', content: '• 英语可作为工作语言' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 年度市场奖\n• 金投赏优秀奖' },
+      { title: ' 其他', content: '• 英语可作为工作语言' },
     ],
   },
   { titleStyle: 'grad-pill' },
@@ -1185,7 +1185,7 @@ const marketing = mk(
 // 24. 项目管理（PMO / 技术项目）
 // ══════════════════════════════════════════════════════════════
 const projectMgr = mk(
-  { id: 'tpl_pmm', name: '项目管理（PMO）', industry: '项目 / Project', icon: '🗂️', description: '跨团队协同、交付节奏、风险管控', category: '产品运营' },
+  { id: 'tpl_pmm', name: '项目管理（PMO）', industry: '项目 / Project', icon: 'PMO', description: '跨团队协同、交付节奏、风险管控', category: '产品运营' },
   '#0891b2',
   {
     name: '计无施', position: '技术项目经理 / PMO', phone: '138-0000-7080', email: 'ji.wushi@example.com', location: '杭州市滨江区',
@@ -1214,8 +1214,8 @@ const projectMgr = mk(
       { name: '大型项目集交付', role: 'PMO 负责人', dateRange: '2021.03 ~ 2021.12', description: '技术栈：组合管理 + 节奏治理 + 风险看板\n• 统筹 8 个项目并行，按期上线率 100%\n• 通过资源动态调度，关键路径缩短 20%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 优秀 PMO\n• 年度协作之星' },
-      { title: '📜 证书', content: '• PMP 认证\n• CSPO（Scrum 产品负责人）' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 优秀 PMO\n• 年度协作之星' },
+      { title: ' 证书', content: '• PMP 认证\n• CSPO（Scrum 产品负责人）' },
     ],
   },
   { titleStyle: 'centerline' },
@@ -1225,7 +1225,7 @@ const projectMgr = mk(
 // 25. 用户研究（UXR）
 // ══════════════════════════════════════════════════════════════
 const uxr = mk(
-  { id: 'tpl_uxr', name: '用户研究（UXR）', industry: '用研 / Research', icon: '🔍', description: '定性定量研究、洞察驱动设计', category: '产品运营' },
+  { id: 'tpl_uxr', name: '用户研究（UXR）', industry: '用研 / Research', icon: 'UX', description: '定性定量研究、洞察驱动设计', category: '产品运营' },
   '#0d9488',
   {
     name: '不戒和尚', position: '用户研究员（UXR）', phone: '138-0000-8090', email: 'bujie.heshang@example.com', location: '北京市朝阳区',
@@ -1254,8 +1254,8 @@ const uxr = mk(
       { name: '体验度量平台', role: '核心建设', dateRange: '2022.04 ~ 2022.10', description: '技术栈：埋点 + 问卷 + 看板\n• 使用统一体验指标，跨部门口径一致\n• 通过预警机制，体验问题发现提前 2 周', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 研究价值奖\n• 行业 UX 大会分享' },
-      { title: '📜 证书', content: '• NN/g 用户研究认证\n• 可用性分析师（CUA）' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 研究价值奖\n• 行业 UX 大会分享' },
+      { title: ' 证书', content: '• NN/g 用户研究认证\n• 可用性分析师（CUA）' },
     ],
   },
   { titleStyle: 'dots' },
@@ -1265,7 +1265,7 @@ const uxr = mk(
 // 26. 商业分析（BA）
 // ══════════════════════════════════════════════════════════════
 const bizAnalyst = mk(
-  { id: 'tpl_ba', name: '商业分析（BA）', industry: '商业分析 / BA', icon: '📈', description: '经营分析、建模、决策支持', category: '产品运营' },
+  { id: 'tpl_ba', name: '商业分析（BA）', industry: '商业分析 / BA', icon: 'BD', description: '经营分析、建模、决策支持', category: '产品运营' },
   '#2563eb',
   {
     name: '祖千秋', position: '商业分析师', phone: '138-0000-9100', email: 'zu.qianqiu@example.com', location: '成都市高新区',
@@ -1294,8 +1294,8 @@ const bizAnalyst = mk(
       { name: '经营预警平台', role: '核心建设', dateRange: '2022.03 ~ 2022.09', description: '技术栈：指标字典 + 预警规则 + 看板\n• 使用异常检测，经营风险提前 1 周预警\n• 跨部门口径统一，争议下降 60%', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 商业洞察奖\n• 案例大赛全国一等奖' },
-      { title: '📜 证书', content: '• CDMP 数据管理认证\n• Tableau 官方认证' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 商业洞察奖\n• 案例大赛全国一等奖' },
+      { title: ' 证书', content: '• CDMP 数据管理认证\n• Tableau 官方认证' },
     ],
   },
   { titleStyle: 'leftbar' },
@@ -1305,7 +1305,7 @@ const bizAnalyst = mk(
 // 27. 行政 / 总经理助理
 // ══════════════════════════════════════════════════════════════
 const admin = mk(
-  { id: 'tpl_admin', name: '行政 / 总助', industry: '行政 / Admin', icon: '🗃️', description: '办公运营、会务、高管支持', category: '职能支持' },
+  { id: 'tpl_admin', name: '行政 / 总助', industry: '行政 / Admin', icon: 'ADM', description: '办公运营、会务、高管支持', category: '职能支持' },
   '#64748b',
   {
     name: '王元霸', position: '行政主管 / 总经理助理', phone: '138-0000-1110', email: 'wang.yuanba@example.com', location: '南京市建邺区',
@@ -1334,8 +1334,8 @@ const admin = mk(
       { name: '大型年会筹备', role: '总统筹', dateRange: '2021.11 ~ 2022.01', description: '技术栈：供应商管理 + 流程表 + 预算管控\n• 统筹 800 人年会，预算执行偏差 <3%\n• 通过分级预案，现场零事故', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 优秀员工\n• 行政技能大赛一等奖' },
-      { title: '📜 证书', content: '• 高级秘书资格证\n• 普通话一级乙等' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 优秀员工\n• 行政技能大赛一等奖' },
+      { title: ' 证书', content: '• 高级秘书资格证\n• 普通话一级乙等' },
     ],
   },
   { titleStyle: 'pill' },
@@ -1345,7 +1345,7 @@ const admin = mk(
 // 28. 法务专员
 // ══════════════════════════════════════════════════════════════
 const legal = mk(
-  { id: 'tpl_legal', name: '法务专员', industry: '法务 / Legal', icon: '⚖️', description: '合同、合规、风险防范', category: '职能支持' },
+  { id: 'tpl_legal', name: '法务专员', industry: '法务 / Legal', icon: 'LEGAL', description: '合同、合规、风险防范', category: '职能支持' },
   '#1e3a8a',
   {
     name: '黄钟公', position: '法务专员 / 合规', phone: '138-0000-2120', email: 'huangzhong.gong@example.com', location: '北京市西城区',
@@ -1374,8 +1374,8 @@ const legal = mk(
       { name: '合同数字化', role: '项目负责人', dateRange: '2021.05 ~ 2021.11', description: '技术栈：CLM 系统 + 模板引擎 + 风险标签\n• 使用模板引擎，标准合同自助生成率 70%\n• 通过风险标签，重点条款审核聚焦，效率提升 3 倍', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 风控贡献奖\n• 优秀合规个人' },
-      { title: '📜 证书', content: '• 法律职业资格证（A 证）\n• 企业合规师（高级）' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 风控贡献奖\n• 优秀合规个人' },
+      { title: ' 证书', content: '• 法律职业资格证（A 证）\n• 企业合规师（高级）' },
     ],
   },
   { titleStyle: 'centerline' },
@@ -1385,7 +1385,7 @@ const legal = mk(
 // 29. 客户成功 / 客服
 // ══════════════════════════════════════════════════════════════
 const customerSuccess = mk(
-  { id: 'tpl_csm', name: '客户成功 / 客服', industry: '客服 / CSM', icon: '💬', description: '客户维护、续费、满意度', category: '职能支持' },
+  { id: 'tpl_csm', name: '客户成功 / 客服', industry: '客服 / CSM', icon: 'CSM', description: '客户维护、续费、满意度', category: '职能支持' },
   '#059669',
   {
     name: '游迅', position: '客户成功经理（CSM）', phone: '138-0000-3130', email: 'you.xun@example.com', location: '武汉市洪山区',
@@ -1414,8 +1414,8 @@ const customerSuccess = mk(
       { name: '新手激活计划', role: '核心运营', dateRange: '2021.03 ~ 2021.09', description: '技术栈： onboarding 旅程 + 里程碑 + 自动化\n• 使用分阶段激活，新客 30 天活跃率提升 22%\n• 通过成功案例库，客户自助解决率提升', link: '' },
     ],
     custom: [
-      { title: '🏆 荣誉奖项', content: '• 公司 2023 客户成功之星\n• 续费王' },
-      { title: '🌐 其他', content: '• 英语 CET-6，可服务海外客户' },
+      { title: ' 荣誉奖项', content: '• 公司 2023 客户成功之星\n• 续费王' },
+      { title: ' 其他', content: '• 英语 CET-6，可服务海外客户' },
     ],
   },
   { titleStyle: 'pill' },
@@ -1425,7 +1425,7 @@ const customerSuccess = mk(
 // 全栈开发工程师（Vue 前端 + Node/NestJS/PostgreSQL 服务端 + Flutter 跨端 + AI 工程）
 // ══════════════════════════════════════════════════════════════
 const fullstack = mk(
-  { id: 'tpl_fullstack', name: '全栈开发工程师', industry: '全栈 / Full-stack', icon: '🧩', description: 'Vue + Node/NestJS/PostgreSQL + Flutter 跨端 + AI 工程', category: '互联网技术' },
+  { id: 'tpl_fullstack', name: '全栈开发工程师', industry: '全栈 / Full-stack', icon: 'FS', description: 'Vue + Node/NestJS/PostgreSQL + Flutter 跨端 + AI 工程', category: '互联网技术' },
   '#0F766E',
   {
     name: '【你的姓名】', position: '全栈开发工程师', phone: '【联系电话】', email: '【邮箱】', location: '【所在城市】',
@@ -1458,7 +1458,7 @@ const fullstack = mk(
       { name: 'AI Agent 智能助手【开发中】', role: '独立设计 / 开发中', dateRange: '', description: '技术方向：LLM / Agent / RAG / Tool Calling / MCP / NestJS / Vue\n• 面向真实业务场景设计 AI Agent，目标是让 Agent 根据目标自主调用工具、获取信息、分析上下文并完成任务（而非单纯聊天）\n• 技术方向：LLM 多轮对话、Structured Output、Function / Tool Calling、Agent Workflow、RAG 知识库、Embedding + 向量数据库、MCP 工具接入、Agent Memory、流式响应\n• 规划能力：Agent Execution Trace、Token / Cost Tracking、Prompt 版本管理、错误处理、前后端完整工程化部署\n• 【开发中】当前未完成的能力请明确标注，面试时勿描述成已上线项目', link: '' },
     ],
     custom: [
-      { title: '🎯 求职方向', content: '• 主要方向：全栈开发工程师 / AI 全栈开发工程师 / Agent Engineer\n• 兼容方向：高级前端开发工程师 / 前端工程化开发 / 全栈开发工程师' },
+      { title: ' 求职方向', content: '• 主要方向：全栈开发工程师 / AI 全栈开发工程师 / Agent Engineer\n• 兼容方向：高级前端开发工程师 / 前端工程化开发 / 全栈开发工程师' },
     ],
   },
   { titleStyle: 'underline' },

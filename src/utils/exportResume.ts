@@ -384,7 +384,7 @@ function itemToMd(type: string, item: any): string {
       let s = `- **${item.name || ''}**${item.dateRange ? `　${item.dateRange}` : ''}\n`
       if (item.role) s += `  - ${item.role}\n`
       if (item.description) s += `\n${descToMd(item.description)}\n`
-      if (item.link) s += `\n  🔗 ${item.link}\n`
+      if (item.link) s += `\n  链接：${item.link}\n`
       return s + '\n'
     }
     case 'skill': {

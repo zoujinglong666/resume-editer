@@ -1,7 +1,7 @@
 <template>
   <div class="ats-checker">
     <div class="ats-header">
-      <span class="ats-title">🔍 ATS 优化检查</span>
+      <span class="ats-title">ATS 优化检查</span>
       <Button class="ats-check-btn" :disabled="isChecking" @click="runAtsCheck">
         <svg v-if="!isChecking" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <svg v-else width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 11-6.219-8.56" class="ats-spinner"/></svg>
@@ -36,7 +36,7 @@
           class="ats-issue"
           :class="issue.severity"
         >
-          <span class="ats-issue-icon">{{ issue.icon }}</span>
+          <span class="ats-issue-icon" v-html="issue.icon"></span>
           <span class="ats-issue-text">{{ issue.text }}</span>
         </div>
       </div>
@@ -49,7 +49,7 @@
           :key="idx"
           class="ats-good-point"
         >
-          <span class="ats-good-icon">✅</span>
+          <span class="ats-good-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
           <span class="ats-good-text">{{ point }}</span>
         </div>
       </div>
@@ -104,21 +104,21 @@ function analyzeAtsCompatibility(resumeText: string, targetJob: string) {
 
   // Check for tables (ATS can't parse well)
   if (resumeText.includes('<table') || resumeText.includes('|---|')) {
-    issues.push({ severity: 'error', icon: '❌', text: '避免使用表格，ATS 系统难以解析' })
+    issues.push({ severity: 'error', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', text: '避免使用表格，ATS 系统难以解析' })
     score -= 15
   }
 
   // Check for images (ATS can't read)
   if (resumeText.includes('<img') || resumeText.includes('.png') || resumeText.includes('.jpg')) {
-    issues.push({ severity: 'warning', icon: '⚠️', text: '避免使用图片，ATS 系统无法识别' })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '避免使用图片，ATS 系统无法识别' })
     score -= 10
   }
 
   // Check for special characters
-  const specialChars = ['★', '●', '◆', '■', '▲', '▼', '►', '◄', '➤', '➜', '➝', '➞', '➟', '➠', '➡', '📞', '📧', '📍', '🌐', '🔗', '💼', '📱', '✈️', '↗️', '📡']
+  const specialChars = ['\u2605', '\u25CF', '\u25C6', '\u25A0', '\u25B2', '\u25BC', '\u25BA', '\u25C4', '\u27A4', '\u279C', '\u279D', '\u279E', '\u279F', '\u27A0', '\u27A1', '\u{1F4DE}', '\u{1F4E7}', '\u{1F4CD}', '\u{1F310}', '\u{1F517}', '\u{1F4BC}', '\u{1F4F1}', '\u{2708}\u{FE0F}', '\u{2197}\u{FE0F}', '\u{1F4E1}']
   const foundSpecialChars = specialChars.filter(char => resumeText.includes(char))
   if (foundSpecialChars.length > 0) {
-    issues.push({ severity: 'warning', icon: '⚠️', text: `避免使用特殊符号：${foundSpecialChars.slice(0, 5).join(', ')}` })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: `避免使用特殊符号：${foundSpecialChars.slice(0, 5).join(', ')}` })
     score -= 5
   }
 
@@ -135,13 +135,13 @@ function analyzeAtsCompatibility(resumeText: string, targetJob: string) {
   if (hasEmail) {
     goodPoints.push('包含邮箱地址')
   } else {
-    issues.push({ severity: 'error', icon: '❌', text: '缺少邮箱地址' })
+    issues.push({ severity: 'error', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>', text: '缺少邮箱地址' })
     score -= 10
   }
   if (hasPhone) {
     goodPoints.push('包含电话号码')
   } else {
-    issues.push({ severity: 'warning', icon: '⚠️', text: '缺少电话号码' })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '缺少电话号码' })
     score -= 5
   }
 
@@ -150,7 +150,7 @@ function analyzeAtsCompatibility(resumeText: string, targetJob: string) {
   if (hasNumbers) {
     goodPoints.push('包含量化数据')
   } else {
-    issues.push({ severity: 'warning', icon: '⚠️', text: '缺少量化数据，建议添加具体数字' })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '缺少量化数据，建议添加具体数字' })
     score -= 10
   }
 
@@ -160,17 +160,17 @@ function analyzeAtsCompatibility(resumeText: string, targetJob: string) {
   if (hasActionVerbs) {
     goodPoints.push('使用了行动动词')
   } else {
-    issues.push({ severity: 'info', icon: 'ℹ️', text: '建议使用更多行动动词（如：负责、主导、优化）' })
+    issues.push({ severity: 'info', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>', text: '建议使用更多行动动词（如：负责、主导、优化）' })
     score -= 5
   }
 
   // Check for length
   const charCount = resumeText.replace(/<[^>]*>/g, '').length
   if (charCount < 200) {
-    issues.push({ severity: 'warning', icon: '⚠️', text: '内容较简短，建议补充更多细节' })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '内容较简短，建议补充更多细节' })
     score -= 10
   } else if (charCount > 2000) {
-    issues.push({ severity: 'warning', icon: '⚠️', text: '内容过长，建议精简至 1-2 页' })
+    issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: '内容过长，建议精简至 1-2 页' })
     score -= 5
   }
 
@@ -183,7 +183,7 @@ function analyzeAtsCompatibility(resumeText: string, targetJob: string) {
       keywordMatch = Math.round((matchedKeywords.length / keywords.length) * 100)
       
       if (keywordMatch < 50) {
-        issues.push({ severity: 'warning', icon: '⚠️', text: `关键词匹配度较低 (${keywordMatch}%)，建议添加：${keywords.filter(k => !resumeText.includes(k)).slice(0, 5).join(', ')}` })
+        issues.push({ severity: 'warning', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>', text: `关键词匹配度较低 (${keywordMatch}%)，建议添加：${keywords.filter(k => !resumeText.includes(k)).slice(0, 5).join(', ')}` })
         score -= 10
       } else {
         goodPoints.push(`关键词匹配度良好 (${keywordMatch}%)`)

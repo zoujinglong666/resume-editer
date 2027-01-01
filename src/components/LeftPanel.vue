@@ -2,7 +2,7 @@
   <div class="w-60 bg-white border-r border-[var(--border-color)] overflow-y-auto no-print shrink-0 flex flex-col">
     <!-- Theme Section -->
     <div class="panel-section">
-      <div class="panel-section-title">🎨 主题</div>
+      <div class="panel-section-title">主题</div>
       <div class="flex flex-wrap" style="gap: var(--tight-gap);">
         <template v-for="theme in themes" :key="theme.id">
           <Button
@@ -26,7 +26,7 @@
 
     <!-- Font Settings -->
     <div class="panel-section">
-      <div class="panel-section-title">🔤 字体</div>
+      <div class="panel-section-title">字体</div>
       <label class="block" style="margin-bottom: var(--tight-gap);">
         <span class="text-xs text-[var(--text-secondary)] block" style="margin-bottom: var(--form-label-gap);">字体族</span>
         <select
@@ -62,7 +62,7 @@
 
     <!-- Spacing -->
     <div class="panel-section">
-      <div class="panel-section-title">📐 间距</div>
+      <div class="panel-section-title">间距</div>
       <label class="block">
         <span class="text-xs text-[var(--text-secondary)] block" style="margin-bottom: var(--form-label-gap);">页边距: {{ store.config.pageMargin }}px</span>
         <Slider
@@ -75,29 +75,29 @@
 
     <!-- Export -->
     <div class="panel-section">
-      <div class="panel-section-title">📤 导出</div>
+      <div class="panel-section-title">导出</div>
       <div class="flex flex-col" style="gap: var(--tight-gap);">
         <Button
           @click="onExportHtml"
           class="w-full rounded-md text-sm font-medium transition-all hover:opacity-90"
           style="padding: var(--space-1_5) var(--space-2); background: var(--primary-color); color: #fff;"
-        >🌐 导出 HTML</Button>
+        >导出 HTML</Button>
         <Button
           @click="onExportWord"
           class="w-full rounded-md text-sm font-medium transition-all hover:opacity-90"
           style="padding: var(--space-1_5) var(--space-2); background: #2b5797; color: #fff;"
-        >📄 导出 Word</Button>
+        >导出 Word</Button>
         <Button
           @click="onExportMarkdown"
           class="w-full rounded-md text-sm font-medium border border-[var(--border-color)] hover:bg-gray-50 transition-all"
           style="padding: var(--space-1_5) var(--space-2);"
-        >📝 导出 Markdown</Button>
+        >导出 Markdown</Button>
       </div>
     </div>
 
     <!-- Resume Versions -->
     <div class="panel-section">
-      <div class="panel-section-title">📑 简历版本</div>
+      <div class="panel-section-title">简历版本</div>
 
       <!-- Save current as new version -->
       <div class="flex items-center" style="gap: var(--tight-gap); margin-bottom: var(--normal-gap);">
@@ -122,7 +122,7 @@
         @click="store.updateActiveVersion()"
         class="w-full rounded-md text-sm transition-all"
         style="padding: var(--space-1_5); margin-bottom: var(--space-1); border: 1px solid var(--border-color); color: var(--text-secondary);"
-      >💾 更新当前版本「{{ activeVersionName }}」</Button>
+      >更新当前版本「{{ activeVersionName }}」</Button>
 
       <!-- Version list -->
       <div style="display: flex; flex-direction: column; gap: var(--space-1);">
@@ -157,7 +157,7 @@
     <!-- Templates -->
     <div class="panel-section">
       <div class="flex items-center justify-between" style="margin-bottom: var(--normal-gap);">
-        <div class="panel-section-title" style="margin: 0;">📁 模板管理</div>
+        <div class="panel-section-title" style="margin: 0;">模板管理</div>
         <Button
           class="text-xs rounded-md transition-all hover:opacity-90"
           style="padding: 3px 8px; color: #fff; background: var(--primary-color);"
@@ -190,7 +190,7 @@
           style="gap: var(--tight-gap); padding: var(--list-item-padding-y) var(--list-item-padding-x);"
           @click="store.loadDefaultTemplate()"
         >
-          <span class="text-sm flex-1 truncate">🔄 默认模板</span>
+          <span class="text-sm flex-1 truncate">默认模板</span>
         </div>
 
         <!-- Saved templates -->
