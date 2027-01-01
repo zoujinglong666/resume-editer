@@ -105,9 +105,12 @@
       <Button class="ai-config-btn" @click="openConfig" tip="AI 设置">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
       </Button>
+      <Button class="ai-config-btn ai-collapse-btn" tip="收起 AI 助手" aria-label="收起 AI 助手" @click="store.requestCloseRightPanel = true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </Button>
     </div>
 
-    <!-- 三段式分组：写 / 评 / 改 -->
+    <!-- 三段式分组：生成内容 / 分析评估 / 优化改写 -->
     <div class="ai-groups">
       <button
         v-for="g in groups"
@@ -136,22 +139,42 @@
     <div class="ai-tab-content">
       <!-- Generate -->
       <template v-if="activeFeature === 'generate'">
-        <div class="ai-section">
-          <label class="ai-label">目标职位</label>
-          <input v-model="genJobTitle" class="ai-input" placeholder="如：高级前端工程师" />
+        <div v-if="store.activeVersionId" class="ai-bound-hint">
+          <span class="ai-bound-dot" />
+          <span>
+            已关联当前版本「{{ store.activeVersionName }}」{{ store.activeVersion?.jobDescription ? ' · 目标岗位与 JD 自动带入' : '' }}，此处修改会同步到当前草稿
+          </span>
         </div>
         <div class="ai-section">
-          <label class="ai-label">公司名称</label>
-          <input v-model="genForm.company" class="ai-input" placeholder="如：字节跳动" />
+          <div class="ai-label-row">
+            <label class="ai-label">目标职位</label>
+            <button
+              v-if="store.targetRole || store.jobDescription"
+              type="button"
+              class="ai-inline-link"
+              @click="clearGenBinding"
+            >清空岗位 / JD</button>
+          </div>
+          <input v-model="genJobTitle" class="ai-input" placeholder="如：高级前端工程师（已绑定版本时自动带入）" />
         </div>
         <div class="ai-section">
           <label class="ai-label">职位描述 (JD)</label>
-          <textarea v-model="genJdText" class="ai-textarea" rows="5" placeholder="粘贴职位描述，AI 将根据 JD 生成匹配的工作经历描述..." />
+          <textarea v-model="genJdText" class="ai-textarea" rows="5" placeholder="粘贴职位描述；已关联岗位版本时会自动带入当前版本 JD..." />
         </div>
-        <div class="ai-section">
-          <label class="ai-label">或：自定义提示词</label>
-          <textarea v-model="genForm.customPrompt" class="ai-textarea" rows="3" placeholder="描述你想生成的内容，如：帮我写一段关于微服务架构优化的工作描述..." />
-        </div>
+        <button type="button" class="ai-more-toggle" :aria-expanded="showGenMore" @click="showGenMore = !showGenMore">
+          <span>更多生成选项（公司名称 / 自定义提示词）</span>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" :style="{ transform: showGenMore ? 'rotate(180deg)' : 'none' }"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <template v-if="showGenMore">
+          <div class="ai-section">
+            <label class="ai-label">公司名称</label>
+            <input v-model="genForm.company" class="ai-input" placeholder="如：字节跳动" />
+          </div>
+          <div class="ai-section">
+            <label class="ai-label">自定义提示词</label>
+            <textarea v-model="genForm.customPrompt" class="ai-textarea" rows="3" placeholder="描述你想生成的内容，如：帮我写一段关于微服务架构优化的工作描述..." />
+          </div>
+        </template>
         <Button
           class="ai-action-btn"
           :disabled="isGenerating || !hasAiConfig"
@@ -498,9 +521,15 @@
       </div>
 
       <!-- No Config Hint -->
-      <div v-if="!hasAiConfig" class="ai-hint">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <p>请先点击右上角 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg> 配置 AI API Key</p>
+      <div v-if="!hasAiConfig" class="ai-hint ai-hint--action">
+        <span class="ai-hint-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v1a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4z"/><path d="M16 14h.01"/><path d="M8 14h.01"/><path d="M12 17v4"/><path d="M8 21h8"/></svg>
+        </span>
+        <div class="ai-hint-body">
+          <strong>配置 AI 服务后开始使用</strong>
+          <span>填写 API Key 即可生成内容、评分与 JD 匹配分析；Key 仅保存在本机。</span>
+        </div>
+        <button type="button" class="ai-hint-btn" @click="openConfig">去配置</button>
       </div>
     </div>
   </div>
@@ -533,9 +562,9 @@ type GroupKey = 'write' | 'review' | 'improve'
 type FeatureKey = 'generate' | 'polish' | 'ai-score' | 'summary' | 'jd' | 'optimize' | 'jd-optimize' | 'ats' | 'score'
 
 const groups: { key: GroupKey; label: string }[] = [
-  { key: 'write', label: '写' },
-  { key: 'review', label: '评' },
-  { key: 'improve', label: '改' },
+  { key: 'write', label: '生成内容' },
+  { key: 'review', label: '分析评估' },
+  { key: 'improve', label: '优化改写' },
 ]
 
 // 每组下的功能按钮（icon 用内联 svg）
@@ -656,6 +685,11 @@ const genForm = reactive({
   company: '',
   customPrompt: '',
 })
+const showGenMore = ref(false)
+function clearGenBinding() {
+  store.targetRole = ''
+  store.jobDescription = ''
+}
 // 目标岗位 / JD 提升为全局 store 状态：与 DescWithToolbar 共享、持久化，免重复粘贴
 const genJobTitle = computed<string>({
   get: () => store.targetRole,
@@ -853,7 +887,7 @@ function copyText(t: string) {
 const jdJob = computed<string>({ get: () => store.targetRole, set: (v: string) => { store.targetRole = v } })
 const jdText = computed<string>({ get: () => store.jobDescription, set: (v: string) => { store.jobDescription = v } })
 const isAnalyzingJd = ref(false)
-const jdResult = ref<{ score: number; matched: string[]; missing: string[]; suggestions: string[] } | null>(null)
+const jdResult = computed(() => store.jdMatch)
 
 const jdScoreColor = computed(() => {
   if (!jdResult.value) return '#6b7280'
@@ -873,17 +907,18 @@ async function handleJdMatch() {
   retryFn.value = handleJdMatch
   errorState.value = null
   isAnalyzingJd.value = true
-  jdResult.value = null
   abortController.value = new AbortController()
   const signal = abortController.value.signal
   try {
-    jdResult.value = await aiAnalyzeJDMatch(
+    const result = await aiAnalyzeJDMatch(
       aiConfig.value,
       buildResumeText(store.modules, false),
       jdText.value,
       jdJob.value || undefined,
       signal,
     )
+    // 匹配结果按版本保存，切换版本时自动带出对应结果
+    store.setJdMatch({ ...result, analyzedAt: new Date().toISOString() })
     errorState.value = null
   } catch (err: unknown) {
     handleErr(err)

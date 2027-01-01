@@ -3,6 +3,7 @@
     <ItemContextMenu v-for="item in module.items" :key="item.id" :items="menuItemsFor(item.id)">
         <div class="module-item" :data-field-nav-item="item.id" @keydown="handleFieldNav">
       <div class="item-header" style="display:flex; justify-content:space-between; align-items:baseline; gap:8px;">
+        <div class="exp-heading-left" style="display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; min-width:0;">
         <span
           class="item-title"
           contenteditable="true"
@@ -10,6 +11,14 @@
           @blur="updateField(item.id, titleKey(item), $event)"
           @paste="onPaste"
         >{{ getTitle(item) }}</span>
+        <span
+          class="item-subtitle exp-position-inline"
+          contenteditable="true"
+          :data-placeholder="subPlaceholder(item)"
+          @blur="updateField(item.id, subKey(item), $event)"
+          @paste="onPaste"
+        >{{ getSub(item) }}</span>
+        </div>
         <Tip text="点击编辑日期">
           <PopoverRoot>
             <PopoverTrigger as-child>
@@ -57,16 +66,6 @@
           </PopoverPortal>
         </PopoverRoot>
         </Tip>
-      </div>
-
-      <div>
-        <span
-          class="item-subtitle"
-          contenteditable="true"
-          :data-placeholder="subPlaceholder(item)"
-          @blur="updateField(item.id, subKey(item), $event)"
-          @paste="onPaste"
-        >{{ getSub(item) }}</span>
       </div>
 
       <DescWithToolbar

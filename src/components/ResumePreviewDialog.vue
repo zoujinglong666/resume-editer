@@ -32,6 +32,10 @@
               </Button>
             </div>
             <div class="resume-preview-toolbar-right">
+              <Button class="resume-preview-image-btn" @click="exportImage">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                导出图片
+              </Button>
               <Button class="resume-preview-pdf-btn" @click="exportPdfVector">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 13h6"/><path d="M9 17h3"/></svg>
                 导出 PDF
@@ -76,6 +80,8 @@ import { generatePreviewHtml } from '../utils/previewPdf'
 const props = defineProps<{ open: boolean }>()
 const emit = defineEmits<{
   (e: 'update:open', value: boolean): void
+  (e: 'export-pdf'): void
+  (e: 'export-image'): void
 }>()
 
 const store = useResumeStore()
@@ -92,13 +98,17 @@ const canvasStyle = computed(() => ({
 
 // Generate clean preview HTML from the current resume data
 const renderedHtml = computed(() => {
-  return generatePreviewHtml(store.modules, store.avatar)
+  return generatePreviewHtml(store.modules, store.avatar, store.config.titleStyle)
 })
 
 // 矢量导出：使用浏览器原生打印（另存为 PDF），文字为矢量、放大不模糊，
 // 长内容自动分页。实际打印内容由 App.vue 中的 .resume-print-root 提供。
 function exportPdfVector() {
-  window.print()
+  emit('export-pdf')
+}
+
+function exportImage() {
+  emit('export-image')
 }
 
 onMounted(() => {

@@ -151,7 +151,7 @@ function tplRole(t: BuiltInTemplate): string {
 // 将模板的标题样式映射到缩略图的小标题样式类
 function thumbClass(style?: string): string {
   const s = style || 'underline'
-  if (['leftbar', 'thin-leftbar', 'grad-leftbar', 'grad-dual'].includes(s)) return 't-leftbar'
+  if (['leftbar', 'thin-leftbar', 'grad-leftbar', 'grad-dual', 'grad-band'].includes(s)) return 't-leftbar'
   if (['pill', 'grad-pill', 'grad-shadow'].includes(s)) return 't-pill'
   if (['centerline', 'thin-center'].includes(s)) return 't-center'
   if (['dots', 'grad-fade'].includes(s)) return 't-dots'

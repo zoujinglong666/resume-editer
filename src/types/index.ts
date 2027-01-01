@@ -66,7 +66,7 @@ export interface AvatarConfig {
 }
 
 // ===== Config =====
-export type TitleStyle = 'underline' | 'leftbar' | 'pill' | 'centerline' | 'dots' | 'minimal' | 'grad-underline' | 'grad-leftbar' | 'grad-dual' | 'grad-pill' | 'grad-shadow' | 'grad-fade' | 'thin-underline' | 'thin-double' | 'thin-leftbar' | 'thin-overline' | 'thin-box' | 'thin-framed' | 'thin-corner' | 'thin-bracket' | 'thin-center' | 'thin-underline-soft'
+export type TitleStyle = 'underline' | 'leftbar' | 'pill' | 'centerline' | 'dots' | 'minimal' | 'grad-underline' | 'grad-leftbar' | 'grad-dual' | 'grad-pill' | 'grad-shadow' | 'grad-fade' | 'grad-band' | 'thin-underline' | 'thin-double' | 'thin-leftbar' | 'thin-overline' | 'thin-box' | 'thin-framed' | 'thin-corner' | 'thin-bracket' | 'thin-center' | 'thin-underline-soft'
 
 export interface ResumeConfig {
   theme: string
@@ -394,6 +394,15 @@ export interface ResumeTemplate {
   data: ResumeData
 }
 
+// ===== JD Match Result (per resume version) =====
+export interface JdMatchResult {
+  score: number
+  matched: string[]
+  missing: string[]
+  suggestions: string[]
+  analyzedAt?: string
+}
+
 // ===== Resume Version (multi-resume per job) =====
 export interface ResumeVersion {
   id: string
@@ -401,6 +410,12 @@ export interface ResumeVersion {
   data: ResumeData
   createdAt: string
   updatedAt: string
+  /** 目标岗位（该版本投递的岗位） */
+  targetRole?: string
+  /** JD 原文（该版本对应的职位描述） */
+  jobDescription?: string
+  /** 最近一次 JD 匹配度分析结果 */
+  jdMatch?: JdMatchResult | null
 }
 
 // 需要在类型文件中引用 THEME_PRESETS，这里只做类型声明

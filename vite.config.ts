@@ -1,9 +1,44 @@
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import path from 'node:path'
+import { openStateDb } from './server/stateDb.mjs'
+import { createStateApi } from './server/stateApi.mjs'
+
+function localSqlitePlugin() {
+  let db: ReturnType<typeof openStateDb> | null = null
+  let api: ReturnType<typeof createStateApi> | null = null
+  let dbPath = ''
+
+  function ensureApi() {
+    if (!api) {
+      dbPath = process.env.RESUME_DB_PATH || path.resolve(process.cwd(), 'data/resume-editor.sqlite')
+      db = openStateDb(dbPath)
+      api = createStateApi(db, () => dbPath)
+    }
+    return api
+  }
+
+  function attach(server: { middlewares: { use: (fn: any) => void }; httpServer?: any }) {
+    const middleware = ensureApi()
+    server.middlewares.use((req: any, res: any, next: any) => middleware(req, res, next))
+    console.log(`[resume-db] SQLite: ${dbPath}`)
+    server.httpServer?.once('close', () => {
+      try { db?.close() } catch { /* ignore */ }
+      db = null
+      api = null
+    })
+  }
+
+  return {
+    name: 'resume-local-sqlite',
+    configureServer(server: any) { attach(server) },
+    configurePreviewServer(server: any) { attach(server) },
+  }
+}
 
 export default defineConfig({
-  plugins: [vue(), tailwindcss()],
+  plugins: [vue(), tailwindcss(), localSqlitePlugin()],
   server: {
     proxy: {
       // 商汤 SenseNova 直连会被浏览器 CORS 拦截（preflight 不过）。

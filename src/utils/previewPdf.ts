@@ -88,8 +88,16 @@ export function renderItemHtml(type: string, item: any): string {
         h += `</div>`
       }
       if (item.position) h += `<div class="preview-position">${item.position}</div>`
-      const contacts = [item.phone, item.email, item.location, item.link].filter(Boolean)
-      if (contacts.length) h += `<div class="preview-contacts">${contacts.join(' | ')}</div>`
+      const icon = (path: string, extra = '') => `<svg class="preview-contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${path}${extra}</svg>`
+      const contacts = [
+        { v: item.phone, svg: icon('<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>') },
+        { v: item.email, svg: icon('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>') },
+        { v: item.location, svg: icon('<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>', '<circle cx="12" cy="10" r="3"/>') },
+        { v: item.link, svg: icon('<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>') },
+      ].filter(c => c.v)
+      if (contacts.length) {
+        h += `<div class="preview-contacts">${contacts.map(c => `<span class="preview-contact-item">${c.svg}<span>${c.v}</span></span>`).join('')}</div>`
+      }
       if (item.summary) h += `<div class="preview-summary">${item.summary}</div>`
       return h
     }
@@ -108,25 +116,30 @@ export function renderItemHtml(type: string, item: any): string {
     case 'experience': {
       let h = '<div class="preview-item">'
       h += `<table class="preview-item-header"><tr>`
-      h += `<td class="preview-item-title">${item.company || ''}</td>`
+      h += `<td class="preview-item-title">${item.company || ''}${item.position ? `<span class="preview-item-role" style="font-size:12px;font-weight:400;color:#64748b;margin-left:6px;">${item.position}</span>` : ''}</td>`
       if (item.dateRange) h += `<td class="preview-item-date">${item.dateRange}</td>`
       h += `</tr></table>`
-      if (item.position) h += `<div class="preview-item-sub">${item.position}</div>`
       if (item.description) h += `<div class="preview-item-desc">${formatDesc(item.description)}</div>`
       return h + '</div>'
     }
     case 'project': {
-      let h = '<div class="preview-item">'
-      h += `<table class="preview-item-header"><tr>`
-      h += `<td class="preview-item-title">${item.name || ''}</td>`
-      if (item.dateRange) h += `<td class="preview-item-date">${item.dateRange}</td>`
-      h += `</tr></table>`
+      let h = '<div class="preview-item preview-project-item">'
+      h += `<div class="preview-item-header preview-project-header" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 9px;">`
+      h += `<span class="preview-item-title" style="text-align:left;flex:1 1 auto;width:auto;min-width:0;">${item.name || ''}</span>`
+      if (item.dateRange) h += `<span class="preview-item-date" style="text-align:right;white-space:nowrap;flex:0 0 auto;width:auto;">${item.dateRange}</span>`
+      h += `</div>`
       if (item.role) h += `<div class="preview-item-sub">${item.role}</div>`
       if (item.description) h += `<div class="preview-item-desc">${formatDesc(item.description)}</div>`
       if (item.link) h += `<div class="preview-item-link">🔗 ${item.link}</div>`
       return h + '</div>'
     }
     case 'skill': {
+      if (/<(?:ul|ol)\b/i.test(item.content || '')) {
+        let h = '<div class="preview-item preview-skill-group">'
+        if (item.name) h += `<div class="preview-skill-group-title">${item.name}</div>`
+        h += `<div class="preview-skill-content">${item.content}</div>`
+        return h + '</div>'
+      }
       let h = '<div class="preview-item">'
       if (item.name) {
         h += `<span class="preview-skill-name">${item.name}</span>`
@@ -154,12 +167,13 @@ export function renderItemHtml(type: string, item: any): string {
 export function generatePreviewHtml(
   modules: ResumeModule[],
   avatar: AvatarConfig,
+  titleStyle: string = 'underline',
 ): string {
   const sorted = [...modules].sort((a, b) => a.order - b.order).filter(m => m.visible)
   let html = ''
 
   for (const mod of sorted) {
-    html += `<div class="preview-module-section">`
+    html += `<div class="preview-module-section title-style-${titleStyle || 'underline'}">`
     html += `<h2 class="preview-module-title">${mod.title}</h2>`
     for (const item of mod.items) {
       // 「专业经历」(project 类型) 复用工作经历的布局渲染
@@ -224,7 +238,8 @@ export function cloneCanvasElement(): HTMLElement | null {
 export async function exportResumeImage(
   modules: ResumeModule[],
   avatar: AvatarConfig,
-  config: { fontFamily: string; fontSize: number; lineHeight: number; pageMargin: number; primaryColor: string; marginTop?: number; marginRight?: number; marginBottom?: number; marginLeft?: number },
+  config: { fontFamily: string; fontSize: number; lineHeight: number; pageMargin: number; primaryColor: string; titleStyle?: string; marginTop?: number; marginRight?: number; marginBottom?: number; marginLeft?: number },
+  options?: { usePreviewHtml?: boolean },
 ): Promise<void> {
   // A4 宽度（96dpi ≈ 210mm）
   const pageWidth = 794
@@ -246,13 +261,26 @@ export async function exportResumeImage(
   wrapper.style.padding = `${mt}mm ${mr}mm ${mb}mm ${ml}mm`
   wrapper.style.boxSizing = 'border-box'
 
-  const canvasClone = cloneCanvasElement()
-  if (canvasClone) {
-    // 所见即所得：直接复用画布 DOM（已含真实 CSS 变量与版式）
-    wrapper.appendChild(canvasClone)
+  if (options?.usePreviewHtml) {
+    // 与「导出预览」弹窗、PDF/HTML/Word 使用同一套预览版式，保证导出的图片与预览一致
+    const preview = document.createElement('div')
+    preview.className = 'resume-canvas-preview'
+    preview.style.fontFamily = config.fontFamily
+    preview.style.fontSize = `${config.fontSize}px`
+    preview.style.lineHeight = String(config.lineHeight)
+    preview.style.padding = '0'
+    preview.style.color = 'var(--text-primary)'
+    preview.innerHTML = generatePreviewHtml(modules, avatar, config.titleStyle || 'underline')
+    wrapper.appendChild(preview)
   } else {
-    // 兜底：画布不存在时退回独立预览 HTML
-    wrapper.innerHTML = generatePreviewHtml(modules, avatar)
+    const canvasClone = cloneCanvasElement()
+    if (canvasClone) {
+      // 所见即所得：直接复用画布 DOM（已含真实 CSS 变量与版式）
+      wrapper.appendChild(canvasClone)
+    } else {
+      // 兜底：画布不存在时退回独立预览 HTML
+      wrapper.innerHTML = generatePreviewHtml(modules, avatar, config.titleStyle || 'underline')
+    }
   }
   document.body.appendChild(wrapper)
 

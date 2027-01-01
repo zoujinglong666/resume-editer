@@ -14,11 +14,19 @@
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 7v6h-6"/><path d="M3 17a9 9 0 019-9 9 9 0 016 2.3L21 13"/></svg>
         <span>重做</span>
       </Button>
+      <Button
+        class="inline-toolbar-btn panel-collapse-btn"
+        tip="收起面板，扩展画布"
+        aria-label="收起编辑面板"
+        @click="store.requestCloseRightPanel = true"
+      >
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </Button>
     </div>
 
     <!-- Module List -->
     <div class="panel-section">
-      <div class="panel-section-title">模块列表 <span style="font-weight:400; color: var(--text-muted); text-transform: none; letter-spacing: 0; font-size: var(--font-size-xs);">（拖拽排序）</span></div>
+      <div class="panel-section-title">模块列表 <span class="panel-section-subtitle">拖拽排序</span></div>
       <draggable
         :list="moduleList"
         item-key="id"
@@ -31,13 +39,9 @@
       >
         <template #item="{ element: mod }">
           <div
-            class="flex items-center transition-all text-sm cursor-pointer rounded group/mod"
+            class="module-row flex items-center transition-all text-sm cursor-pointer rounded group/mod"
+            :class="{ 'is-selected': store.selectedModuleId === mod.id }"
             style="gap: var(--tight-gap); padding: var(--list-item-padding-y) var(--list-item-padding-x);"
-            :style="store.selectedModuleId === mod.id
-              ? 'background: var(--primary-50); color: var(--primary-600);'
-              : ''"
-            @mouseenter="store.selectedModuleId !== mod.id && (($event.target as HTMLElement).style.background = 'var(--border-light)')"
-            @mouseleave="store.selectedModuleId !== mod.id && (($event.target as HTMLElement).style.background = '')"
             @click="store.selectModule(mod.id)"
           >
             <Tip text="拖拽排序">
@@ -56,13 +60,13 @@
           <span class="text-sm flex-1 truncate">{{ mod.title }}</span>
           <!-- Completion badge -->
           <span
-            v-if="store.completionByModule[mod.id]"
+            v-if="store.completionByModule[mod.id] && store.completionByModule[mod.id].filled < store.completionByModule[mod.id].total"
             class="module-completion-badge"
             :class="getBadgeClass(mod.id)"
           >
             {{ store.completionByModule[mod.id].filled }}/{{ store.completionByModule[mod.id].total }}
           </span>
-          <span v-else class="text-xs text-[var(--text-muted)]">#{{ mod.order + 1 }}</span>
+
           </div>
         </template>
       </draggable>
@@ -83,8 +87,8 @@
     </div>
 
     <!-- Selected Module Detail -->
-    <div v-if="store.selectedModule" class="panel-section flex-1">
-      <div class="panel-section-title">编辑: {{ store.selectedModule.title }}</div>
+    <div v-if="store.selectedModule" class="panel-section panel-section--editor flex-1">
+      <div class="panel-section-title">编辑：{{ store.selectedModule.title }}</div>
 
       <!-- Module Title Edit -->
       <label class="block" style="margin-bottom: var(--card-gap);">
@@ -561,8 +565,8 @@ function onAddItem() {
 .pf-presets {
   margin-bottom: var(--space-2, 8px);
   padding: var(--space-2, 8px);
-  background: var(--surface-hover, rgba(15, 126, 108, 0.04));
-  border: 1px dashed var(--border-color, rgba(15, 126, 108, 0.3));
+  background: var(--surface-hover, color-mix(in srgb, var(--primary-500) 4%, transparent));
+  border: 1px dashed var(--border-color, color-mix(in srgb, var(--primary-500) 30%, transparent));
   border-radius: var(--radius, 8px);
 }
 .pf-preset-chips {
@@ -595,7 +599,7 @@ function onAddItem() {
   font-size: 10px;
   font-weight: 600;
   color: var(--primary-600, #0f7e6c);
-  background: rgba(15, 126, 108, 0.14);
+  background: color-mix(in srgb, var(--primary-500) 14%, transparent);
   border-radius: 4px;
   padding: 1px 5px;
   flex-shrink: 0;
@@ -621,7 +625,7 @@ function onAddItem() {
 .add-module-btn:hover {
   border-color: var(--primary-color, #129c84);
   color: var(--primary-color, #129c84);
-  background: rgba(15, 126, 108, 0.05);
+  background: color-mix(in srgb, var(--primary-500) 5%, transparent);
 }
 .add-module-menu {
   display: grid;
@@ -641,7 +645,7 @@ function onAddItem() {
   transition: all 0.15s ease;
 }
 .add-module-item:hover {
-  background: rgba(15, 126, 108, 0.1);
+  background: color-mix(in srgb, var(--primary-500) 10%, transparent);
   color: var(--primary-color, #129c84);
 }
 </style>
